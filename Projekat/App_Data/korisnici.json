@@ -1,0 +1,38 @@
+[
+  {
+    "KorisnickoIme": "dijana",
+    "Lozinka": "dijana123",
+    "Ime": "Dijana",
+    "Prezime": "Stojkovic",
+    "Pol": "Z",
+    "Email": "dijana.st@gmail.com",
+    "DatumRodjenja": "03/10/2003",
+    "Uloga": "ADMIN",
+    "Rezervacije": [],
+    "Aranzmani": []
+  },
+  {
+    "KorisnickoIme": "menadzer",
+    "Lozinka": "menadzer123",
+    "Ime": "Anastasija",
+    "Prezime": "Stojkovic",
+    "Pol": "Z",
+    "Email": "anastasija.st@gmail.com",
+    "DatumRodjenja": "11/04/2005",
+    "Uloga": "MENADZER",
+    "Rezervacije": [],
+    "Aranzmani": []
+  },
+  {
+    "KorisnickoIme": "vukasin",
+    "Lozinka": "vule123",
+    "Ime": "Vukasin",
+    "Prezime": "Zlatkovic",
+    "Pol": "M",
+    "Email": "vule@gmail.com",
+    "DatumRodjenja": "29/01/2004",
+    "Uloga": "TURISTA",
+    "Rezervacije": [],
+    "Aranzmani": []
+  }
+]
