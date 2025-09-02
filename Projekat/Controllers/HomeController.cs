@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Projekat.Models;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -10,6 +11,8 @@ namespace Projekat.Controllers
     {
         public ActionResult Index()
         {
+            var korisnici = HttpContext.Application["Korisnici"] as List<Korisnik>;
+            ViewBag.korisnici = korisnici ?? new List<Korisnik>();
             return View();
         }
 

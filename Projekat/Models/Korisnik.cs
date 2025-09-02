@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Web;
 
-public enum Uloga { ADMINISTRATOR, MENADZER, TURISTA}
+public enum Uloga { ADMIN, MENADZER, TURISTA}
 
 namespace Projekat.Models
 {
