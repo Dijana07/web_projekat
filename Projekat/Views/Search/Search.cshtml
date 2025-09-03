@@ -1,0 +1,21 @@
+﻿
+@{
+    ViewBag.Title = "Pretraga";
+}
+
+<main class="search-container">
+    <h1> Pretraga: </h1>
+    <br />
+    <br />
+    <div class="search-row">
+        @foreach (Projekat.Models.Aranzman a in ViewBag.aranzmani)
+        {
+            <section class="scroll-item">
+                <h4>@a.Lokacija</h4>
+                <img src="~/Content/@a.PutanjaPostera" alt="@a.Lokacija" />
+                <h5>Cena već od: @a.MinCena €</h5>
+            </section>
+        }
+    </div>
+</main>
+

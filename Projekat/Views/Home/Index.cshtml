@@ -1,27 +1,31 @@
 ﻿@{
-    ViewBag.Title = "Home page";
+    ViewBag.Title = "Početna strana";
 }
 
 <main>
-    <section class="cover">
-        <section class="cover-info">
+    <div class="cover">
+        <div class="cover-info">
             <h2><i>Pronadjite vašu destinaciju iz snova</i></h2>
-            <p><a class="btn btn-outline-dark" href="~/Views/Home/About.cshtml">Pretraga &raquo;</a></p>
-        </section>
-    </section>
+            <p><a class="btn btn-outline-dark" href="@Url.Action("Index", "Search")">Pretraga &#128269;</a></p>
+        </div>
+    </div>
+    <br />
+    <br />
     <h2> Najbolje ponude:</h2>
+    <br />
     <div class="scrollable-row">
-        @foreach (Projekat.Models.Korisnik k in ViewBag.korisnici)
+        @foreach (Projekat.Models.Aranzman a in ViewBag.najboljaPonuda)
         {
             <section class="scroll-item">
-                <h4>@k.Ime</h4>
+                <h4>@a.Lokacija</h4>
+                <img src="~/Content/@a.PutanjaPostera" alt="@a.Lokacija" />
+                <h5> Cena već od: @a.MinCena € </h5>
             </section>
         }
-        
-        <section class="scroll-item" aria-labelledby="hostingTitle">
-            <h4 id="hostingTitle">Web Hosting</h4>
-            <p>You can easily find a web hosting company that offers the right mix of features and price for your applications.</p>
-            <p><a class="btn btn-outline-dark" href="https://go.microsoft.com/fwlink/?LinkId=301867">Learn more &raquo;</a></p>
-        </section>
+    </div>
+    <br />
+    <br />
+    <div style="text-align: center;">
+        <p><a class="btn btn-outline-dark btn-search" href="@Url.Action("Index", "Search")">Pogledaj sve destinacije &#128269;</a></p>
     </div>
 </main>

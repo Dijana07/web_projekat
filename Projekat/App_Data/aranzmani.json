@@ -1,0 +1,365 @@
+﻿[
+  {
+    "Naziv": "Medeljin - Grad proleća",
+    "TipAranzmana": "POLUPANSION",
+    "TipPrevoza": "AVION",
+    "Lokacija": "Medeljin, Kolumbija",
+    "DatumPocetka": "10/04/2026",
+    "DatumZavrsetka": "20/04/2026",
+    "MaxBrojPutnika": 30,
+    "Opis": "Upoznajte šareni Medeljin, grad večnog proleća i festivalskog duha.",
+    "Program": "Obilasci centra, vožnja žičarom, poseta Botaničkoj bašti i Guatapé jezeru.",
+    "PutanjaPostera": "images/medeljin.jpg",
+    "Smestaj": {
+      "TipSmestaja": "HOTEL",
+      "Naziv": "Hotel Primavera",
+      "BrojZvezdica": 4,
+      "Bazen": true,
+      "SpaCentar": true,
+      "PrilagodjenoZaInv": true,
+      "WiFi": true,
+      "ListaSmestJedinica": [
+        {
+          "BrojGostiju": 1,
+          "KucniLjubimci": true,
+          "Cena": 750
+        },
+        {
+          "BrojGostiju": 2,
+          "KucniLjubimci": false,
+          "Cena": 1200
+        }
+      ]
+    }
+  },
+  {
+    "Naziv": "Rio de Žaneiro - Samba i plaže",
+    "TipAranzmana": "ALL_INCLUSIVE",
+    "TipPrevoza": "AVION",
+    "Lokacija": "Rio de Žaneiro, Brazil",
+    "DatumPocetka": "15/02/2026",
+    "DatumZavrsetka": "25/02/2026",
+    "MaxBrojPutnika": 40,
+    "Opis": "Doživite nezaboravan karneval i uživajte na plažama Copacabana i Ipanema.",
+    "Program": "Karnevalska povorka, poseta Hristu Spasitelju i obilazak Sugarloaf planine.",
+    "PutanjaPostera": "images/rio.jpg",
+    "Smestaj": {
+      "TipSmestaja": "HOTEL",
+      "Naziv": "Copacabana Palace",
+      "BrojZvezdica": 5,
+      "Bazen": true,
+      "SpaCentar": true,
+      "PrilagodjenoZaInv": true,
+      "WiFi": true,
+      "ListaSmestJedinica": [
+        {
+          "BrojGostiju": 2,
+          "KucniLjubimci": false,
+          "Cena": 1600
+        },
+        {
+          "BrojGostiju": 3,
+          "KucniLjubimci": true,
+          "Cena": 2000
+        }
+      ]
+    }
+  },
+  {
+    "Naziv": "Njujork - Grad koji nikad ne spava",
+    "TipAranzmana": "NAJAM_APARTMANA",
+    "TipPrevoza": "AVION",
+    "Lokacija": "Njujork, SAD",
+    "DatumPocetka": "01/05/2026",
+    "DatumZavrsetka": "10/05/2026",
+    "MaxBrojPutnika": 25,
+    "Opis": "Posetite znamenitosti Velike jabuke: Central Park, Times Square i Empire State Building.",
+    "Program": "Broadway predstava, poseta Muzeju moderne umetnosti i vožnja brodom do Statue slobode.",
+    "PutanjaPostera": "images/nyc.jpg",
+    "Smestaj": {
+      "TipSmestaja": "VILA",
+      "Naziv": "Times Square Apartments",
+      "BrojZvezdica": 3,
+      "Bazen": false,
+      "SpaCentar": false,
+      "PrilagodjenoZaInv": true,
+      "WiFi": true,
+      "ListaSmestJedinica": [
+        {
+          "BrojGostiju": 2,
+          "KucniLjubimci": false,
+          "Cena": 950
+        },
+        {
+          "BrojGostiju": 4,
+          "KucniLjubimci": true,
+          "Cena": 1500
+        }
+      ]
+    }
+  },
+  {
+    "Naziv": "London - Kraljevski doživljaj",
+    "TipAranzmana": "NOCENJE_SA_DORUCKOM",
+    "TipPrevoza": "AVION",
+    "Lokacija": "London, Velika Britanija",
+    "DatumPocetka": "12/06/2026",
+    "DatumZavrsetka": "19/06/2026",
+    "MaxBrojPutnika": 20,
+    "Opis": "Posetite Buckinghamsku palatu, Big Ben i Tower Bridge.",
+    "Program": "Vožnja London Eye-om, obilazak Britanskog muzeja i Camden marketa.",
+    "PutanjaPostera": "images/london.jpg",
+    "Smestaj": {
+      "TipSmestaja": "HOTEL",
+      "Naziv": "Royal Inn",
+      "BrojZvezdica": 4,
+      "Bazen": true,
+      "SpaCentar": true,
+      "PrilagodjenoZaInv": true,
+      "WiFi": true,
+      "ListaSmestJedinica": [
+        {
+          "BrojGostiju": 1,
+          "KucniLjubimci": false,
+          "Cena": 350
+        },
+        {
+          "BrojGostiju": 2,
+          "KucniLjubimci": false,
+          "Cena": 450
+        }
+      ]
+    }
+  },
+  {
+    "Naziv": "Pariz - Grad svetlosti",
+    "TipAranzmana": "PUN_PANSION",
+    "TipPrevoza": "AVION",
+    "Lokacija": "Pariz, Francuska",
+    "DatumPocetka": "05/09/2026",
+    "DatumZavrsetka": "12/09/2026",
+    "MaxBrojPutnika": 35,
+    "Opis": "Romantični Pariz sa Ajfelovim tornjem, Luvrom i Monmartrima.",
+    "Program": "Poseta Luvru, krstarenje Senom i šetnja Latinskom četvrti.",
+    "PutanjaPostera": "images/paris.jpg",
+    "Smestaj": {
+      "TipSmestaja": "HOTEL",
+      "Naziv": "Hotel Lumière",
+      "BrojZvezdica": 5,
+      "Bazen": true,
+      "SpaCentar": true,
+      "PrilagodjenoZaInv": true,
+      "WiFi": true,
+      "ListaSmestJedinica": [
+        {
+          "BrojGostiju": 2,
+          "KucniLjubimci": false,
+          "Cena": 950
+        },
+        {
+          "BrojGostiju": 4,
+          "KucniLjubimci": true,
+          "Cena": 1700
+        }
+      ]
+    }
+  },
+  {
+    "Naziv": "Jezero Komo - Italijanski biser",
+    "TipAranzmana": "POLUPANSION",
+    "TipPrevoza": "AUTOBUS_AVION",
+    "Lokacija": "Komo, Italija",
+    "DatumPocetka": "20/07/2026",
+    "DatumZavrsetka": "27/07/2026",
+    "MaxBrojPutnika": 15,
+    "Opis": "Luksuzno putovanje na jezero Komo sa obilascima vila i vinograda.",
+    "Program": "Krstarenje jezerom, poseta Belagio i ekskurzija u Milano.",
+    "PutanjaPostera": "images/como.jpg",
+    "Smestaj": {
+      "TipSmestaja": "VILA",
+      "Naziv": "Villa Bella",
+      "BrojZvezdica": 5,
+      "Bazen": true,
+      "SpaCentar": false,
+      "PrilagodjenoZaInv": false,
+      "WiFi": true,
+      "ListaSmestJedinica": [
+        {
+          "BrojGostiju": 2,
+          "KucniLjubimci": true,
+          "Cena": 1100
+        },
+        {
+          "BrojGostiju": 4,
+          "KucniLjubimci": false,
+          "Cena": 1500
+        }
+      ]
+    }
+  },
+  {
+    "Naziv": "Rim - Večni grad",
+    "TipAranzmana": "PUN_PANSION",
+    "TipPrevoza": "AVION",
+    "Lokacija": "Rim, Italija",
+    "DatumPocetka": "01/10/2026",
+    "DatumZavrsetka": "08/10/2026",
+    "MaxBrojPutnika": 40,
+    "Opis": "Otkrijte Koloseum, Forum Romanum i Vatikan.",
+    "Program": "Poseta Panteonu, šetnja Trastevereom i bacanje novčića u Fontanu di Trevi.",
+    "PutanjaPostera": "images/rome.jpg",
+    "Smestaj": {
+      "TipSmestaja": "HOTEL",
+      "Naziv": "Hotel Roma",
+      "BrojZvezdica": 4,
+      "Bazen": false,
+      "SpaCentar": true,
+      "PrilagodjenoZaInv": true,
+      "WiFi": true,
+      "ListaSmestJedinica": [
+        {
+          "BrojGostiju": 2,
+          "KucniLjubimci": false,
+          "Cena": 500
+        },
+        {
+          "BrojGostiju": 3,
+          "KucniLjubimci": true,
+          "Cena": 750
+        }
+      ]
+    }
+  },
+  {
+    "Naziv": "Tokio - Tradicija i futurizam",
+    "TipAranzmana": "ALL_INCLUSIVE",
+    "TipPrevoza": "AVION",
+    "Lokacija": "Tokio, Japan",
+    "DatumPocetka": "15/03/2026",
+    "DatumZavrsetka": "25/03/2026",
+    "MaxBrojPutnika": 25,
+    "Opis": "Iskusite kontrast starog i modernog Japana.",
+    "Program": "Poseta hramu Senso-ji, šoping u Shibuyi i izlet na planinu Fudži.",
+    "PutanjaPostera": "images/tokyo.jpg",
+    "Smestaj": {
+      "TipSmestaja": "HOTEL",
+      "Naziv": "Sakura Hotel",
+      "BrojZvezdica": 4,
+      "Bazen": true,
+      "SpaCentar": true,
+      "PrilagodjenoZaInv": true,
+      "WiFi": true,
+      "ListaSmestJedinica": [
+        {
+          "BrojGostiju": 1,
+          "KucniLjubimci": false,
+          "Cena": 950
+        },
+        {
+          "BrojGostiju": 2,
+          "KucniLjubimci": true,
+          "Cena": 1450
+        }
+      ]
+    }
+  },
+  {
+    "Naziv": "Buenos Aires - Tango i strast",
+    "TipAranzmana": "POLUPANSION",
+    "TipPrevoza": "AVION",
+    "Lokacija": "Buenos Aires, Argentina",
+    "DatumPocetka": "10/11/2026",
+    "DatumZavrsetka": "20/11/2026",
+    "MaxBrojPutnika": 30,
+    "Opis": "Glavni grad Argentine poznat po tangu, Pampama i izvrsnim biftecima.",
+    "Program": "Časovi tanga, obilazak četvrti La Boca i stadion Bombonera.",
+    "PutanjaPostera": "images/buenosaires.jpg",
+    "Smestaj": {
+      "TipSmestaja": "HOTEL",
+      "Naziv": "Hotel Tango",
+      "BrojZvezdica": 4,
+      "Bazen": true,
+      "SpaCentar": false,
+      "PrilagodjenoZaInv": true,
+      "WiFi": true,
+      "ListaSmestJedinica": [
+        {
+          "BrojGostiju": 2,
+          "KucniLjubimci": false,
+          "Cena": 700
+        },
+        {
+          "BrojGostiju": 3,
+          "KucniLjubimci": true,
+          "Cena": 1100
+        }
+      ]
+    }
+  },
+  {
+    "Naziv": "Marakeš - Egzotika Maroka",
+    "TipAranzmana": "ALL_INCLUSIVE",
+    "TipPrevoza": "AVION",
+    "Lokacija": "Marakeš, Maroko",
+    "DatumPocetka": "05/12/2025",
+    "DatumZavrsetka": "15/12/2025",
+    "MaxBrojPutnika": 20,
+    "Opis": "Putovanje kroz pijace, palate i pustinje Maroka.",
+    "Program": "Obilazak Djemaa el-Fna, vožnja kamilama i izlet u Atlas planine.",
+    "PutanjaPostera": "images/marrakech.jpg",
+    "Smestaj": {
+      "TipSmestaja": "VILA",
+      "Naziv": "Riad Oasis",
+      "BrojZvezdica": 5,
+      "Bazen": true,
+      "SpaCentar": true,
+      "PrilagodjenoZaInv": false,
+      "WiFi": true,
+      "ListaSmestJedinica": [
+        {
+          "BrojGostiju": 2,
+          "KucniLjubimci": true,
+          "Cena": 900
+        },
+        {
+          "BrojGostiju": 4,
+          "KucniLjubimci": false,
+          "Cena": 1400
+        }
+      ]
+    }
+  },
+  {
+    "Naziv": "Dubai - Luksuz i budućnost",
+    "TipAranzmana": "ALL_INCLUSIVE",
+    "TipPrevoza": "AVION",
+    "Lokacija": "Dubai, UAE",
+    "DatumPocetka": "01/08/2026",
+    "DatumZavrsetka": "10/08/2026",
+    "MaxBrojPutnika": 50,
+    "Opis": "Uživajte u modernoj arhitekturi, pustinji i šopingu bez granica.",
+    "Program": "Poseta Burj Khalifi, safari u pustinji i krstarenje marinom.",
+    "PutanjaPostera": "images/dubai.jpg",
+    "Smestaj": {
+      "TipSmestaja": "HOTEL",
+      "Naziv": "Atlantis The Palm",
+      "BrojZvezdica": 5,
+      "Bazen": true,
+      "SpaCentar": true,
+      "PrilagodjenoZaInv": true,
+      "WiFi": true,
+      "ListaSmestJedinica": [
+        {
+          "BrojGostiju": 2,
+          "KucniLjubimci": false,
+          "Cena": 1400
+        },
+        {
+          "BrojGostiju": 4,
+          "KucniLjubimci": true,
+          "Cena": 2300
+        }
+      ]
+    }
+  }
+]

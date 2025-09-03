@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Drawing;
@@ -43,6 +44,18 @@ namespace Projekat.Models
         public Smestaj Smestaj { get; set; } = new Smestaj();
 
         public bool Obrisan {  get; set; }
+
+        [JsonIgnore]
+        public decimal MinCena
+        {
+            get
+            {
+                if (Smestaj != null && Smestaj.ListaSmestJedinica != null && Smestaj.ListaSmestJedinica.Any())
+                    return Smestaj.ListaSmestJedinica.Min(sj => sj.Cena) ?? 0;
+
+                return 0;
+            }
+        }
 
         public Aranzman(string naziv, TipAranzmana tipAranzmana, TipPrevoza tipPrevoza, string lokacija, DateTime datumPocetka, DateTime datumZavrsetka, int maxBrojPutnika, string opis, string program, string putanjaPostera, Smestaj smestaj, bool obrisan)
         {

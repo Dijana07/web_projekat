@@ -13,11 +13,11 @@ namespace Projekat.Models
         public bool KucniLjubimci { get; set; }
 
         [Required(ErrorMessage = "Cena nije dobro uneta.")]
-        public double? Cena { get; set; }
+        public decimal? Cena { get; set; }
 
         public bool Obrisana { get; set; }
 
-        public SmestajnaJedinica(int brojGostiju, bool kucniLjubimci, double cena, bool obrisana)
+        public SmestajnaJedinica(int brojGostiju, bool kucniLjubimci, decimal cena, bool obrisana)
         {
             BrojGostiju = brojGostiju;
             KucniLjubimci = kucniLjubimci;

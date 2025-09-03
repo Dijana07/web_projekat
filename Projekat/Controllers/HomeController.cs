@@ -13,6 +13,13 @@ namespace Projekat.Controllers
         {
             var korisnici = HttpContext.Application["Korisnici"] as List<Korisnik>;
             ViewBag.korisnici = korisnici ?? new List<Korisnik>();
+
+            var aranzmani = HttpContext.Application["Aranzmani"] as List<Aranzman>;
+            ViewBag.aranzmani = aranzmani ?? new List<Aranzman>();
+
+            aranzmani = aranzmani.OrderBy(a => a.MinCena).ToList();
+            var najboljaPonuda = aranzmani.Take(5).ToList();
+            ViewBag.najboljaPonuda = najboljaPonuda ?? new List<Aranzman>();
             return View();
         }
 

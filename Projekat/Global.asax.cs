@@ -28,9 +28,12 @@ namespace Projekat
 
             settings.Converters = new List<JsonConverter> { new StringEnumConverter() };
             settings.DateFormatString = "dd/MM/yyyy";
+            settings.DateParseHandling = DateParseHandling.DateTime;
 
             List<Korisnik> korisnici = UcitajKorisnike();
             HttpContext.Current.Application["Korisnici"] = korisnici;
+            List<Aranzman> aranzmani = UcitajAranzmane();
+            HttpContext.Current.Application["Aranzmani"] = aranzmani;
         }
 
         private List<T> CitanjeIzFajla<T>(string path)
@@ -50,6 +53,13 @@ namespace Projekat
             var korisnici = CitanjeIzFajla<Korisnik>(usersPath);
 
             return korisnici;
+        }
+
+        private List<Aranzman> UcitajAranzmane()
+        {
+            string aranzmaniPath = Server.MapPath("~/App_Data/aranzmani.json");
+            var aranzmani = CitanjeIzFajla<Aranzman>(aranzmaniPath);
+            return aranzmani;
         }
     }
 
