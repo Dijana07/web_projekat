@@ -34,6 +34,8 @@ textarea {
     flex-direction: row;
     flex-wrap: wrap;
     gap: 20px;
+    justify-content: center;
+    align-items: center;
 }
 
 .scroll-item {
@@ -42,6 +44,13 @@ textarea {
     height: 300px;
     background-color: #f8f9fa; 
     border-radius: 5px;
+    text-align: center;
+}
+
+.scroll-item a{
+    color: black;
+    text-decoration: none;
+    font-size: inherit;
 }
 
 .scroll-item img {
@@ -52,11 +61,6 @@ textarea {
 
 .scroll-item h4 {
     background-color: rgb(255, 255, 255, 0.7);
-    text-align: center;
-}
-
-.scroll-item h5 {
-    text-align:center;
 }
 
 .cover {
@@ -109,4 +113,86 @@ textarea {
 
 .search-container {
     text-align: center;
+    background-image: url('../Content/pozadina2.jpg');
+    padding: 10px;
+}
+
+.search-options {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(46, 91, 199, 0.4);
+    height: 300px;
+    color: black;
+}
+
+.search-options button {
+    border-radius: 10%;
+    background-color: antiquewhite;
+    width: 120px;
+    font-size: large;
+}
+
+.search-options button:hover {
+    background-color: cornflowerblue;
+    color: white
+}
+
+.search-options-row {
+    margin-bottom: 20px;
+}
+
+.message {
+    width: 250px;
+    background-color: antiquewhite;
+    font-size: large;
+    padding: 10px;
+    color: black;
+}
+
+.sort-options {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    margin-top: 20px;
+    justify-content:flex-end;
+    color: black;
+}
+
+.details-container {
+    width: 60%;
+    display:flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.details-container img{
+    width: 400px;
+    flex-shrink: 0;
+}
+
+.links {
+    display: flex;
+    flex-direction: row;
+    color: black;
+    width: 100%;
+}
+
+.links a {
+    text-decoration: none;
+    color: black;
+}
+
+.details-all-info {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+}
+
+.details-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }

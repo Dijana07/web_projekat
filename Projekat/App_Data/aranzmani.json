@@ -1,5 +1,7 @@
 ﻿[
   {
+    "Obrisan": false,
+    "Id": 1,
     "Naziv": "Medeljin - Grad proleća",
     "TipAranzmana": "POLUPANSION",
     "TipPrevoza": "AVION",
@@ -33,6 +35,8 @@
     }
   },
   {
+    "Obrisan": false,
+    "Id": 2,
     "Naziv": "Rio de Žaneiro - Samba i plaže",
     "TipAranzmana": "ALL_INCLUSIVE",
     "TipPrevoza": "AVION",
@@ -66,6 +70,8 @@
     }
   },
   {
+    "Obrisan": false,
+    "Id": 3,
     "Naziv": "Njujork - Grad koji nikad ne spava",
     "TipAranzmana": "NAJAM_APARTMANA",
     "TipPrevoza": "AVION",
@@ -99,6 +105,8 @@
     }
   },
   {
+    "Obrisan": false,
+    "Id": 4,
     "Naziv": "London - Kraljevski doživljaj",
     "TipAranzmana": "NOCENJE_SA_DORUCKOM",
     "TipPrevoza": "AVION",
@@ -132,6 +140,8 @@
     }
   },
   {
+    "Obrisan": false,
+    "Id": 5,
     "Naziv": "Pariz - Grad svetlosti",
     "TipAranzmana": "PUN_PANSION",
     "TipPrevoza": "AVION",
@@ -165,6 +175,8 @@
     }
   },
   {
+    "Obrisan": false,
+    "Id": 6,
     "Naziv": "Jezero Komo - Italijanski biser",
     "TipAranzmana": "POLUPANSION",
     "TipPrevoza": "AUTOBUS_AVION",
@@ -198,6 +210,8 @@
     }
   },
   {
+    "Obrisan": false,
+    "Id": 7,
     "Naziv": "Rim - Večni grad",
     "TipAranzmana": "PUN_PANSION",
     "TipPrevoza": "AVION",
@@ -231,6 +245,8 @@
     }
   },
   {
+    "Obrisan": false,
+    "Id": 8,
     "Naziv": "Tokio - Tradicija i futurizam",
     "TipAranzmana": "ALL_INCLUSIVE",
     "TipPrevoza": "AVION",
@@ -264,6 +280,8 @@
     }
   },
   {
+    "Obrisan": false,
+    "Id": 9,
     "Naziv": "Buenos Aires - Tango i strast",
     "TipAranzmana": "POLUPANSION",
     "TipPrevoza": "AVION",
@@ -297,12 +315,14 @@
     }
   },
   {
+    "Obrisan": false,
+    "Id": 10,
     "Naziv": "Marakeš - Egzotika Maroka",
     "TipAranzmana": "ALL_INCLUSIVE",
     "TipPrevoza": "AVION",
     "Lokacija": "Marakeš, Maroko",
-    "DatumPocetka": "05/12/2025",
-    "DatumZavrsetka": "15/12/2025",
+    "DatumPocetka": "05/12/2026",
+    "DatumZavrsetka": "15/12/2026",
     "MaxBrojPutnika": 20,
     "Opis": "Putovanje kroz pijace, palate i pustinje Maroka.",
     "Program": "Obilazak Djemaa el-Fna, vožnja kamilama i izlet u Atlas planine.",
@@ -330,6 +350,8 @@
     }
   },
   {
+    "Obrisan": false,
+    "Id": 11,
     "Naziv": "Dubai - Luksuz i budućnost",
     "TipAranzmana": "ALL_INCLUSIVE",
     "TipPrevoza": "AVION",

@@ -4,17 +4,87 @@
 }
 
 <main class="search-container">
-    <h1> Pretraga: </h1>
-    <br />
+    <form method="get" action="@Url.Action("Filter", "Search")">
+        <div class="search-options">
+
+            <h1> Pretraga: </h1>
+            <br />
+            <div class="search-options-row">
+                <label for="DatumPocetkaMin">Sa datumom početka od: </label>
+                <input type="date" id="DatumPocetkaMin" name="DatumPocetkaMin"
+                       value="@(Request["DatumPocetkaMin"] ?? "")">
+                <label for="DatumPocetkaMax"> do: </label>
+                <input type="date" id="DatumPocetkaMax" name="DatumPocetkaMax"
+                       value="@(Request["DatumPocetkaMax"] ?? "")">
+                <label for="DatumZavrsetkaMin">&nbsp;&nbsp; &nbsp; Sa datumom završetka od: </label>
+                <input type="date" id="DatumZavrsetkaMin" name="DatumZavrsetkaMin"
+                       value="@(Request["DatumZavrsetkaMin"] ?? "")">
+                <label for="DatumZavrsetkaMax"> do: </label>
+                <input type="date" id="DatumZavrsetkaMax" name="DatumZavrsetkaMax"
+                       value="@(Request["DatumZavrsetkaMax"] ?? "")">
+            </div>
+
+            <div class="search-options-row">
+                <select title="TipPrevozaSelect" name="TipPrevoza">
+                    <option value="">Tip prevoza</option>
+                    <option value="AUTOBUS" @(Request["TipPrevoza"] == "AUTOBUS" ? "selected" : "")>Autobus</option>
+                    <option value="AVION" @(Request["TipPrevoza"] == "AVION" ? "selected" : "")>Avion</option>
+                    <option value="AUTOBUS_AVION" @(Request["TipPrevoza"] == "AUTOBUS_AVION" ? "selected" : "")>Autobus i avion</option>
+                    <option value="INDIVIDUALAN" @(Request["TipPrevoza"] == "INDIVIDUALAN" ? "selected" : "")>Individualan</option>
+                    <option value="OSTALO" @(Request["TipPrevoza"] == "OSTALO" ? "selected" : "")>Ostalo</option>
+                </select>
+
+                <select title="TipAranzmanaSelect" name="TipAranzmana">
+                    <option value="">Tip aranžmana</option>
+                    <option value="NOCENJE_SA_DORUCKOM" @(Request["TipAranzmana"] == "NOCENJE_SA_DORUCKOM" ? "selected" : "")>Noćenje sa doručkom</option>
+                    <option value="POLUPANSION" @(Request["TipAranzmana"] == "POLUPANSION" ? "selected" : "")>Polupansion</option>
+                    <option value="PUN_PANSION" @(Request["TipAranzmana"] == "PUN_PANSION" ? "selected" : "")>Pun pansion</option>
+                    <option value="ALL_INCLUSIVE" @(Request["TipAranzmana"] == "ALL_INCLUSIVE" ? "selected" : "")>All inclusive</option>
+                    <option value="NAJAM_APARTMANA" @(Request["TipAranzmana"] == "NAJAM_APARTMANA" ? "selected" : "")>Najam apartmana</option>
+                </select>
+
+                <input type="text" name="Naziv" placeholder="Naziv lokacije" />
+            </div>
+            <button type="submit"> Pretražite </button>
+        </div>
+        <div class="sort-options">
+            <label for="Sortiranje">Sortiraj: </label>
+            <select title="Sortiranje" name="Sortiranje" onchange="this.form.submit();">
+                <option value="">Podrazumevano</option>
+                <option value="naziv_opadajuce" @(Request["Sortiranje"] == "naziv_opadajuce" ? "selected" : "")>Po nazivu: opadajuće</option>
+                <option value="naziv_rastuce" @(Request["Sortiranje"] == "naziv_rastuce" ? "selected" : "")>Po nazivu: rastuće</option>
+                <option value="pocetak_opadajuce" @(Request["Sortiranje"] == "pocetak_opadajuce" ? "selected" : "")>Po datumu početka putovanja: opadajuće</option>
+                <option value="pocetak_rastuce" @(Request["Sortiranje"] == "pocetak_rastuce" ? "selected" : "")>Po datumu početka putovanja: rastuće</option>
+                <option value="zavrsetak_opadajuce" @(Request["Sortiranje"] == "zavrsetak_opadajuce" ? "selected" : "")>Po datumu završetka putovanja: opadajuće</option>
+                <option value="zavrsetak_rastuce" @(Request["Sortiranje"] == "zavrsetak_rastuce" ? "selected" : "")>Po datumu završetka putovanja: rastuće</option>
+            </select>
+        </div>
+    </form>
     <br />
     <div class="search-row">
-        @foreach (Projekat.Models.Aranzman a in ViewBag.aranzmani)
+        @{
+            var aranzmani = ViewBag.aranzmani as List<Projekat.Models.Aranzman> ?? new List<Projekat.Models.Aranzman>();
+        }
+
+        @if (!aranzmani.Any())
         {
-            <section class="scroll-item">
-                <h4>@a.Lokacija</h4>
-                <img src="~/Content/@a.PutanjaPostera" alt="@a.Lokacija" />
-                <h5>Cena već od: @a.MinCena €</h5>
-            </section>
+            <div class="message">
+                <p> Trenutno nemamo takvu ponudu. </p>
+            </div>
+        }
+        else
+        {
+            foreach (var a in aranzmani)
+            {
+                <section class="scroll-item">
+                    <a href="@Url.Action("Index", "Details")">
+                        <h4>@a.Lokacija</h4>
+                        <img src="~/Content/@a.PutanjaPostera" alt="@a.Lokacija" />
+                        <h5>Cena već od: @a.MinCena €</h5>
+                        <p> Od @a.DatumPocetka.ToString("dd/MM/yyyy") do @a.DatumZavrsetka.ToString("dd/MM/yyyy")</p>
+                    </a>
+                </section>
+            }
         }
     </div>
 </main>

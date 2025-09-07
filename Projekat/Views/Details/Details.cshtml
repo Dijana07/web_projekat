@@ -1,0 +1,27 @@
+﻿@{
+    ViewBag.Title = "Index";
+}
+
+@model Projekat.Models.Aranzman
+
+<main>
+    <div class="details-container">
+        <div class="links">
+            <h4><a href="@Url.Action("Index", "Home")">Početna stranica&nbsp;</a></h4>
+            <h4>> @Model.Lokacija</h4>
+        </div>
+        <div class="details-all-info">
+            <img src="~/Content/@Model.PutanjaPostera" alt="@Model.Lokacija" />
+            <div class="details-info">
+                <h2><i> @Model.Lokacija </i></h2>
+                <p>
+                    Od @Model.DatumPocetka.ToString("dd/MM/yyyy")
+                    do @Model.DatumZavrsetka.ToString("dd/MM/yyyy")
+                </p>
+                <p> Opis: @Model.Opis </p>
+                <p> Tip prevoza: @Model.GetTipPrevoza()</p>
+                <p> Tip aranžmana: @Model.GetTipAranzmana()</p>
+            </div>
+        </div>
+    </div>
+</main>

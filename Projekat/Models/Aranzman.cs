@@ -24,10 +24,10 @@ namespace Projekat.Models
         public string Lokacija { get; set; }
 
         [Required(ErrorMessage = "Datum pocetka aranzmana nije dobro unet.")]
-        public DateTime? DatumPocetka { get; set; }
+        public DateTime DatumPocetka { get; set; }
 
         [Required(ErrorMessage = "Datum zavrsetka aranzmana nije dobro unet.")]
-        public DateTime? DatumZavrsetka { get; set; }
+        public DateTime DatumZavrsetka { get; set; }
 
         [Required(ErrorMessage = "Maksimalan broj putnika nije dobro unet.")]
         public int? MaxBrojPutnika { get; set; }
@@ -57,7 +57,10 @@ namespace Projekat.Models
             }
         }
 
-        public Aranzman(string naziv, TipAranzmana tipAranzmana, TipPrevoza tipPrevoza, string lokacija, DateTime datumPocetka, DateTime datumZavrsetka, int maxBrojPutnika, string opis, string program, string putanjaPostera, Smestaj smestaj, bool obrisan)
+        
+        public int Id { get; set; }
+
+        public Aranzman(string naziv, TipAranzmana tipAranzmana, TipPrevoza tipPrevoza, string lokacija, DateTime datumPocetka, DateTime datumZavrsetka, int maxBrojPutnika, string opis, string program, string putanjaPostera, Smestaj smestaj, bool obrisan, int id)
         {
             Naziv = naziv;
             TipAranzmana = tipAranzmana;
@@ -71,8 +74,35 @@ namespace Projekat.Models
             PutanjaPostera = putanjaPostera;
             Smestaj = smestaj;
             Obrisan = obrisan;
+            Id = id;
         }
 
         public Aranzman() { }
+
+        public string GetTipPrevoza()
+        {
+            switch (TipPrevoza)
+            {
+                case (TipPrevoza.INDIVIDUALAN): return "individualan";
+                case (TipPrevoza.AUTOBUS): return "autobus";
+                case (TipPrevoza.AVION): return "avion";
+                case (TipPrevoza.AUTOBUS_AVION): return "autobus i avion";
+                case (TipPrevoza.OSTALO): return "ostalo";
+                default: return "ostalo";
+            }
+        }
+
+        public string GetTipAranzmana()
+        {
+            switch (TipAranzmana)
+            {
+                case (TipAranzmana.ALL_INCLUSIVE): return "all inclusive";
+                case (TipAranzmana.NAJAM_APARTMANA): return "najam apartmana";
+                case (TipAranzmana.NOCENJE_SA_DORUCKOM): return "noćenje sa doručkom";
+                case (TipAranzmana.PUN_PANSION): return "pun pansion";
+                case (TipAranzmana.POLUPANSION): return "polupansion";
+                default: return "najam apartmana";
+            }
+        }
     }
 }

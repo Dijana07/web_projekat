@@ -25,8 +25,7 @@ namespace Projekat
             FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
 
-
-            settings.Converters = new List<JsonConverter> { new StringEnumConverter() };
+			settings.Converters = new List<JsonConverter> { new StringEnumConverter() };
             settings.DateFormatString = "dd/MM/yyyy";
             settings.DateParseHandling = DateParseHandling.DateTime;
 

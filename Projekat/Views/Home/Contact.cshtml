@@ -2,17 +2,31 @@
     ViewBag.Title = "Kontakt";
 }
 <main aria-labelledby="title">
-    <h2 id="title">@ViewBag.Title.</h2>
-    <h3>@ViewBag.Message</h3>
+    <h2 id="title">@ViewBag.Title</h2>
 
-    <address>
-        One Microsoft Way<br />
-        Redmond, WA 98052-6399<br />
-        <abbr title="Phone">P:</abbr>
-        425.555.0100
-    </address>
+    <section class="contact-info">
+        <h4>Adresa kancelarije:</h4>
+        <address>
+            Morena Travel d.o.o.<br />
+            Bulevar Oslobođenja 100<br />
+            Novi Sad, Srbija<br />
+            Telefon: +381 21 1234 567<br />
+            Fax: +381 21 7654 321
+        </address>
 
-    <address>
-        <strong>Korisnička podrška:</strong>   <a href="mailto:morenatravel@mail.com">morenatravel@mail.com</a><br />
-    </address>
+        <h4>Email:</h4>
+        <address>
+            <strong>Opšta podrška:</strong>
+            <a href="mailto:info@morenatravel.com">info@morenatravel.com</a><br />
+            <strong>Korisnička podrška:</strong>
+            <a href="mailto:support@morenatravel.com">support@morenatravel.com</a>
+        </address>
+
+        <h4>Radno vreme:</h4>
+        <p>
+            Ponedeljak - Petak: 09:00 - 18:00<br />
+            Subota: 10:00 - 14:00<br />
+            Nedelja: Zatvoreno
+        </p>
+    </section>
 </main>
