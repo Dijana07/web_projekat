@@ -17,12 +17,15 @@ namespace Projekat.Models
 
         public bool Obrisana { get; set; }
 
-        public SmestajnaJedinica(int brojGostiju, bool kucniLjubimci, decimal cena, bool obrisana)
+        public bool Zauzeta { get; set; }
+
+        public SmestajnaJedinica(int brojGostiju, bool kucniLjubimci, decimal cena, bool obrisana, bool zauzeta)
         {
             BrojGostiju = brojGostiju;
             KucniLjubimci = kucniLjubimci;
             Cena = cena;
             Obrisana = obrisana;
+            Zauzeta = zauzeta;
         }
 
         public SmestajnaJedinica() { }

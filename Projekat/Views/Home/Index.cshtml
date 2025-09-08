@@ -14,7 +14,7 @@
     <h2> Najbolje ponude:</h2>
     <br />
     <div class="scrollable-row">
-        @foreach (Projekat.Models.Aranzman a in ViewBag.najboljaPonuda)
+        @foreach (var a in ViewBag.najboljaPonuda)
         {
             <section class="scroll-item">
                 <a href="@Url.Action("Index", "Details", new { id = a.Id })">

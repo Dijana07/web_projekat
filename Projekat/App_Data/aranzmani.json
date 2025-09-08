@@ -9,30 +9,40 @@
     "DatumPocetka": "10/04/2026",
     "DatumZavrsetka": "20/04/2026",
     "MaxBrojPutnika": 30,
-    "Opis": "Upoznajte šareni Medeljin, grad večnog proleća i festivalskog duha.",
-    "Program": "Obilasci centra, vožnja žičarom, poseta Botaničkoj bašti i Guatapé jezeru.",
+    "Opis": "Upoznajte šareni Medeljin, grad večnog proleća i festivalskog duha. Otkrijte njegovu bogatu kulturu, umetnost i prirodne lepote, od panoramskih vožnji žičarom do slikovitih sela i tropskih ostrva.",
+    "Program": "Obilasci centra Medeljina i Botero trga, vožnja žičarom sa pogledom na grad, poseta Botaničkoj bašti, izlet u šareno selo Guatapé i uspon na stenu El Peñol, celodnevni izlet na Rosario ostrva sa opuštanjem na plažama i uživanjem u kristalno čistoj vodi.",
     "PutanjaPostera": "images/medeljin.jpg",
-    "Smestaj": {
-      "TipSmestaja": "HOTEL",
-      "Naziv": "Hotel Primavera",
-      "BrojZvezdica": 4,
-      "Bazen": true,
-      "SpaCentar": true,
-      "PrilagodjenoZaInv": true,
-      "WiFi": true,
-      "ListaSmestJedinica": [
-        {
-          "BrojGostiju": 1,
-          "KucniLjubimci": true,
-          "Cena": 750
-        },
-        {
-          "BrojGostiju": 2,
-          "KucniLjubimci": false,
-          "Cena": 1200
-        }
-      ]
-    }
+    "Smestaji": [
+      {
+        "TipSmestaja": "HOTEL",
+        "Naziv": "Hotel Primavera",
+        "BrojZvezdica": 4,
+        "Bazen": true,
+        "SpaCentar": true,
+        "PrilagodjenoZaInv": true,
+        "WiFi": true,
+        "PutanjeSlika": [
+          "smestaji/primavera1.jpg",
+          "smestaji/primavera2.jpg"
+        ],
+        "ListaSmestJedinica": [
+          {
+            "BrojGostiju": 1,
+            "KucniLjubimci": true,
+            "Cena": 2000,
+            "Obrisana": false,
+            "Zauzeta": false
+          },
+          {
+            "BrojGostiju": 2,
+            "KucniLjubimci": false,
+            "Cena": 2400,
+            "Obrisana": false,
+            "Zauzeta": false
+          }
+        ]
+      }
+    ]
   },
   {
     "Obrisan": false,
@@ -44,30 +54,41 @@
     "DatumPocetka": "15/02/2026",
     "DatumZavrsetka": "25/02/2026",
     "MaxBrojPutnika": 40,
-    "Opis": "Doživite nezaboravan karneval i uživajte na plažama Copacabana i Ipanema.",
-    "Program": "Karnevalska povorka, poseta Hristu Spasitelju i obilazak Sugarloaf planine.",
+    "Opis": "Doživite nezaboravan karneval i uživajte na čuvenim plažama Copacabana i Ipanema. Posetite najpoznatije znamenitosti Ria, od spektakularnih pogleda sa Glave šećera i statue Hrista Spasitelja, do šarenih Selaron stepenica i modernog Olimpijskog bulevara. Otkrijte spoj kulture, muzike i sporta u ovom magičnom gradu.",
+    "Program": "Karnevalska povorka, poseta Hristu Spasitelju na brdu Korkovado, obilazak Glave šećera, šetnja kroz Lage park, razgledanje Selaron stepenica, obilazak Olimpijskog bulevara, poseta stadionu Marakana i slobodno vreme na Copacabana i Ipanema plažama.",
     "PutanjaPostera": "images/rio.jpg",
-    "Smestaj": {
-      "TipSmestaja": "HOTEL",
-      "Naziv": "Copacabana Palace",
-      "BrojZvezdica": 5,
-      "Bazen": true,
-      "SpaCentar": true,
-      "PrilagodjenoZaInv": true,
-      "WiFi": true,
-      "ListaSmestJedinica": [
-        {
-          "BrojGostiju": 2,
-          "KucniLjubimci": false,
-          "Cena": 1600
-        },
-        {
-          "BrojGostiju": 3,
-          "KucniLjubimci": true,
-          "Cena": 2000
-        }
-      ]
-    }
+    "Smestaji": [
+      {
+        "TipSmestaja": "HOTEL",
+        "Naziv": "Copacabana Palace",
+        "BrojZvezdica": 5,
+        "Bazen": true,
+        "SpaCentar": true,
+        "PrilagodjenoZaInv": true,
+        "WiFi": true,
+        "PutanjeSlika": [
+          "smestaji/copacabanapalace1.jpg",
+          "smestaji/copacabanapalace2.jpg",
+          "smestaji/copacabanapalace3.jpg"
+        ],
+        "ListaSmestJedinica": [
+          {
+            "BrojGostiju": 2,
+            "KucniLjubimci": false,
+            "Cena": 1600,
+            "Obrisana": false,
+            "Zauzeta": false
+          },
+          {
+            "BrojGostiju": 3,
+            "KucniLjubimci": true,
+            "Cena": 2000,
+            "Obrisana": false,
+            "Zauzeta": false
+          }
+        ]
+      }
+    ]
   },
   {
     "Obrisan": false,
@@ -79,30 +100,41 @@
     "DatumPocetka": "01/05/2026",
     "DatumZavrsetka": "10/05/2026",
     "MaxBrojPutnika": 25,
-    "Opis": "Posetite znamenitosti Velike jabuke: Central Park, Times Square i Empire State Building.",
-    "Program": "Broadway predstava, poseta Muzeju moderne umetnosti i vožnja brodom do Statue slobode.",
+    "Opis": "Posetite znamenitosti Velike jabuke i doživite energiju grada koji nikada ne spava. Od Central Parka do svetski poznatih muzeja, Njujork nudi beskrajne mogućnosti.",
+    "Program": "Obilazak Times Square-a i Central Parka, vožnja brodom do Statue slobode i Ellis Island-a, poseta Empire State Buildingu, obilazak Muzeja moderne umetnosti (MoMA), šetnja kroz Brooklyn Bridge i večernja Broadway predstava.",
     "PutanjaPostera": "images/nyc.jpg",
-    "Smestaj": {
-      "TipSmestaja": "VILA",
-      "Naziv": "Times Square Apartments",
-      "BrojZvezdica": 3,
-      "Bazen": false,
-      "SpaCentar": false,
-      "PrilagodjenoZaInv": true,
-      "WiFi": true,
-      "ListaSmestJedinica": [
-        {
-          "BrojGostiju": 2,
-          "KucniLjubimci": false,
-          "Cena": 950
-        },
-        {
-          "BrojGostiju": 4,
-          "KucniLjubimci": true,
-          "Cena": 1500
-        }
-      ]
-    }
+    "Smestaji": [
+      {
+        "TipSmestaja": "VILA",
+        "Naziv": "Times Square Apartments",
+        "BrojZvezdica": 3,
+        "Bazen": false,
+        "SpaCentar": false,
+        "PrilagodjenoZaInv": true,
+        "WiFi": true,
+        "PutanjeSlika": [
+          "smestaji/tsapartments1.jpg",
+          "smestaji/tsapartments2.jpg",
+          "smestaji/tsapartments3.jpg"
+        ],
+        "ListaSmestJedinica": [
+          {
+            "BrojGostiju": 2,
+            "KucniLjubimci": false,
+            "Cena": 1950,
+            "Obrisana": false,
+            "Zauzeta": false
+          },
+          {
+            "BrojGostiju": 4,
+            "KucniLjubimci": true,
+            "Cena": 1500,
+            "Obrisana": false,
+            "Zauzeta": false
+          }
+        ]
+      }
+    ]
   },
   {
     "Obrisan": false,
@@ -114,30 +146,40 @@
     "DatumPocetka": "12/06/2026",
     "DatumZavrsetka": "19/06/2026",
     "MaxBrojPutnika": 20,
-    "Opis": "Posetite Buckinghamsku palatu, Big Ben i Tower Bridge.",
-    "Program": "Vožnja London Eye-om, obilazak Britanskog muzeja i Camden marketa.",
+    "Opis": "Otkrijte spoj tradicije i modernog života u srcu Velike Britanije. London vas očekuje sa kraljevskim znamenitostima i živopisnim četvrtima.",
+    "Program": "Poseta Buckinghamskoj palati i smena straže, obilazak Big Bena i Westminsterske palate, šetnja Tower Bridge-om, vožnja London Eye-om, obilazak Britanskog muzeja i šoping u Camden marketu.",
     "PutanjaPostera": "images/london.jpg",
-    "Smestaj": {
-      "TipSmestaja": "HOTEL",
-      "Naziv": "Royal Inn",
-      "BrojZvezdica": 4,
-      "Bazen": true,
-      "SpaCentar": true,
-      "PrilagodjenoZaInv": true,
-      "WiFi": true,
-      "ListaSmestJedinica": [
-        {
-          "BrojGostiju": 1,
-          "KucniLjubimci": false,
-          "Cena": 350
-        },
-        {
-          "BrojGostiju": 2,
-          "KucniLjubimci": false,
-          "Cena": 450
-        }
-      ]
-    }
+    "Smestaji": [
+      {
+        "TipSmestaja": "HOTEL",
+        "Naziv": "Royal Inn",
+        "BrojZvezdica": 4,
+        "Bazen": true,
+        "SpaCentar": true,
+        "PrilagodjenoZaInv": true,
+        "WiFi": true,
+        "PutanjeSlika": [
+          "smestaji/royalinn1.jpg",
+          "smestaji/royalinn2.jpg"
+        ],
+        "ListaSmestJedinica": [
+          {
+            "BrojGostiju": 2,
+            "KucniLjubimci": false,
+            "Cena": 1000,
+            "Obrisana": false,
+            "Zauzeta": false
+          },
+          {
+            "BrojGostiju": 2,
+            "KucniLjubimci": false,
+            "Cena": 1450,
+            "Obrisana": false,
+            "Zauzeta": false
+          }
+        ]
+      }
+    ]
   },
   {
     "Obrisan": false,
@@ -149,30 +191,41 @@
     "DatumPocetka": "05/09/2026",
     "DatumZavrsetka": "12/09/2026",
     "MaxBrojPutnika": 35,
-    "Opis": "Romantični Pariz sa Ajfelovim tornjem, Luvrom i Monmartrima.",
-    "Program": "Poseta Luvru, krstarenje Senom i šetnja Latinskom četvrti.",
+    "Opis": "Romantični Pariz vas očekuje sa svojim svetlima, muzejima i bezvremenskom atmosferom. Upoznajte grad umetnosti, mode i ljubavi.",
+    "Program": "Poseta Ajfelovom tornju i panoramski pogled na grad, obilazak Luvra i muzeja Orsej, šetnja Latinskom četvrti i Monmartru, krstarenje Senom i večernja vožnja kroz osvetljeni grad.",
     "PutanjaPostera": "images/paris.jpg",
-    "Smestaj": {
-      "TipSmestaja": "HOTEL",
-      "Naziv": "Hotel Lumière",
-      "BrojZvezdica": 5,
-      "Bazen": true,
-      "SpaCentar": true,
-      "PrilagodjenoZaInv": true,
-      "WiFi": true,
-      "ListaSmestJedinica": [
-        {
-          "BrojGostiju": 2,
-          "KucniLjubimci": false,
-          "Cena": 950
-        },
-        {
-          "BrojGostiju": 4,
-          "KucniLjubimci": true,
-          "Cena": 1700
-        }
-      ]
-    }
+    "Smestaji": [
+      {
+        "TipSmestaja": "HOTEL",
+        "Naziv": "Hotel Lumière",
+        "BrojZvezdica": 5,
+        "Bazen": true,
+        "SpaCentar": true,
+        "PrilagodjenoZaInv": true,
+        "WiFi": true,
+        "PutanjeSlika": [
+          "smestaji/lumiere1.jpg",
+          "smestaji/lumiere2.jpg",
+          "smestaji/lumiere3.jpg"
+        ],
+        "ListaSmestJedinica": [
+          {
+            "BrojGostiju": 2,
+            "KucniLjubimci": false,
+            "Cena": 950,
+            "Obrisana": false,
+            "Zauzeta": false
+          },
+          {
+            "BrojGostiju": 4,
+            "KucniLjubimci": true,
+            "Cena": 1200,
+            "Obrisana": false,
+            "Zauzeta": false
+          }
+        ]
+      }
+    ]
   },
   {
     "Obrisan": false,
@@ -184,30 +237,41 @@
     "DatumPocetka": "20/07/2026",
     "DatumZavrsetka": "27/07/2026",
     "MaxBrojPutnika": 15,
-    "Opis": "Luksuzno putovanje na jezero Komo sa obilascima vila i vinograda.",
-    "Program": "Krstarenje jezerom, poseta Belagio i ekskurzija u Milano.",
+    "Opis": "Doživite luksuzno putovanje na jednom od najlepših jezera Evrope, okruženo vilama slavnih i prelepim pejzažima.",
+    "Program": "Krstarenje jezerom i obilazak slikovitih sela, poseta Belagio i Varenna, obilazak istorijskih vila i vrtova, degustacija vina i sireva, celodnevni izlet u Milano sa posetom Duomo katedrali i šoping zonom Galleria Vittorio Emanuele II.",
     "PutanjaPostera": "images/como.jpg",
-    "Smestaj": {
-      "TipSmestaja": "VILA",
-      "Naziv": "Villa Bella",
-      "BrojZvezdica": 5,
-      "Bazen": true,
-      "SpaCentar": false,
-      "PrilagodjenoZaInv": false,
-      "WiFi": true,
-      "ListaSmestJedinica": [
-        {
-          "BrojGostiju": 2,
-          "KucniLjubimci": true,
-          "Cena": 1100
-        },
-        {
-          "BrojGostiju": 4,
-          "KucniLjubimci": false,
-          "Cena": 1500
-        }
-      ]
-    }
+    "Smestaji": [
+      {
+        "TipSmestaja": "VILA",
+        "Naziv": "Villa Bella",
+        "BrojZvezdica": 5,
+        "Bazen": true,
+        "SpaCentar": false,
+        "PrilagodjenoZaInv": false,
+        "WiFi": true,
+        "PutanjeSlika": [
+          "smestaji/vittabella1.jpg",
+          "smestaji/vittabella2.jpg",
+          "smestaji/vittabella3.jpg"
+        ],
+        "ListaSmestJedinica": [
+          {
+            "BrojGostiju": 2,
+            "KucniLjubimci": true,
+            "Cena": 1100,
+            "Obrisana": false,
+            "Zauzeta": false
+          },
+          {
+            "BrojGostiju": 4,
+            "KucniLjubimci": false,
+            "Cena": 1500,
+            "Obrisana": false,
+            "Zauzeta": false
+          }
+        ]
+      }
+    ]
   },
   {
     "Obrisan": false,
@@ -219,30 +283,40 @@
     "DatumPocetka": "01/10/2026",
     "DatumZavrsetka": "08/10/2026",
     "MaxBrojPutnika": 40,
-    "Opis": "Otkrijte Koloseum, Forum Romanum i Vatikan.",
-    "Program": "Poseta Panteonu, šetnja Trastevereom i bacanje novčića u Fontanu di Trevi.",
+    "Opis": "Zakoračite u istoriju kroz ulice i trgove večnog grada. Rim je jedinstvena mešavina antičkih ruševina i živopisnog savremenog života.",
+    "Program": "Poseta Koloseumu i Forumu Romanumu, obilazak Vatikana i Sikstinske kapele, poseta Panteonu, šetnja Trastevere četvrti, bacanje novčića u Fontanu di Trevi i obilazak Španskih stepenica.",
     "PutanjaPostera": "images/rome.jpg",
-    "Smestaj": {
-      "TipSmestaja": "HOTEL",
-      "Naziv": "Hotel Roma",
-      "BrojZvezdica": 4,
-      "Bazen": false,
-      "SpaCentar": true,
-      "PrilagodjenoZaInv": true,
-      "WiFi": true,
-      "ListaSmestJedinica": [
-        {
-          "BrojGostiju": 2,
-          "KucniLjubimci": false,
-          "Cena": 500
-        },
-        {
-          "BrojGostiju": 3,
-          "KucniLjubimci": true,
-          "Cena": 750
-        }
-      ]
-    }
+    "Smestaji": [
+      {
+        "TipSmestaja": "HOTEL",
+        "Naziv": "Hotel Roma",
+        "BrojZvezdica": 4,
+        "Bazen": false,
+        "SpaCentar": true,
+        "PrilagodjenoZaInv": true,
+        "WiFi": true,
+        "PutanjeSlika": [
+          "smestaji/hotelroma1.jpg",
+          "smestaji/hotelroma2.jpg"
+        ],
+        "ListaSmestJedinica": [
+          {
+            "BrojGostiju": 2,
+            "KucniLjubimci": false,
+            "Cena": 750,
+            "Obrisana": false,
+            "Zauzeta": false
+          },
+          {
+            "BrojGostiju": 2,
+            "KucniLjubimci": true,
+            "Cena": 850,
+            "Obrisana": false,
+            "Zauzeta": false
+          }
+        ]
+      }
+    ]
   },
   {
     "Obrisan": false,
@@ -254,30 +328,41 @@
     "DatumPocetka": "15/03/2026",
     "DatumZavrsetka": "25/03/2026",
     "MaxBrojPutnika": 25,
-    "Opis": "Iskusite kontrast starog i modernog Japana.",
-    "Program": "Poseta hramu Senso-ji, šoping u Shibuyi i izlet na planinu Fudži.",
+    "Opis": "Upoznajte kontrast starog i modernog Japana – od drevnih hramova do futurističkih nebodera. Tokio je grad beskrajnih mogućnosti.",
+    "Program": "Poseta hramu Senso-ji i carskoj palati, šoping u četvrti Shibuya i Harajuku, panoramski pogled sa Tokyo Tower-a, izlet na planinu Fudži i jezero Aši, obilazak moderne četvrti Odaiba.",
     "PutanjaPostera": "images/tokyo.jpg",
-    "Smestaj": {
-      "TipSmestaja": "HOTEL",
-      "Naziv": "Sakura Hotel",
-      "BrojZvezdica": 4,
-      "Bazen": true,
-      "SpaCentar": true,
-      "PrilagodjenoZaInv": true,
-      "WiFi": true,
-      "ListaSmestJedinica": [
-        {
-          "BrojGostiju": 1,
-          "KucniLjubimci": false,
-          "Cena": 950
-        },
-        {
-          "BrojGostiju": 2,
-          "KucniLjubimci": true,
-          "Cena": 1450
-        }
-      ]
-    }
+    "Smestaji": [
+      {
+        "TipSmestaja": "HOTEL",
+        "Naziv": "Sakura Hotel",
+        "BrojZvezdica": 4,
+        "Bazen": true,
+        "SpaCentar": true,
+        "PrilagodjenoZaInv": true,
+        "WiFi": true,
+        "PutanjeSlika": [
+          "smestaji/sakura1.jpg",
+          "smestaji/sakura2.jpg",
+          "smestaji/sakura3.jpg"
+        ],
+        "ListaSmestJedinica": [
+          {
+            "BrojGostiju": 2,
+            "KucniLjubimci": false,
+            "Cena": 1250,
+            "Obrisana": false,
+            "Zauzeta": false
+          },
+          {
+            "BrojGostiju": 3,
+            "KucniLjubimci": true,
+            "Cena": 1050,
+            "Obrisana": false,
+            "Zauzeta": false
+          }
+        ]
+      }
+    ]
   },
   {
     "Obrisan": false,
@@ -289,30 +374,42 @@
     "DatumPocetka": "10/11/2026",
     "DatumZavrsetka": "20/11/2026",
     "MaxBrojPutnika": 30,
-    "Opis": "Glavni grad Argentine poznat po tangu, Pampama i izvrsnim biftecima.",
-    "Program": "Časovi tanga, obilazak četvrti La Boca i stadion Bombonera.",
+    "Opis": "Glavni grad Argentine očaraće vas spojem evropske arhitekture, strastvenog tanga i bogate gastronomije.",
+    "Program": "Časovi i večernji šou tanga, obilazak šarene četvrti La Boca, poseta katedrali i trgu Plaza de Mayo, obilazak Olimpijskog parka i stadiona Bombonera, degustacija lokalnih specijaliteta i vina.",
     "PutanjaPostera": "images/buenosaires.jpg",
-    "Smestaj": {
-      "TipSmestaja": "HOTEL",
-      "Naziv": "Hotel Tango",
-      "BrojZvezdica": 4,
-      "Bazen": true,
-      "SpaCentar": false,
-      "PrilagodjenoZaInv": true,
-      "WiFi": true,
-      "ListaSmestJedinica": [
-        {
-          "BrojGostiju": 2,
-          "KucniLjubimci": false,
-          "Cena": 700
-        },
-        {
-          "BrojGostiju": 3,
-          "KucniLjubimci": true,
-          "Cena": 1100
-        }
-      ]
-    }
+    "Smestaji": [
+      {
+        "TipSmestaja": "HOTEL",
+        "Naziv": "Hotel Tango",
+        "BrojZvezdica": 4,
+        "Bazen": true,
+        "SpaCentar": false,
+        "PrilagodjenoZaInv": true,
+        "WiFi": true,
+        "PutanjeSlika": [
+          "smestaji/tango1.jpg",
+          "smestaji/tango2.jpg",
+          "smestaji/tango3.jpg",
+          "smestaji/tango4.jpg"
+        ],
+        "ListaSmestJedinica": [
+          {
+            "BrojGostiju": 2,
+            "KucniLjubimci": false,
+            "Cena": 1100,
+            "Obrisana": false,
+            "Zauzeta": false
+          },
+          {
+            "BrojGostiju": 3,
+            "KucniLjubimci": true,
+            "Cena": 1400,
+            "Obrisana": false,
+            "Zauzeta": false
+          }
+        ]
+      }
+    ]
   },
   {
     "Obrisan": false,
@@ -324,30 +421,41 @@
     "DatumPocetka": "05/12/2026",
     "DatumZavrsetka": "15/12/2026",
     "MaxBrojPutnika": 20,
-    "Opis": "Putovanje kroz pijace, palate i pustinje Maroka.",
-    "Program": "Obilazak Djemaa el-Fna, vožnja kamilama i izlet u Atlas planine.",
+    "Opis": "Doživite mistični svet Maroka kroz šarene pijace, drevne palate i mirisne bašte. Marakeš je spoj tradicije i egzotike.",
+    "Program": "Obilazak Djemaa el-Fna trga i kraljevske palate Bahia, poseta botaničkoj bašti Majorelle, vožnja kamilama kroz pustinju, izlet u Atlas planine i obilazak tradicionalnih berberskih sela.",
     "PutanjaPostera": "images/marrakech.jpg",
-    "Smestaj": {
-      "TipSmestaja": "VILA",
-      "Naziv": "Riad Oasis",
-      "BrojZvezdica": 5,
-      "Bazen": true,
-      "SpaCentar": true,
-      "PrilagodjenoZaInv": false,
-      "WiFi": true,
-      "ListaSmestJedinica": [
-        {
-          "BrojGostiju": 2,
-          "KucniLjubimci": true,
-          "Cena": 900
-        },
-        {
-          "BrojGostiju": 4,
-          "KucniLjubimci": false,
-          "Cena": 1400
-        }
-      ]
-    }
+    "Smestaji": [
+      {
+        "TipSmestaja": "VILA",
+        "Naziv": "Riad Oasis",
+        "BrojZvezdica": 5,
+        "Bazen": true,
+        "SpaCentar": true,
+        "PrilagodjenoZaInv": false,
+        "WiFi": true,
+        "PutanjeSlika": [
+          "smestaji/riadoasis1.jpg",
+          "smestaji/riadoasis2.jpg",
+          "smestaji/riadoasis3.jpg"
+        ],
+        "ListaSmestJedinica": [
+          {
+            "BrojGostiju": 2,
+            "KucniLjubimci": true,
+            "Cena": 900,
+            "Obrisana": false,
+            "Zauzeta": false
+          },
+          {
+            "BrojGostiju": 4,
+            "KucniLjubimci": false,
+            "Cena": 1400,
+            "Obrisana": false,
+            "Zauzeta": false
+          }
+        ]
+      }
+    ]
   },
   {
     "Obrisan": false,
@@ -359,29 +467,40 @@
     "DatumPocetka": "01/08/2026",
     "DatumZavrsetka": "10/08/2026",
     "MaxBrojPutnika": 50,
-    "Opis": "Uživajte u modernoj arhitekturi, pustinji i šopingu bez granica.",
-    "Program": "Poseta Burj Khalifi, safari u pustinji i krstarenje marinom.",
+    "Opis": "Uživajte u raskoši i modernoj arhitekturi futurističkog Dubaija. Grad luksuza i avantura vas očekuje.",
+    "Program": "Panoramski pogled sa Burj Khalife, obilazak Dubai Marina i Palm Jumeirah, safari u pustinji sa večerom i folklorom, poseta tržnim centrima Dubai Mall i Mall of the Emirates, izlet do Abu Dabija i poseta Velikoj džamiji šejka Zajeda.",
     "PutanjaPostera": "images/dubai.jpg",
-    "Smestaj": {
-      "TipSmestaja": "HOTEL",
-      "Naziv": "Atlantis The Palm",
-      "BrojZvezdica": 5,
-      "Bazen": true,
-      "SpaCentar": true,
-      "PrilagodjenoZaInv": true,
-      "WiFi": true,
-      "ListaSmestJedinica": [
-        {
-          "BrojGostiju": 2,
-          "KucniLjubimci": false,
-          "Cena": 1400
-        },
-        {
-          "BrojGostiju": 4,
-          "KucniLjubimci": true,
-          "Cena": 2300
-        }
-      ]
-    }
+    "Smestaji": [
+      {
+        "TipSmestaja": "HOTEL",
+        "Naziv": "Atlantis The Palm",
+        "BrojZvezdica": 5,
+        "Bazen": true,
+        "SpaCentar": true,
+        "PrilagodjenoZaInv": true,
+        "WiFi": true,
+        "PutanjeSlika": [
+          "smestaji/atlantis1.jpg",
+          "smestaji/atlantis2.jpg",
+          "smestaji/atlantis3.jpg"
+        ],
+        "ListaSmestJedinica": [
+          {
+            "BrojGostiju": 2,
+            "KucniLjubimci": false,
+            "Cena": 1400,
+            "Obrisana": false,
+            "Zauzeta": false
+          },
+          {
+            "BrojGostiju": 4,
+            "KucniLjubimci": true,
+            "Cena": 2300,
+            "Obrisana": false,
+            "Zauzeta": true
+          }
+        ]
+      }
+    ]
   }
 ]

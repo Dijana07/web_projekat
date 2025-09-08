@@ -1,4 +1,5 @@
 ﻿using Projekat.Models;
+using Projekat.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,12 +12,7 @@ namespace Projekat.Controllers
     {
         public ActionResult Index()
         {
-            var korisnici = HttpContext.Application["Korisnici"] as List<Korisnik>;
-            ViewBag.korisnici = korisnici ?? new List<Korisnik>();
-
-            var aranzmani = HttpContext.Application["Aranzmani"] as List<Aranzman>;
-            ViewBag.aranzmani = aranzmani ?? new List<Aranzman>();
-
+            List<Aranzman> aranzmani = BazaPodataka.Aranzmani;
             aranzmani = aranzmani.OrderBy(a => a.MinCena).ToList();
             var najboljaPonuda = aranzmani.Take(5).ToList();
             ViewBag.najboljaPonuda = najboljaPonuda ?? new List<Aranzman>();

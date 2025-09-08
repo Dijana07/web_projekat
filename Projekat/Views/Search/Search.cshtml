@@ -6,7 +6,6 @@
 <main class="search-container">
     <form method="get" action="@Url.Action("Filter", "Search")">
         <div class="search-options">
-
             <h1> Pretraga: </h1>
             <br />
             <div class="search-options-row">
@@ -43,7 +42,7 @@
                     <option value="NAJAM_APARTMANA" @(Request["TipAranzmana"] == "NAJAM_APARTMANA" ? "selected" : "")>Najam apartmana</option>
                 </select>
 
-                <input type="text" name="Naziv" placeholder="Naziv lokacije" />
+                <input type="text" name="Naziv" placeholder="Naziv lokacije" value="@(Request["Naziv"] ?? "")"/>
             </div>
             <button type="submit"> Pretražite </button>
         </div>
@@ -63,7 +62,7 @@
     <br />
     <div class="search-row">
         @{
-            var aranzmani = ViewBag.aranzmani as List<Projekat.Models.Aranzman> ?? new List<Projekat.Models.Aranzman>();
+            var aranzmani = Projekat.Repositories.BazaPodataka.RezultatPretrageAranzmani;
         }
 
         @if (!aranzmani.Any())
@@ -77,7 +76,7 @@
             foreach (var a in aranzmani)
             {
                 <section class="scroll-item">
-                    <a href="@Url.Action("Index", "Details")">
+                    <a href="@Url.Action("Index", "Details", new { id = a.Id })">
                         <h4>@a.Lokacija</h4>
                         <img src="~/Content/@a.PutanjaPostera" alt="@a.Lokacija" />
                         <h5>Cena već od: @a.MinCena €</h5>

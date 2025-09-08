@@ -133,6 +133,7 @@
     <Compile Include="Models\Smestaj.cs" />
     <Compile Include="Models\SmestajnaJedinica.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Repositories\BazaPodataka.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="logo2.ico" />

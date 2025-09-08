@@ -1,6 +1,7 @@
 ﻿using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
 using Projekat.Models;
+using Projekat.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -29,10 +30,7 @@ namespace Projekat
             settings.DateFormatString = "dd/MM/yyyy";
             settings.DateParseHandling = DateParseHandling.DateTime;
 
-            List<Korisnik> korisnici = UcitajKorisnike();
-            HttpContext.Current.Application["Korisnici"] = korisnici;
-            List<Aranzman> aranzmani = UcitajAranzmane();
-            HttpContext.Current.Application["Aranzmani"] = aranzmani;
+            UcitajPodatke();
         }
 
         private List<T> CitanjeIzFajla<T>(string path)
@@ -45,20 +43,22 @@ namespace Projekat
             return JsonConvert.DeserializeObject<List<T>>(json, settings) ?? new List<T>();
         }
 
-        private List<Korisnik> UcitajKorisnike()
+        private void UcitajPodatke()
         {
-            string usersPath = Server.MapPath("~/App_Data/korisnici.json");
+            string korisniciPath = Server.MapPath("~/App_Data/korisnici.json");
+            BazaPodataka.Korisnici = CitanjeIzFajla<Korisnik>(korisniciPath);
+            if (BazaPodataka.Korisnici == null)
+            {
+                BazaPodataka.Korisnici = new List<Korisnik>();
+            }
 
-            var korisnici = CitanjeIzFajla<Korisnik>(usersPath);
-
-            return korisnici;
-        }
-
-        private List<Aranzman> UcitajAranzmane()
-        {
             string aranzmaniPath = Server.MapPath("~/App_Data/aranzmani.json");
-            var aranzmani = CitanjeIzFajla<Aranzman>(aranzmaniPath);
-            return aranzmani;
+            BazaPodataka.Aranzmani = CitanjeIzFajla<Aranzman>(aranzmaniPath);
+            if (BazaPodataka.Aranzmani == null)
+            {
+                BazaPodataka.Aranzmani = new List<Aranzman>();
+            }
+
         }
     }
 

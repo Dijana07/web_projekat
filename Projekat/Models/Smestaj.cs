@@ -30,7 +30,9 @@ namespace Projekat.Models
 
         public bool Obrisan {  get; set; }
 
-        public Smestaj(TipSmestaja tipSmestaja, string naziv, int brojZvezdica, bool bazen, bool spaCentar, bool prilagodjenoZaInv, bool wiFi, List<SmestajnaJedinica> listaSmestJedinica, bool obrisan)
+        public List<string> PutanjeSlika { get; set; }
+
+        public Smestaj(TipSmestaja tipSmestaja, string naziv, int brojZvezdica, bool bazen, bool spaCentar, bool prilagodjenoZaInv, bool wiFi, List<SmestajnaJedinica> listaSmestJedinica, bool obrisan, List<string> putanjeSlika)
         {
             TipSmestaja = tipSmestaja;
             Naziv = naziv;
@@ -41,8 +43,14 @@ namespace Projekat.Models
             WiFi = wiFi;
             ListaSmestJedinica = listaSmestJedinica;
             Obrisan = obrisan;
+            PutanjeSlika = putanjeSlika;
         }
 
         public Smestaj() { }
+
+        public int BrSlobodnihJedinica()
+        {
+            return  (ListaSmestJedinica.Where(a => a.Zauzeta == false)).Count();
+        }
     }
 }

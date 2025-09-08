@@ -41,7 +41,7 @@ namespace Projekat.Models
         [Required(AllowEmptyStrings = false, ErrorMessage = "Putanja slike aranzmana nije dobro uneta.")]
         public string PutanjaPostera { get; set; }
 
-        public Smestaj Smestaj { get; set; } = new Smestaj();
+        public List<Smestaj> Smestaji { get; set; } = new List<Smestaj>();
 
         public bool Obrisan {  get; set; }
 
@@ -50,8 +50,13 @@ namespace Projekat.Models
         {
             get
             {
-                if (Smestaj != null && Smestaj.ListaSmestJedinica != null && Smestaj.ListaSmestJedinica.Any())
-                    return Smestaj.ListaSmestJedinica.Min(sj => sj.Cena) ?? 0;
+                if (Smestaji != null && Smestaji.Any())
+                {
+                    return Smestaji
+                        .Where(s => s.ListaSmestJedinica != null && s.ListaSmestJedinica.Any())
+                        .SelectMany(s => s.ListaSmestJedinica) 
+                        .Min(sj => sj.Cena ?? 0);          
+                }
 
                 return 0;
             }
@@ -60,7 +65,7 @@ namespace Projekat.Models
         
         public int Id { get; set; }
 
-        public Aranzman(string naziv, TipAranzmana tipAranzmana, TipPrevoza tipPrevoza, string lokacija, DateTime datumPocetka, DateTime datumZavrsetka, int maxBrojPutnika, string opis, string program, string putanjaPostera, Smestaj smestaj, bool obrisan, int id)
+        public Aranzman(string naziv, TipAranzmana tipAranzmana, TipPrevoza tipPrevoza, string lokacija, DateTime datumPocetka, DateTime datumZavrsetka, int maxBrojPutnika, string opis, string program, string putanjaPostera, List<Smestaj> smestaji, bool obrisan, int id)
         {
             Naziv = naziv;
             TipAranzmana = tipAranzmana;
@@ -72,7 +77,7 @@ namespace Projekat.Models
             Opis = opis;
             Program = program;
             PutanjaPostera = putanjaPostera;
-            Smestaj = smestaj;
+            Smestaji = smestaji;
             Obrisan = obrisan;
             Id = id;
         }

@@ -1,4 +1,5 @@
 ﻿using Projekat.Models;
+using Projekat.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,9 +13,7 @@ namespace Projekat.Controllers
         // GET: Search
         public ActionResult Index()
         {
-            var aranzmani = HttpContext.Application["Aranzmani"] as List<Aranzman>;
-            ViewBag.aranzmani = aranzmani ?? new List<Aranzman>();
-
+            BazaPodataka.RezultatPretrageAranzmani = BazaPodataka.Aranzmani;
             return View("Search");
         }
 
@@ -23,7 +22,7 @@ namespace Projekat.Controllers
             DateTime? DatumZavrsetkaMin, DateTime? DatumZavrsetkaMax,
             string TipPrevoza, string TipAranzmana, string Naziv, string Sortiranje)
         {
-            var aranzmani = HttpContext.Application["Aranzmani"] as List<Aranzman> ?? new List<Aranzman>();
+            var aranzmani = BazaPodataka.Aranzmani;
             var rezultat = aranzmani.AsQueryable();
 
             if (DatumPocetkaMin.HasValue)
@@ -64,7 +63,7 @@ namespace Projekat.Controllers
                 default: rezultat = rezultat.OrderBy(a => a.MinCena); break;
             }
 
-            ViewBag.aranzmani = rezultat.ToList();
+            BazaPodataka.RezultatPretrageAranzmani = rezultat.ToList();
 
             return View("Search");
         }
