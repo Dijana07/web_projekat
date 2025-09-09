@@ -18,10 +18,23 @@
                     <li>@Html.ActionLink("O nama", "About", "Home", new { area = "" }, new { @class = "nav-link" })</li>
                     <li>@Html.ActionLink("Kontakt", "Contact", "Home", new { area = "" }, new { @class = "nav-link" })</li>
                 </ul>
+                <ul class="navbar-nav flex-grow-1" style="display: inline-flex; justify-content: flex-end; gap: 15px">
+                    @{
+                        if (Projekat.Repositories.BazaPodataka.UlogovaniKorisnik != null)
+                        {
+                            <li><a href="@Url.Action("Reservations", "User")"><img src="~/Content/rezervacije.png" alt="Rezervacije" style="height: 50px;" /></a></li>
+                            <li><a href="@Url.Action("Index", "User")"><img src="~/Content/profil.png" alt="Profil" style="height: 50px;" /></a></li>
+                        }
+                        else
+                        {
+                            <li><a href="@Url.Action("LoginForm", "User")"><img src="~/Content/profil.png" alt="Profil" style="height: 50px;" /></a></li>
+                        }
+                    }
+                </ul>
             </div>
         </div>
     </nav>
-    <div class="container body-content">
+    <div class="container body-content" style="max-width:95%">
         @RenderBody()
         <hr />
         <footer>

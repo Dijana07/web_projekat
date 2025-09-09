@@ -1,0 +1,47 @@
+﻿
+@{
+    ViewBag.Title = "Rezervacije";
+    var korisnik = Projekat.Repositories.BazaPodataka.UlogovaniKorisnik;
+}
+
+<main>
+    <div>
+        <h1>Vaše rezervacije:</h1>
+        @foreach (var r in korisnik.Rezervacije)
+        {
+            if (r.Aranzman.DatumZavrsetka < DateTime.Now)
+            {
+                <div class="passed-reservation">
+                    <h5 style="margin: 0">Prošla</h5>
+                    <p style="margin: 0">@r.IDRezervacije</p>
+                    <p style="margin: 0">@r.Aranzman.Naziv</p>
+                    <p style="margin: 0">Od @r.Aranzman.DatumPocetka.ToString("dd/MM/yyyy") do @r.Aranzman.DatumZavrsetka.ToString("dd/MM/yyyy")</p>
+                    <button type="button">Dodaj komentar</button>
+                </div>
+            }
+            else
+            {
+                if (r.Status == Status.AKTIVNA)
+                {
+                <div class="active-reservation">
+                    <h5 style="margin: 0">Aktivna</h5>
+                    <p style="margin: 0">@r.IDRezervacije</p>
+                    <p style="margin: 0">@r.Aranzman.Naziv</p>
+                    <p style="margin: 0">Od @r.Aranzman.DatumPocetka.ToString("dd/MM/yyyy") do @r.Aranzman.DatumZavrsetka.ToString("dd/MM/yyyy")</p>
+                    <button type="button">Otkaži</button>
+                </div>
+                }
+                else
+                {
+                <div class="canceled-reservation">
+                    <h5 style="margin: 0">Otkazana</h5>
+                    <p style="margin: 0">@r.IDRezervacije</p>
+                    <p style="margin: 0">@r.Aranzman.Naziv</p>
+                    <p style="margin: 0">Od @r.Aranzman.DatumPocetka.ToString("dd/MM/yyyy") do @r.Aranzman.DatumZavrsetka.ToString("dd/MM/yyyy")</p>
+                </div>
+                }
+            }
+        }
+    </div>
+</main>
+

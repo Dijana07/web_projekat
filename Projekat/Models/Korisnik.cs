@@ -10,28 +10,37 @@ namespace Projekat.Models
 {
     public class Korisnik
     {
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Korisnicko ime nije dobro uneto.")]
         public string KorisnickoIme { get; set; }
 
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Lozinka nije dobro uneta.")]
         public string Lozinka { get; set; }
 
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Ime nije dobro uneto.")]
         public string Ime {  get; set; }
 
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Prezime nije dobro uneto.")]
         public string Prezime { get; set; }
 
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Pol nije dobro unet.")]
         public string Pol {  get; set; }
 
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Email nije dobro unet.")]
         public string Email { get; set; }
 
-        [Required(ErrorMessage = "Datum rodjenja nije dobro unet.")]
-        public DateTime? DatumRodjenja {  get; set; }
+        public DateTime DatumRodjenja {  get; set; }
         public Uloga Uloga { get; set; }
         public List<Rezervacija> Rezervacije { get; set;} = new List<Rezervacija>();
         public List<Aranzman> Aranzmani { get; set; } = new List<Aranzman>();
+
+        public Korisnik(string korisnickoIme, string lozinka, string ime, string prezime, string pol, string email, DateTime datumRodjenja, Uloga uloga, List<Rezervacija> rezervacije, List<Aranzman> aranzmani)
+        {
+            KorisnickoIme = korisnickoIme;
+            Lozinka = lozinka;
+            Ime = ime;
+            Prezime = prezime;
+            Pol = pol;
+            Email = email;
+            DatumRodjenja = datumRodjenja;
+            Uloga = uloga;
+            Rezervacije = rezervacije;
+            Aranzmani = aranzmani;
+        }
+
+        public Korisnik() { }
     }
 }

@@ -11,7 +11,7 @@ namespace Projekat.Models
     public class Rezervacija
     {
         [Required(AllowEmptyStrings = false, ErrorMessage = "ID rezervacije nije dobro unet.")]
-        public string IDRezervacije {  get; set; }
+        public Guid IDRezervacije {  get; set; }
 
         [Required(AllowEmptyStrings = false, ErrorMessage = "Korisnicko ime turiste nije dobro unet0.")]
         public string KITuriste {  get; set; }
@@ -22,13 +22,15 @@ namespace Projekat.Models
 
         public SmestajnaJedinica SmestajnaJedinica { get; set; } = new SmestajnaJedinica();
 
-        public Rezervacija(string iDRezervacije, string kITuriste, Status status, Aranzman aranzman, SmestajnaJedinica smestajnaJedinica)
+        public Rezervacija(string kITuriste, Status status, Aranzman aranzman, SmestajnaJedinica smestajnaJedinica)
         {
-            IDRezervacije = iDRezervacije;
+            IDRezervacije = Guid.NewGuid();
             KITuriste = kITuriste;
             Status = status;
             Aranzman = aranzman;
             SmestajnaJedinica = smestajnaJedinica;
         }
+
+        public Rezervacija() { }
     }
 }

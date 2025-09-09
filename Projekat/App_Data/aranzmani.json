@@ -41,6 +41,37 @@
             "Zauzeta": false
           }
         ]
+      },
+      {
+        "TipSmestaja": "HOTEL",
+        "Naziv": "Hotel Tango",
+        "BrojZvezdica": 4,
+        "Bazen": true,
+        "SpaCentar": false,
+        "PrilagodjenoZaInv": true,
+        "WiFi": true,
+        "PutanjeSlika": [
+          "smestaji/tango1.jpg",
+          "smestaji/tango2.jpg",
+          "smestaji/tango3.jpg",
+          "smestaji/tango4.jpg"
+        ],
+        "ListaSmestJedinica": [
+          {
+            "BrojGostiju": 2,
+            "KucniLjubimci": false,
+            "Cena": 1100,
+            "Obrisana": false,
+            "Zauzeta": false
+          },
+          {
+            "BrojGostiju": 3,
+            "KucniLjubimci": true,
+            "Cena": 1400,
+            "Obrisana": false,
+            "Zauzeta": false
+          }
+        ]
       }
     ]
   },
@@ -83,6 +114,66 @@
             "BrojGostiju": 3,
             "KucniLjubimci": true,
             "Cena": 2000,
+            "Obrisana": false,
+            "Zauzeta": false
+          }
+        ]
+      },
+      {
+        "TipSmestaja": "HOTEL",
+        "Naziv": "Hotel Primavera",
+        "BrojZvezdica": 4,
+        "Bazen": true,
+        "SpaCentar": true,
+        "PrilagodjenoZaInv": true,
+        "WiFi": true,
+        "PutanjeSlika": [
+          "smestaji/primavera1.jpg",
+          "smestaji/primavera2.jpg"
+        ],
+        "ListaSmestJedinica": [
+          {
+            "BrojGostiju": 1,
+            "KucniLjubimci": true,
+            "Cena": 2000,
+            "Obrisana": false,
+            "Zauzeta": false
+          },
+          {
+            "BrojGostiju": 2,
+            "KucniLjubimci": false,
+            "Cena": 2400,
+            "Obrisana": false,
+            "Zauzeta": false
+          }
+        ]
+      },
+      {
+        "TipSmestaja": "HOTEL",
+        "Naziv": "Hotel Tango",
+        "BrojZvezdica": 4,
+        "Bazen": true,
+        "SpaCentar": false,
+        "PrilagodjenoZaInv": true,
+        "WiFi": true,
+        "PutanjeSlika": [
+          "smestaji/tango1.jpg",
+          "smestaji/tango2.jpg",
+          "smestaji/tango3.jpg",
+          "smestaji/tango4.jpg"
+        ],
+        "ListaSmestJedinica": [
+          {
+            "BrojGostiju": 2,
+            "KucniLjubimci": false,
+            "Cena": 1100,
+            "Obrisana": false,
+            "Zauzeta": false
+          },
+          {
+            "BrojGostiju": 3,
+            "KucniLjubimci": true,
+            "Cena": 1400,
             "Obrisana": false,
             "Zauzeta": false
           }
@@ -174,6 +265,36 @@
             "BrojGostiju": 2,
             "KucniLjubimci": false,
             "Cena": 1450,
+            "Obrisana": false,
+            "Zauzeta": false
+          }
+        ]
+      },
+      {
+        "TipSmestaja": "VILA",
+        "Naziv": "Times Square Apartments",
+        "BrojZvezdica": 3,
+        "Bazen": false,
+        "SpaCentar": false,
+        "PrilagodjenoZaInv": true,
+        "WiFi": true,
+        "PutanjeSlika": [
+          "smestaji/tsapartments1.jpg",
+          "smestaji/tsapartments2.jpg",
+          "smestaji/tsapartments3.jpg"
+        ],
+        "ListaSmestJedinica": [
+          {
+            "BrojGostiju": 2,
+            "KucniLjubimci": false,
+            "Cena": 1950,
+            "Obrisana": false,
+            "Zauzeta": false
+          },
+          {
+            "BrojGostiju": 4,
+            "KucniLjubimci": true,
+            "Cena": 1500,
             "Obrisana": false,
             "Zauzeta": false
           }
@@ -311,6 +432,36 @@
             "BrojGostiju": 2,
             "KucniLjubimci": true,
             "Cena": 850,
+            "Obrisana": false,
+            "Zauzeta": false
+          }
+        ]
+      },
+      {
+        "TipSmestaja": "VILA",
+        "Naziv": "Villa Bella",
+        "BrojZvezdica": 5,
+        "Bazen": true,
+        "SpaCentar": false,
+        "PrilagodjenoZaInv": false,
+        "WiFi": true,
+        "PutanjeSlika": [
+          "smestaji/vittabella1.jpg",
+          "smestaji/vittabella2.jpg",
+          "smestaji/vittabella3.jpg"
+        ],
+        "ListaSmestJedinica": [
+          {
+            "BrojGostiju": 2,
+            "KucniLjubimci": true,
+            "Cena": 1100,
+            "Obrisana": false,
+            "Zauzeta": false
+          },
+          {
+            "BrojGostiju": 4,
+            "KucniLjubimci": false,
+            "Cena": 1500,
             "Obrisana": false,
             "Zauzeta": false
           }

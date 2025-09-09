@@ -58,10 +58,6 @@ namespace Projekat
             {
                 BazaPodataka.Aranzmani = new List<Aranzman>();
             }
-
         }
     }
-
-
-
 }

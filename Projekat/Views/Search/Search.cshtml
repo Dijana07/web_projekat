@@ -1,6 +1,7 @@
 ﻿
 @{
     ViewBag.Title = "Pretraga";
+    var aranzmani = Projekat.Repositories.BazaPodataka.RezultatPretrageAranzmani;
 }
 
 <main class="search-container">
@@ -61,10 +62,6 @@
     </form>
     <br />
     <div class="search-row">
-        @{
-            var aranzmani = Projekat.Repositories.BazaPodataka.RezultatPretrageAranzmani;
-        }
-
         @if (!aranzmani.Any())
         {
             <div class="message">

@@ -130,7 +130,7 @@ textarea {
 
 .search-options button {
     border-radius: 20px;
-    background-color: antiquewhite;
+    background-color: white;
     width: 120px;
     font-size: large;
 }
@@ -146,10 +146,16 @@ textarea {
 
 .message {
     width: 250px;
-    background-color: antiquewhite;
+    border-radius: 10px;
+    border-color: darkred;
+    border-style: solid;
+    border-width: thin;
+    background-color: rgba(255, 0, 0, 0.27);
     font-size: large;
     padding: 10px;
     color: black;
+    text-align: center;
+    padding-bottom: 0;
 }
 
 .sort-options {
@@ -157,8 +163,14 @@ textarea {
     flex-direction: row;
     gap: 15px;
     margin-top: 20px;
-    justify-content:flex-end;
     color: black;
+    max-width: 100%;
+}
+
+.details {
+    display: flex;
+    flex-direction: row;
+    justify-content:space-between;
 }
 
 .details-container {
@@ -166,6 +178,7 @@ textarea {
     display:flex;
     flex-direction: column;
     gap: 10px;
+    justify-content:center;
 }
 
 .details-container img{
@@ -195,13 +208,13 @@ textarea {
 .details-info {
     display: flex;
     flex-direction: column;
-    gap: 10px;
 }
 
 .details-images {
     display: flex;
     flex-direction: row;
     gap: 10px;
+    overflow-x: auto;
 }
 
 .details-images img{
@@ -211,6 +224,9 @@ textarea {
 
 .unavailable-room {
     border-radius: 10px;
+    border-color: darkred;
+    border-style: solid;
+    border-width: thin;
     background-color: rgba(255, 0, 0, 0.27);
     color: black;
     display: flex;
@@ -223,12 +239,150 @@ textarea {
 
 .available-room {
     border-radius: 10px;
+    border-color: forestgreen;
+    border-style: solid;
+    border-width: thin;
     background-color: rgba(27, 144, 22, 0.27);
+    color: black;
+    padding: 10px;
+    height: fit-content;
+    display: inline-grid;
+    grid-template-columns: 1.7fr 1.3fr 3fr 3fr 1fr; 
+    align-items: center; 
+}
+
+.available-room button {
+    width: 100px;
+}
+
+.accomodation {
+    border-radius: 10px;
+    background-color: rgb(46, 91, 199, 0.24);
     color: black;
     display: flex;
     flex-direction: row;
     gap: 10px;
     padding: 10px;
     height: fit-content;
-    align-items: center
+    align-items: center;
+    padding-bottom: 0;
+}
+
+.reservation-form {
+    background-image: url('../Content/pozadina2.jpg');
+    padding: 10px;
+    border-radius: 10px;
+    border-style: solid;
+    border-width: thin;
+    border-color: black;
+    height: fit-content;
+    width: 23%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+}
+
+.reservation-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+}
+
+.reservation-form input {
+    width: 100%;
+}
+
+.login-main {
+    background-image: url('../Content/pozadina3.jpg');
+    display: flex; 
+    flex-direction: column;
+    justify-content: center; 
+    align-items: center;
+    height: 600px;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.login-form {
+    height: fit-content;
+    border-radius: 20px;
+    border-style: solid;
+    border-color: rgb(3, 29, 92);
+    background-color: #6495edae;
+    border-width: thin;
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    padding: 25px;
+    justify-content: start;
+    align-items: center;
+    gap: 5px;
+}
+
+.login-form form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+    gap: 5px;
+}
+
+.login-form-row {
+    display: inline-grid;
+    grid-template-columns: 2fr 3fr;
+    width: 100%;
+}
+
+.active-reservation {
+    border-radius: 10px;
+    border-color: forestgreen;
+    border-style: solid;
+    border-width: thin;
+    background-color: rgba(27, 144, 22, 0.27);
+    color: black;
+    padding: 10px;
+    height: fit-content;
+    display: inline-grid;
+    grid-template-columns: 1fr 3fr 2fr 3fr 1fr;
+    width: 100%;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.canceled-reservation {
+    border-radius: 10px;
+    border-color: darkred;
+    border-style: solid;
+    border-width: thin;
+    background-color: #de08088c;
+    color: black;
+    padding: 10px;
+    height: fit-content;
+    display: inline-grid;
+    grid-template-columns: 1fr 3fr 2fr 3fr 1fr;
+    width: 100%;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.passed-reservation {
+    border-radius: 10px;
+    border-color: black;
+    border-style: solid;
+    border-width: thin;
+    background-color: dimgray;
+    color: black;
+    padding: 10px;
+    height: fit-content;
+    display: inline-grid;
+    grid-template-columns: 1fr 3fr 2fr 3fr 1fr;
+    width: 100%;
+    align-items: center;
+    margin-bottom: 5px;
 }

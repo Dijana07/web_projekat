@@ -52,5 +52,16 @@ namespace Projekat.Models
         {
             return  (ListaSmestJedinica.Where(a => a.Zauzeta == false)).Count();
         }
+
+        public string GetTipSmestaja()
+        {
+            switch (TipSmestaja)
+            {
+                case (TipSmestaja.VILA): return "Vila";
+                case (TipSmestaja.HOTEL): return "Hotel";
+                case (TipSmestaja.MOTEL): return "Motel";
+                default: return "Motel";
+            }
+        }
     }
 }

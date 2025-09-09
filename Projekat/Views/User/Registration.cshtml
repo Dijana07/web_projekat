@@ -1,0 +1,47 @@
+﻿
+@{
+    ViewBag.Title = "Registration";
+}
+
+<main class="login-main">
+    <div class="login-form" style="width: 700px">
+        <h1>Registrujte se</h1>
+        <form method="post" action="@Url.Action("Register", "User")" style="width: 90%">
+            <div class="login-form-row">
+                <label for="name">Ime:</label>
+                <input type="text" name="name" title="name" required/>
+            </div>
+            <div class="login-form-row">
+                <label for="surname">Prezime:</label>
+                <input type="text" name="surname" title="surname" required/>
+            </div>
+            <div class="login-form-row">
+                <label for="email">Email:</label>
+                <input type="text" name="email" title="email" required/>
+            </div>
+            <div class="login-form-row">
+                <label for="dateOfBirth">Datum rođenja:</label>
+                <input type="date" name="dateOfBirth" title="dateOfBirth" required/>
+            </div>
+            <div class="login-form-row">
+                <label for="gender">Pol:</label>
+                <select name="gender" title="gender" required>
+                    <option value"">Pol</option>
+                    <option value="Z">Ženski</option>
+                    <option value="M">Muški</option>
+                </select>
+            </div>
+            <div class="login-form-row">
+                <label for="username">Korisničko ime:</label>
+                <input type="text" name="username" title="username" required/>
+            </div>
+            <div class="login-form-row">
+                <label for="password">Lozinka:</label>
+                <input type="password" name="password" title="password" required/>
+            </div>
+            <p style="color:darkred; font-weight: 500;">&nbsp;@ViewBag.regPoruka</p>
+            <button style="margin-top: 25px" type="submit">Registruj se</button>
+        </form>
+    </div>
+</main>
+

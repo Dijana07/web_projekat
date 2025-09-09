@@ -2,13 +2,104 @@
   {
     "KorisnickoIme": "dijana",
     "Lozinka": "dijana123",
-    "Ime": "Dijana",
+    "Ime": "Dijanaaaa",
     "Prezime": "Stojkovic",
     "Pol": "Z",
     "Email": "dijana.st@gmail.com",
     "DatumRodjenja": "03/10/2003",
     "Uloga": "ADMIN",
-    "Rezervacije": [],
+    "Rezervacije": [
+      {
+        "IDRezervacije": "00000000-0000-0000-0000-000000000000",
+        "KITuriste": "dijana",
+        "Status": "AKTIVNA",
+        "Aranzman": {
+          "Naziv": "Medeljin - Grad proleća",
+          "TipAranzmana": "POLUPANSION",
+          "TipPrevoza": "AVION",
+          "Lokacija": "Medeljin, Kolumbija",
+          "DatumPocetka": "10/04/2025",
+          "DatumZavrsetka": "20/04/2025",
+          "MaxBrojPutnika": 30,
+          "Opis": "Upoznajte šareni Medeljin, grad večnog proleća i festivalskog duha. Otkrijte njegovu bogatu kulturu, umetnost i prirodne lepote, od panoramskih vožnji žičarom do slikovitih sela i tropskih ostrva.",
+          "Program": "Obilasci centra Medeljina i Botero trga, vožnja žičarom sa pogledom na grad, poseta Botaničkoj bašti, izlet u šareno selo Guatapé i uspon na stenu El Peñol, celodnevni izlet na Rosario ostrva sa opuštanjem na plažama i uživanjem u kristalno čistoj vodi.",
+          "PutanjaPostera": "images/medeljin.jpg",
+          "Smestaji": [
+            {
+              "TipSmestaja": "HOTEL",
+              "Naziv": "Hotel Primavera",
+              "BrojZvezdica": 4,
+              "Bazen": true,
+              "SpaCentar": true,
+              "PrilagodjenoZaInv": true,
+              "WiFi": true,
+              "ListaSmestJedinica": [
+                {
+                  "BrojGostiju": 1,
+                  "KucniLjubimci": true,
+                  "Cena": 2000.0,
+                  "Obrisana": false,
+                  "Zauzeta": false
+                },
+                {
+                  "BrojGostiju": 2,
+                  "KucniLjubimci": false,
+                  "Cena": 2400.0,
+                  "Obrisana": false,
+                  "Zauzeta": false
+                }
+              ],
+              "Obrisan": false,
+              "PutanjeSlika": [
+                "smestaji/primavera1.jpg",
+                "smestaji/primavera2.jpg"
+              ]
+            },
+            {
+              "TipSmestaja": "HOTEL",
+              "Naziv": "Hotel Tango",
+              "BrojZvezdica": 4,
+              "Bazen": true,
+              "SpaCentar": false,
+              "PrilagodjenoZaInv": true,
+              "WiFi": true,
+              "ListaSmestJedinica": [
+                {
+                  "BrojGostiju": 2,
+                  "KucniLjubimci": false,
+                  "Cena": 1100.0,
+                  "Obrisana": false,
+                  "Zauzeta": false
+                },
+                {
+                  "BrojGostiju": 3,
+                  "KucniLjubimci": true,
+                  "Cena": 1400.0,
+                  "Obrisana": false,
+                  "Zauzeta": false
+                }
+              ],
+              "Obrisan": false,
+              "PutanjeSlika": [
+                "smestaji/tango1.jpg",
+                "smestaji/tango2.jpg",
+                "smestaji/tango3.jpg",
+                "smestaji/tango4.jpg"
+              ]
+            }
+          ],
+          "Obrisan": false,
+          "Id": 1
+        },
+        "SmestajnaJedinica": {
+          "BrojGostiju": 2,
+          "KucniLjubimci": false,
+          "Cena": 1100.0,
+          "Obrisana": false,
+          "Zauzeta": false
+        }
+      }
+    ],
     "Aranzmani": []
   },
   {
@@ -31,6 +122,18 @@
     "Pol": "M",
     "Email": "vule@gmail.com",
     "DatumRodjenja": "29/01/2004",
+    "Uloga": "TURISTA",
+    "Rezervacije": [],
+    "Aranzmani": []
+  },
+  {
+    "KorisnickoIme": "dijana2",
+    "Lozinka": "dijana123",
+    "Ime": "Dijana",
+    "Prezime": "Stojković",
+    "Pol": "Z",
+    "Email": "dijana.stojkovic83@gmail.com",
+    "DatumRodjenja": "11/09/2025",
     "Uloga": "TURISTA",
     "Rezervacije": [],
     "Aranzmani": []
