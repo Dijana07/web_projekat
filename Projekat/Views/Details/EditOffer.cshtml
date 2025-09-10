@@ -1,0 +1,253 @@
+﻿@{
+    ViewBag.Title = "Index";
+    var smestaji = Projekat.Repositories.BazaPodataka.RezultatPretrageSmestaji;
+    var sviKomentari = Projekat.Repositories.BazaPodataka.Komentari;
+}
+
+@model Projekat.Models.Aranzman
+
+<main>
+    <div class="details">
+        <div class="details-container">
+            <form method="post" action="@Url.Action("Edit", "Details", new { id = Model.Id })" enctype="multipart/form-data">
+                <input type="hidden" name="Id" value="@Model.Id" />
+                <input type="hidden" name="PutanjaPostera" value="@Model.PutanjaPostera" />
+
+                <div class="details-all-info">
+                    <div style="display:flex; flex-direction: column; align-items:center; gap: 10px">
+                        <img id="poster-image" src="~/Content/@Model.PutanjaPostera" alt="@Model.Lokacija" />
+                        <input id="image-upload" type="file" name="file"/>
+                    </div>
+                    <div class="details-info">
+                        <p>
+                            Lokacija: <input type="text" name="Lokacija" value="@Model.Lokacija" />
+                        </p>
+                        <p>
+                            Od <input type="date" name="DatumPocetka" value="@Model.DatumPocetka.ToString("yyyy-MM-dd")" />
+                            do <input type="date" name="DatumZavrsetka" value="@Model.DatumZavrsetka.ToString("yyyy-MM-dd")" />
+                        </p>
+                        <p>
+                            Opis:
+                            <textarea name="Opis" style="width:100%">@Model.Opis</textarea>
+                        </p>
+                        <p>
+                            Program putovanja:
+                            <textarea name="Program" style="width:100%">@Model.Program</textarea>
+                        </p>
+                        <p>
+                            Tip prevoza:
+                            <select name="TipPrevoza">
+                                <option value="AUTOBUS" @(Model.TipPrevoza == TipPrevoza.AUTOBUS ? "selected" : "")>Autobus</option>
+                                <option value="AVION" @(Model.TipPrevoza == TipPrevoza.AVION ? "selected" : "")>Avion</option>
+                                <option value="AUTOBUS_AVION" @(Model.TipPrevoza == TipPrevoza.AUTOBUS_AVION ? "selected" : "")>Autobus i avion</option>
+                                <option value="INDIVIDUALAN" @(Model.TipPrevoza == TipPrevoza.INDIVIDUALAN ? "selected" : "")>Individualan</option>
+                                <option value="Ostalo" @(Model.TipPrevoza == TipPrevoza.OSTALO ? "selected" : "")>OSTALO</option>
+                            </select>
+                        </p>
+                        <p>
+                            Tip aranžmana:
+                            <select name="TipAranzmana">
+                                <option value="NOCENJE_SA_DORUCKOM" @(Model.TipAranzmana == TipAranzmana.NOCENJE_SA_DORUCKOM ? "selected" : "")>Noćenje sa doručkom</option>
+                                <option value="POLUPANSION" @(Model.TipAranzmana == TipAranzmana.POLUPANSION ? "selected" : "")>Polupansion</option>
+                                <option value="PUN_PANSION" @(Model.TipAranzmana == TipAranzmana.PUN_PANSION ? "selected" : "")>Pun pansion</option>
+                                <option value="ALL_INCLUSIVE" @(Model.TipAranzmana == TipAranzmana.ALL_INCLUSIVE ? "selected" : "")>All inclusive</option>
+                                <option value="NAJAM_APARTMANA" @(Model.TipAranzmana == TipAranzmana.NAJAM_APARTMANA ? "selected" : "")>Najam apartmana</option>
+                            </select>
+                        </p>
+                        <p>
+                            Maksimalan broj putnika:
+                            <input type="number" name="MaxBrojPutnika" value="@Model.MaxBrojPutnika" />
+                        </p>
+                        <button type="submit">Sačuvaj izmene</button>
+                    </div>
+                </div>
+            </form>
+            <form method="get" action="@Url.Action("FilterSmestajaEdit", "Details", new { id = Model.Id })">
+                <div class="search-options" style="height: fit-content; padding: 10px; gap: 0px; background-color: rgba(46, 91, 199, 0.2);">
+                    <h5> Pretraga smeštaja: </h5>
+                    <div class="search-options-row" style="margin-bottom: 10px;">
+                        <input type="text" name="NazivSmestaja" placeholder="Naziv smeštaja" value="@(Request["NazivSmestaja"] ?? "")" />
+                        <select name="TipSmestaja" title="TipSmestaja">
+                            <option value="">Tip smeštaja</option>
+                            <option value="HOTEL" @(Request["TipSmestaja"] == "HOTEL" ? "selected" : "")>Hotel</option>
+                            <option value="MOTEL" @(Request["TipSmestaja"] == "MOTEL" ? "selected" : "")>Motel</option>
+                            <option value="VILA" @(Request["TipSmestaja"] == "VILA" ? "selected" : "")>Vila</option>
+                        </select>
+                        <select name="Bazen" title="Bazen">
+                            <option value="">Bazen</option>
+                            <option value="da" @(Request["Bazen"] == "da" ? "selected" : "")>Da</option>
+                            <option value="ne" @(Request["Bazen"] == "ne" ? "selected" : "")>Ne</option>
+                        </select>
+                        <select name="Spa" title="Spa">
+                            <option value="">Spa centar</option>
+                            <option value="da" @(Request["Spa"] == "da" ? "selected" : "")>Da</option>
+                            <option value="ne" @(Request["Spa"] == "ne" ? "selected" : "")>Ne</option>
+                        </select>
+                        <select name="WiFi" title="WiFi">
+                            <option value="">WiFi</option>
+                            <option value="da" @(Request["WiFi"] == "da" ? "selected" : "")>Da</option>
+                            <option value="ne" @(Request["WiFi"] == "ne" ? "selected" : "")>Ne</option>
+                        </select>
+                        <select name="Prilagodjeno" title="Prilagodjeno">
+                            <option value="">Prilagođeno osobama sa invaliditetom</option>
+                            <option value="da" @(Request["Prilagodjeno"] == "da" ? "selected" : "")>Da</option>
+                            <option value="ne" @(Request["Prilagodjeno"] == "ne" ? "selected" : "")>Ne</option>
+                        </select>
+                    </div>
+                    <div class="search-options-row" style="margin-bottom: 10px;">
+                        <input type="text" name="DonjaGranica" placeholder="Broj gostiju od" value="@(Request["DonjaGranica"] ?? "")" />
+                        <input type="text" name="GornjaGranica" placeholder="Broj gostiju do" value="@(Request["GornjaGranica"] ?? "")" />
+                    </div>
+                    <div class="search-options-row" style="margin-bottom: 10px;">
+                        <select name="KucniLjubimci" title="KucniLjubimci">
+                            <option value="">Dozvoljeni kućni ljubimci</option>
+                            <option value="da" @(Request["KucniLjubimci"] == "da" ? "selected" : "")>Da</option>
+                            <option value="ne" @(Request["KucniLjubimci"] == "ne" ? "selected" : "")>Ne</option>
+                        </select>
+                        <input type="text" name="MinCena" placeholder="Cena od" value="@(Request["MinCena"] ?? "")" />
+                        <input type="text" name="MaxCena" placeholder="Cena do" value="@(Request["MaxCena"] ?? "")" />
+                    </div>
+                    <button type="submit" style="width:fit-content"> Pretražite smeštaje</button>
+                </div>
+                <div class="sort-options">
+                    <div>
+                        <label for="SortiranjeSmestaja">Sortiraj smeštaje: </label>
+                        <select title="SortiranjeSmestaja" name="SortiranjeSmestaja" onchange="this.form.submit();">
+                            <option value="">Podrazumevano</option>
+                            <option value="naziv_opadajuce" @(Request["SortiranjeSmestaja"] == "naziv_opadajuce" ? "selected" : "")>Po nazivu: opadajuće</option>
+                            <option value="naziv_rastuce" @(Request["SortiranjeSmestaja"] == "naziv_rastuce" ? "selected" : "")>Po nazivu: rastuće</option>
+                            <option value="br_sm_jed_opadajuce" @(Request["SortiranjeSmestaja"] == "br_sm_jed_opadajuce" ? "selected" : "")>Po ukupnom broju smeštajnih jedinica: opadajuće</option>
+                            <option value="br_sm_jed_rastuce" @(Request["SortiranjeSmestaja"] == "br_sm_jed_rastuce" ? "selected" : "")>Po ukupnom broju smeštajnih jedinica: rastuće</option>
+                            <option value="br_sl_sm_jed_opadajuce" @(Request["SortiranjeSmestaja"] == "br_sl_sm_jed_opadajuce" ? "selected" : "")>Po broju slobodnih smeštajnih jedinica: opadajuće</option>
+                            <option value="br_sl_sm_jed_rastuce" @(Request["SortiranjeSmestaja"] == "br_sl_sm_jed_rastuce" ? "selected" : "")>Po broju slobodnih smeštajnih jedinica: rastuće</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="SortiranjeJedinica">Sortiraj smeštajne jedinice: </label>
+                        <select title="SortiranjeJedinica" name="SortiranjeJedinica" onchange="this.form.submit();">
+                            <option value="">Podrazumevano</option>
+                            <option value="cena_opadajuce" @(Request["SortiranjeJedinica"] == "cena_opadajuce" ? "selected" : "")>Po ceni: opadajuće</option>
+                            <option value="cena_rastuce" @(Request["SortiranjeJedinica"] == "cena_rastuce" ? "selected" : "")>Po ceni: rastuće</option>
+                            <option value="br_gostiju_opadajuce" @(Request["SortiranjeJedinica"] == "br_gostiju_opadajuce" ? "selected" : "")>Po dozvoljenom broju gostiju: opadajuće</option>
+                            <option value="br_gostiju_rastuce" @(Request["SortiranjeJedinica"] == "br_gostiju_rastuce" ? "selected" : "")>Po dozvoljenom broju gostiju: rastuće</option>
+                        </select>
+                    </div>
+                </div>
+            </form>
+            @if (smestaji.Count == 0)
+            {
+                <div class="search-row">
+                    <div class="message">
+                        <p> Trenutno nemate takav smeštaj u ponudi. </p>
+                    </div>
+                </div>
+            }
+
+            @foreach (var s in smestaji)
+            {
+                <div class="accomodation">
+                    <h3>@s.GetTipSmestaja() - @s.Naziv </h3>
+                    <div style="gap: 0; display: flex; flex-direction: row">
+                        @for (int i = 0; i < s.BrojZvezdica; i++)
+                        {
+                            <p>&#9733;</p>
+                        }
+                    </div>
+                    <div style="display: flex; flex-direction:column; margin: 0; margin-left: 30px">
+                        <div style="display: flex; flex-direction: row; gap: 20px">
+                            @if (s.Bazen)
+                            {
+                                <p>Sa bazenom &#x1F3CA;</p>
+                            }
+                            @if (s.SpaCentar)
+                            {
+                                <p>Sa spa centrom &#x1F9D6;</p>
+                            }
+                        </div>
+                        <div style="display: flex; flex-direction: row; gap: 20px">
+                            @if (s.WiFi)
+                            {
+                                <p>Sa WiFi-em &#x1F4F6;</p>
+                            }
+                            @if (s.PrilagodjenoZaInv)
+                            {
+                                <p>Prilagođeno za osobe s invaliditetom&#x267F;</p>
+                            }
+                        </div>
+                    </div>
+                </div>
+                foreach (var j in s.ListaSmestJedinica)
+                {
+                    if (!j.Obrisana && j.Zauzeta)
+                    {
+                        <div class="unavailable-room">
+                            <h5 style="margin: 0">Zauzeta</h5>
+                            <p style="margin: 0">Cena: @j.Cena</p>
+                            <p style="margin: 0">Dozvoljen broj gostiju: @j.BrojGostiju</p>
+                            @if (j.KucniLjubimci)
+                            {
+                                <p style="margin: 0">Dozvoljeni kućni ljubimci</p>
+                            }
+                            @if (!j.KucniLjubimci)
+                            {
+                                <p style="margin: 0">Nisu dozvoljeni kućni ljubimci</p>
+                            }
+                        </div>
+                    }
+                    if (!j.Obrisana && !j.Zauzeta)
+                    {
+                        <div class="available-room">
+                            <h5 style="margin: 0">Slobodna</h5>
+                            <p style="margin: 0">Cena: @j.Cena</p>
+                            <p style="margin: 0">Dozvoljen broj gostiju: @j.BrojGostiju</p>
+                            @if (j.KucniLjubimci)
+                            {
+                                <p style="margin: 0">Dozvoljeni kućni ljubimci</p>
+                            }
+                            @if (!j.KucniLjubimci)
+                            {
+                                <p style="margin: 0">Nisu dozvoljeni kućni ljubimci</p>
+                            }
+                        </div>
+                    }
+                }
+                <div class="comment-view">
+                    @{
+                        var komentari = sviKomentari.Where(a => a.Smestaj.Naziv == s.Naziv);
+                        foreach (var kom in komentari)
+                        {
+                            <div class="comment-view-details">
+                                <h5>Komentar korisnika: @kom.IDTuriste</h5>
+                                <h5>Ocena: @kom.Ocena</h5>
+                                <p>@kom.Tekst</p>
+                                <!--ovde dodaj dugme form da se odobri ili odbije dva dugmeta-->
+                            </div>
+                        }
+                    }
+                </div>
+                <div class="details-images">
+                    @foreach (string putanja in s.PutanjeSlika)
+                    {
+                        var fullPath = Url.Content("~/Content/" + putanja);
+                        <a href="@fullPath" target="_blank">
+                            <img src="@fullPath" alt="Slika smestaja" />
+                        </a>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</main>
+
+<script>
+    document.getElementById('image-upload').addEventListener('change', function (event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                document.getElementById('poster-image').src = e.target.result;
+            }
+            reader.readAsDataURL(file);
+        }
+    });
+</script>

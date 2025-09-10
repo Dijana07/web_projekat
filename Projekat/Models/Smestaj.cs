@@ -32,6 +32,7 @@ namespace Projekat.Models
 
         public List<string> PutanjeSlika { get; set; }
 
+
         public Smestaj(TipSmestaja tipSmestaja, string naziv, int brojZvezdica, bool bazen, bool spaCentar, bool prilagodjenoZaInv, bool wiFi, List<SmestajnaJedinica> listaSmestJedinica, bool obrisan, List<string> putanjeSlika)
         {
             TipSmestaja = tipSmestaja;

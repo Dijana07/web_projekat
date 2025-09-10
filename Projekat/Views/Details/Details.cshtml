@@ -1,7 +1,8 @@
 ﻿@{
-    ViewBag.Title = "Index";
+    ViewBag.Title = "Ponuda";
     var smestaji = Projekat.Repositories.BazaPodataka.RezultatPretrageSmestaji;
     Projekat.Models.Korisnik korisnik = Projekat.Repositories.BazaPodataka.UlogovaniKorisnik;
+    var sviKomentari = Projekat.Repositories.BazaPodataka.Komentari;
 }
 
 @model Projekat.Models.Aranzman
@@ -179,12 +180,25 @@
                                     data-smestaj="@s.Naziv"
                                     data-cena="@j.Cena"
                                     data-brojgostiju="@j.BrojGostiju"
-                                    >
+                                    data-id-jedinice="@j.IdJedinice">
                                 Rezerviši
                             </button>
                         </div>
                     }
                 }
+                <div class="comment-view">
+                    @{ 
+                        var komentari = sviKomentari.Where(a => a.Smestaj.Naziv == s.Naziv);
+                        foreach (var kom in komentari)
+                        {
+                            <div class="comment-view-details">
+                                <h5>Komentar korisnika: @kom.IDTuriste</h5>
+                                <h5>Ocena: @kom.Ocena</h5>
+                                <p>@kom.Tekst</p>
+                            </div>
+                        }
+                    }
+                </div>
                 <div class="details-images">
                     @foreach (string putanja in s.PutanjeSlika)
                     {
@@ -200,15 +214,30 @@
             <div class="reservation-form">
                 <h3>Rezervacija:</h3>
                 <form method="post" action="@Url.Action("Reserve", "User", new { id = Model.Id })">
-                    <input type="text" value="@korisnik.Ime" />
-                    <input type="text" value="@korisnik.Prezime" />
-                    <input type="text" value="@korisnik.Email" />
-                    <input type="text" value="Od: @Model.DatumPocetka.ToString("dd/MM/yyyy")" disabled="disabled" />
-                    <input type="text" value="Do: @Model.DatumPocetka.ToString("dd/MM/yyyy")" disabled="disabled" />
+                    <label for="ime" style="align-self: flex-start;">Ime:</label>
+                    <input type="text" value="@korisnik.Ime" name="ime" id="ime" />
+
+                    <label for="prezime" style="align-self: flex-start;">Prezime:</label>
+                    <input type="text" value="@korisnik.Prezime" name="prezime" id="prezime" />
+
+                    <label for="email" style="align-self: flex-start;">Email:</label>
+                    <input type="text" value="@korisnik.Email" name="email" id="email" />
+
+                    <label for="pocetak" style="align-self: flex-start;">Od:</label>
+                    <input type="text" value="@Model.DatumPocetka.ToString("dd/MM/yyyy")" disabled="disabled" name="pocetak" id="pocetak" />
+
+                    <label for="kraj" style="align-self: flex-start;">Do:</label>
+                    <input type="text" value="@Model.DatumPocetka.ToString("dd/MM/yyyy")" disabled="disabled" name="kraj" id="kraj" />
+
+                    <label for="rezervacija-smestaj" style="align-self: flex-start;">Naziv smeštaja: </label>
                     <input id="rezervacija-smestaj" type="text" value="" disabled />
                     <input type="hidden" id="rezervacija-smestaj1" name="rezervacijaSmestaj" value="" />
+
+                    <label for="rezervacija-cena" style="align-self: flex-start;">Cena: </label>
                     <input id="rezervacija-cena" type="text" value="" disabled />
                     <input type="hidden" id="rezervacija-cena1" name="rezervacijaCena" value="" />
+
+                    <input type="hidden" id="id-jedinice" name="idJedinice" value="" />
 
                     <button type="submit">Potvrdi rezervaciju</button>
                 </form>
@@ -230,11 +259,13 @@
 
                 let smestaj = this.getAttribute("data-smestaj");
                 let cena = this.getAttribute("data-cena");
+                let id = this.getAttribute("data-id-jedinice");
 
                 document.getElementById("rezervacija-smestaj").value = "Smeštaj: " + smestaj;
                 document.getElementById("rezervacija-smestaj1").value = smestaj;
                 document.getElementById("rezervacija-cena").value = "Ukupna cena: " + cena;
                 document.getElementById("rezervacija-cena1").value = cena;
+                document.getElementById("id-jedinice").value = id;
             });
         });
     });

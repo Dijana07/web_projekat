@@ -57,6 +57,21 @@ namespace Projekat
             if (BazaPodataka.Aranzmani == null)
             {
                 BazaPodataka.Aranzmani = new List<Aranzman>();
+                BazaPodataka.Smestaji = new List<Smestaj>();
+            }
+            else
+            {
+                foreach (Aranzman a in BazaPodataka.Aranzmani)
+                {
+                    BazaPodataka.Smestaji.AddRange(a.Smestaji);
+                }
+            }
+
+            string komentariPath = Server.MapPath("~/App_Data/komentari.json");
+            BazaPodataka.Komentari = CitanjeIzFajla<Komentar>(komentariPath);
+            if (BazaPodataka.Komentari == null)
+            {
+                BazaPodataka.Komentari = new List<Komentar>();
             }
         }
     }

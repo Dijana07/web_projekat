@@ -12,13 +12,6 @@
     white-space: normal;
 }
 
-/* Set width on the form input elements since they're 100% wide by default */
-input,
-select,
-textarea {
-    max-width: 280px;
-}
-
 .scrollable-row {
     display: flex;
     flex-direction: row;
@@ -165,6 +158,7 @@ textarea {
     margin-top: 20px;
     color: black;
     max-width: 100%;
+    margin-bottom:10px;
 }
 
 .details {
@@ -229,12 +223,11 @@ textarea {
     border-width: thin;
     background-color: rgba(255, 0, 0, 0.27);
     color: black;
-    display: flex;
-    flex-direction: row;
-    gap: 10px;
     padding: 10px;
     height: fit-content;
-    align-items: center
+    display: inline-grid;
+    grid-template-columns: 1.7fr 1.3fr 3fr 4fr;
+    align-items: center;
 }
 
 .available-room {
@@ -365,7 +358,7 @@ textarea {
     padding: 10px;
     height: fit-content;
     display: inline-grid;
-    grid-template-columns: 1fr 3fr 2fr 3fr 1fr;
+    grid-template-columns: 1fr 3fr 2fr 4fr;
     width: 100%;
     align-items: center;
     margin-bottom: 5px;
@@ -376,13 +369,67 @@ textarea {
     border-color: black;
     border-style: solid;
     border-width: thin;
-    background-color: dimgray;
+    background-color: rgb(128, 128, 128, 0.66);
     color: black;
     padding: 10px;
     height: fit-content;
     display: inline-grid;
-    grid-template-columns: 1fr 3fr 2fr 3fr 1fr;
+    grid-template-columns: 1fr 3fr 2fr 4fr;
     width: 100%;
     align-items: center;
     margin-bottom: 5px;
 }
+
+.comment 
+{
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff7c;
+    border-style: solid;
+    border-color: black;
+    border-width: thin;
+    border-radius: 20px;
+    width: 100%;
+    height: fit-content;
+    padding: 20px;
+    margin-top: 10px;
+}
+
+.comment form
+{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.comment form button 
+{
+    width: fit-content;
+}
+
+.comment-view {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.comment-view-details {
+    height: fit-content;
+    border-radius: 15px;
+    background-color: white;
+    border-style: solid;
+    border-width: thin;
+    border-color: darkslategray;
+    display: inline-grid;
+    grid-template-columns: 3fr 1fr 5fr;
+    justify-content: space-around;
+    align-items: center;
+    padding: 5px;
+    padding-bottom: 0px;
+}
+
+.comment-view-details p 
+{
+    margin-top: 0.7rem;
+}
+

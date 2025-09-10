@@ -4,45 +4,50 @@
     var korisnik = Projekat.Repositories.BazaPodataka.UlogovaniKorisnik;
 }
 
-<main>
+<main style="align-items: center">
     <div class="user-info">
-        <h2>Podaci o korisniku:</h2>
-        <form method="post" action="@Url.Action("EditUser", "User")" style="width: 90%">
+        <div class="login-form-row" style="display:inline-flex; justify-content:space-between">
+            <h2>Podaci o korisniku:</h2>
+            <form method="get" action="@Url.Action("Logout", "User")" style="margin-inline-end: 5%">
+                <button style="height: 40px; width: 100px; border-radius: 15px; margin-bottom: 10px;" type="submit">Odjavi se</button>
+            </form>
+        </div>
+        <form method="post" action="@Url.Action("EditUser", "User")" style="width: 50%">
             <div class="login-form-row">
                 <label for="name">Ime:</label>
-                <input type="text" name="name" title="name" required value="@korisnik.Ime" />
+                <input type="text" name="name" id="name" required value="@korisnik.Ime" />
             </div>
             <div class="login-form-row">
                 <label for="surname">Prezime:</label>
-                <input type="text" name="surname" title="surname" required value="@korisnik.Prezime" />
+                <input type="text" name="surname" id="surname" required value="@korisnik.Prezime"/>
             </div>
             <div class="login-form-row">
                 <label for="email">Email:</label>
-                <input type="text" name="email" title="email" required value="@korisnik.Email" />
+                <input type="text" name="email" id="email" required value="@korisnik.Email" />
             </div>
             <div class="login-form-row">
                 <label for="dateOfBirth">Datum rođenja:</label>
-                <input type="date" name="dateOfBirth" title="dateOfBirth" value="@(korisnik.DatumRodjenja.ToString("yyyy-MM-dd"))" />
+                <input type="date" name="dateOfBirth" id="dateOfBirth" value="@(korisnik.DatumRodjenja.ToString("yyyy-MM-dd"))" />
             </div>
             <div class="login-form-row">
                 <label for="gender">Pol:</label>
-                <select name="gender" title="gender" required>
-                    <option value"">Pol</option>
+                <select name="gender" id="gender" required>
+                    <option value="" disabled selected hidden>Izaberite pol</option>
                     <option value="Z" @(korisnik.Pol == "Z" ? "selected" : "")>Ženski</option>
                     <option value="M" @(korisnik.Pol == "M" ? "selected" : "")>Muški</option>
                 </select>
             </div>
             <div class="login-form-row">
                 <label for="username">Korisničko ime:</label>
-                <input type="text" name="username" title="username" required value="@korisnik.KorisnickoIme" />
+                <input type="text" name="username" id="username" required value="@korisnik.KorisnickoIme" />
             </div>
             <div class="login-form-row">
                 <label for="password">Unesite trenutnu lozinku:</label>
-                <input type="password" name="password" title="password"/>
+                <input type="password" name="password" id="password" />
             </div>
             <div class="login-form-row">
                 <label for="newPassword">Unesite novu lozinku:</label>
-                <input type="password" name="newPassword" title="newPassword"/>
+                <input type="password" name="newPassword" id="newPassword" />
             </div>
             <p style="color:darkred; font-weight: 500;">&nbsp;@ViewBag.regPoruka</p>
             <button style="margin-top: 25px" type="submit">Sačuvaj izmene</button>

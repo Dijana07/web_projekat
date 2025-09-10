@@ -1,0 +1,69 @@
+﻿
+@{
+    ViewBag.Title = "Svi korisnici";
+    var korisnici = Projekat.Repositories.BazaPodataka.RezultatPretrageKorisnici;
+}
+
+<main>
+    <form method="get" action="@Url.Action("AddManagerForm", "User")">
+        <button type="submit" style="border-radius: 15px; margin-bottom: 10px;">Dodaj menadžera</button>
+    </form>
+    <form method="post" action="@Url.Action("FilterUsers", "User")">
+        <div class="search-options" style="height: fit-content; gap: 0; padding: 5px; margin-bottom: 5px">
+            <h1> Svi korisnici: </h1>
+            <br />
+            <div class="search-options-row">
+                <input type="text" name="Ime" placeholder="Ime" value="@(Request["Ime"] ?? "")" />
+                <input type="text" name="Prezime" placeholder="Prezime" value="@(Request["Prezime"] ?? "")" />
+                <select title="Uloga" name="Uloga">
+                    <option value="">Uloga</option>
+                    <option value="ADMIN" @(Request["Uloga"] == "ADMIN" ? "selected" : "")>Admin</option>
+                    <option value="TURISTA" @(Request["Uloga"] == "TURISTA" ? "selected" : "")>Turista</option>
+                    <option value="MENADZER" @(Request["Uloga"] == "MENADZER" ? "selected" : "")>Menadžer</option>
+                </select>
+            </div>
+            <button type="submit"> Pretražite </button>
+        </div>
+    </form>
+
+    @if (korisnici != null && korisnici.Count > 0)
+    {
+        <table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+            <thead style="background-color: #2e5bc7; color: white;">
+                <tr>
+                    <th>Korisničko ime</th>
+                    <th>Lozinka</th>
+                    <th>Ime</th>
+                    <th>Prezime</th>
+                    <th>Pol</th>
+                    <th>Email</th>
+                    <th>Datum rođenja</th>
+                    <th>Uloga</th>
+                    <th>Broj rezervacija</th>
+                    <th>Broj aranžmana</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var k in korisnici)
+                {
+                    <tr>
+                        <td>@k.KorisnickoIme</td>
+                        <td>@k.Lozinka</td>
+                        <td>@k.Ime</td>
+                        <td>@k.Prezime</td>
+                        <td>@k.Pol</td>
+                        <td>@k.Email</td>
+                        <td>@k.DatumRodjenja.ToString("dd/MM/yyyy")</td>
+                        <td>@k.Uloga</td>
+                        <td>@k.Rezervacije.Count</td>
+                        <td>@k.Aranzmani.Count</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p>Trenutno nema korisnika u sistemu.</p>
+    }
+</main>

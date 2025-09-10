@@ -38,19 +38,19 @@ namespace Projekat.Controllers
 
             foreach (var jed in smestaj.ListaSmestJedinica)
             {
-                decimal cena = Decimal.Parse(Request.Form["rezervacijaCena"]);
-                if (jed.Cena == cena)
+                Guid idJed = new Guid(Request.Form["idJedinice"]);
+                if (jed.IdJedinice == idJed)
                 {
                     jed.Zauzeta = true;
                     Rezervacija rez = new Rezervacija(BazaPodataka.UlogovaniKorisnik.KorisnickoIme, Status.AKTIVNA, aranzman, jed);
                     BazaPodataka.UlogovaniKorisnik.Rezervacije.Add(rez);
                 }
             }
-
+            BazaPodataka.SacuvajKorisnike();
             BazaPodataka.RezultatPretrageSmestaji = smestaji;
             // treba da se prosledi i smestaj
             // pa onda isto kao gore da se izvuce smestaj pa onda smestajna jedinica i da se kod nju postavi zauzeto na true
-            return RedirectToAction("Index", "Details", new { id = aranzman.Id });
+            return RedirectToAction("Index", "Details", new { id = id });
         }
 
         public ActionResult LoginForm()
@@ -82,6 +82,7 @@ namespace Projekat.Controllers
 
         public ActionResult Reservations()
         {
+            BazaPodataka.RezultatPretrageRezervacije = BazaPodataka.UlogovaniKorisnik.Rezervacije;
             return View();
         }
 
@@ -165,6 +166,148 @@ namespace Projekat.Controllers
             korisnik.Email = email;
             BazaPodataka.SacuvajKorisnike();
             return View("User");
+        }
+
+        // GET: User/FilterRezervacija
+        public ActionResult FilterRezervacija(string NazivAranzmana, string SortiranjeRezervacija, string IdRez, string Status)
+        {
+            var rezervacije = BazaPodataka.UlogovaniKorisnik.Rezervacije;
+            var rezultat = rezervacije.AsQueryable();
+
+            if (!string.IsNullOrEmpty(NazivAranzmana))
+                rezultat = rezultat.Where(a => a.Aranzman.Naziv.ToLower().Contains(NazivAranzmana.ToLower()));
+
+            if (!string.IsNullOrEmpty(IdRez))
+                rezultat = rezultat.Where(a => a.IDRezervacije.ToString().ToLower().Contains(IdRez.ToLower()));
+
+            if (!string.IsNullOrEmpty(Status))
+            {
+                var st = (Status)Enum.Parse(typeof(Status), Status);
+                rezultat = rezultat.Where(a => a.Status == st);
+            }
+
+            switch (SortiranjeRezervacija)
+            {
+                case "naziv_rastuce": rezultat = rezultat.OrderBy(a => a.Aranzman.Naziv); break;
+                case "naziv_opadajuce": rezultat = rezultat.OrderByDescending(a => a.Aranzman.Naziv); break;
+                default: rezultat = rezultat.OrderBy(a => a.Status); break;
+            }
+
+            BazaPodataka.RezultatPretrageRezervacije = rezultat.ToList();
+
+            return View("Reservations");
+        }
+
+        [HttpPost]
+        public ActionResult Cancel(string IdRezerv)
+        {
+            foreach (var r in BazaPodataka.UlogovaniKorisnik.Rezervacije)
+            {
+                if (r.IDRezervacije == (new Guid(IdRezerv)))
+                {
+                    r.Status = Status.OTKAZANA;
+                    r.SmestajnaJedinica.Zauzeta = false;
+                }
+            }
+            BazaPodataka.SacuvajAranzmane();
+            BazaPodataka.SacuvajKorisnike();
+            return View("Reservations");
+        }
+
+        public ActionResult Logout()
+        {
+            BazaPodataka.UlogovaniKorisnik = null;
+            return RedirectToAction("Index", "Home");
+        }
+
+        [HttpPost]
+        public ActionResult AddComment(string TekstKomentara, string Ocena, string NazivSmestaja) 
+        {
+            if (!string.IsNullOrEmpty(TekstKomentara) && !string.IsNullOrEmpty(Ocena))
+            {
+                string korIme = BazaPodataka.UlogovaniKorisnik.KorisnickoIme;
+                Smestaj smestaj = new Smestaj();
+                foreach (var s in BazaPodataka.Smestaji) 
+                {
+                    if(s.Naziv == NazivSmestaja)
+                    {
+                        smestaj = s;
+                    }
+                }
+                Komentar komentar = new Komentar(korIme, smestaj, TekstKomentara, Int32.Parse(Ocena));
+                BazaPodataka.Komentari.Add(komentar);
+                BazaPodataka.SacuvajKomentare();
+            }
+            return View("Reservations");
+        }
+
+        public ActionResult AllUsers()
+        {
+            BazaPodataka.RezultatPretrageKorisnici = BazaPodataka.Korisnici;
+            return View();
+        }
+
+        // POST: User/FilterRezervacija
+        public ActionResult FilterUsers(string Ime, string Prezime, string Uloga)
+        {
+            var korisnici = BazaPodataka.Korisnici;
+            var rezultat = korisnici.AsQueryable();
+
+            if (!string.IsNullOrEmpty(Ime))
+                rezultat = rezultat.Where(a => a.Ime.ToLower().Contains(Ime.ToLower()));
+
+            if (!string.IsNullOrEmpty(Prezime))
+                rezultat = rezultat.Where(a => a.Prezime.ToLower().Contains(Prezime.ToLower()));
+
+            if (!string.IsNullOrEmpty(Uloga))
+            {
+                var uloga = (Uloga)Enum.Parse(typeof(Uloga), Uloga);
+                rezultat = rezultat.Where(a => a.Uloga == uloga);
+            }
+
+           
+            BazaPodataka.RezultatPretrageKorisnici = rezultat.ToList();
+
+            return View("AllUsers");
+        }
+
+        public ActionResult AddManagerForm()
+        {
+            return View("AddManager");
+        }
+
+        public ActionResult AddManager(string name, string surname, string email, DateTime dateOfBirth, string gender, string username, string password)
+        {
+            if (string.IsNullOrEmpty(name) || string.IsNullOrEmpty(surname)
+                || string.IsNullOrEmpty(email) || string.IsNullOrEmpty(gender)
+                || string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password)
+                || dateOfBirth == null)
+            {
+                ViewBag.regPoruka = "Svi podaci su obavezni!";
+                return View();
+            }
+            if (username.Length < 5)
+            {
+                ViewBag.regPoruka = "Korisničko ime mora imati barem 5 karaktera!";
+                return View();
+            }
+            if (password.Length < 5)
+            {
+                ViewBag.regPoruka = "Lozinka mora imati barem 5 karaktera!";
+                return View();
+            }
+            foreach (Korisnik k in BazaPodataka.Korisnici)
+            {
+                if (k.KorisnickoIme == username)
+                {
+                    ViewBag.regPoruka = "Korisničko ime je zauzeto!";
+                    return View();
+                }
+            }
+            Korisnik noviKorisnik = new Korisnik(username, password, name, surname, gender, email, dateOfBirth, Uloga.MENADZER, new List<Rezervacija>(), new List<Aranzman>());
+            BazaPodataka.Korisnici.Add(noviKorisnik);
+            BazaPodataka.SacuvajKorisnike();
+            return RedirectToAction("Index", "Home");
         }
     }
 }

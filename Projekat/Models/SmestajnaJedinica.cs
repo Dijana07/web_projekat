@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
@@ -19,13 +20,16 @@ namespace Projekat.Models
 
         public bool Zauzeta { get; set; }
 
-        public SmestajnaJedinica(int brojGostiju, bool kucniLjubimci, decimal cena, bool obrisana, bool zauzeta)
+        public Guid IdJedinice { get; set; }
+
+        public SmestajnaJedinica(int brojGostiju, bool kucniLjubimci, decimal cena, bool obrisana, bool zauzeta, Guid idJedinice)
         {
             BrojGostiju = brojGostiju;
             KucniLjubimci = kucniLjubimci;
             Cena = cena;
             Obrisana = obrisana;
             Zauzeta = zauzeta;
+            IdJedinice = idJedinice;
         }
 
         public SmestajnaJedinica() { }

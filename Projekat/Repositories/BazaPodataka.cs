@@ -19,7 +19,12 @@ namespace Projekat.Repositories
         public static List<Smestaj> RezultatPretrageSmestaji { get; set; } = new List<Smestaj>();
 
         public static List<Korisnik> Korisnici { get; set; } = new List<Korisnik>();
+        public static List<Korisnik> RezultatPretrageKorisnici { get; set; } = new List<Korisnik>();
         public static Korisnik UlogovaniKorisnik { get; set; }
+
+        public static List<Rezervacija> RezultatPretrageRezervacije { get; set; } = new List<Rezervacija>();
+
+        public static List<Komentar> Komentari { get; set; } = new List<Komentar>();
 
         public static void SacuvajKorisnike()
         {
@@ -42,6 +47,18 @@ namespace Projekat.Repositories
                 DateFormatString = "dd/MM/yyyy"
             };
             string json = JsonConvert.SerializeObject(Aranzmani, Formatting.Indented, settings);
+            File.WriteAllText(path, json);
+        }
+
+        public static void SacuvajKomentare()
+        {
+            string path = HttpContext.Current.Server.MapPath("~/App_Data/komentari.json");
+            var settings = new JsonSerializerSettings
+            {
+                Converters = new List<JsonConverter> { new StringEnumConverter() },
+                DateFormatString = "dd/MM/yyyy"
+            };
+            string json = JsonConvert.SerializeObject(Komentari, Formatting.Indented, settings);
             File.WriteAllText(path, json);
         }
     }

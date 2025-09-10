@@ -22,8 +22,23 @@
                     @{
                         if (Projekat.Repositories.BazaPodataka.UlogovaniKorisnik != null)
                         {
-                            <li><a href="@Url.Action("Reservations", "User")"><img src="~/Content/rezervacije.png" alt="Rezervacije" style="height: 50px;" /></a></li>
-                            <li><a href="@Url.Action("Index", "User")"><img src="~/Content/profil.png" alt="Profil" style="height: 50px;" /></a></li>
+                            if (Projekat.Repositories.BazaPodataka.UlogovaniKorisnik.Uloga == Uloga.ADMIN)
+                            {
+                                <li><a href="@Url.Action("Reservations", "User")"><img src="~/Content/rezervacije.png" alt="Rezervacije" style="height: 50px;" /></a></li>
+                                <li><a href="@Url.Action("AllUsers", "User")"><img src="~/Content/korisnici.png" alt="Korisnici" style="height: 50px;" /></a></li>
+                                <li><a href="@Url.Action("Index", "User")"><img src="~/Content/profil.png" alt="Profil" style="height: 50px;" /></a></li>
+                            }
+                            else if (Projekat.Repositories.BazaPodataka.UlogovaniKorisnik.Uloga == Uloga.MENADZER)
+                            {
+                                <li><a href="@Url.Action("Reservations", "User")"><img src="~/Content/rezervacije.png" alt="Rezervacije" style="height: 50px;" /></a></li>
+                                <li><a href="@Url.Action("AllOffers", "Details")"><img src="~/Content/aranzmani.png" alt="Aranzmani" style="height: 50px;" /></a></li>
+                                <li><a href="@Url.Action("Index", "User")"><img src="~/Content/profil.png" alt="Profil" style="height: 50px;" /></a></li>
+                            }
+                            else
+                            {
+                                <li><a href="@Url.Action("Reservations", "User")"><img src="~/Content/rezervacije.png" alt="Rezervacije" style="height: 50px;" /></a></li>
+                                <li><a href="@Url.Action("Index", "User")"><img src="~/Content/profil.png" alt="Profil" style="height: 50px;" /></a></li>
+                            }
                         }
                         else
                         {

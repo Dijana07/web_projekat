@@ -1,7 +1,5 @@
-﻿[
+[
   {
-    "Obrisan": false,
-    "Id": 1,
     "Naziv": "Medeljin - Grad proleća",
     "TipAranzmana": "POLUPANSION",
     "TipPrevoza": "AVION",
@@ -21,25 +19,28 @@
         "SpaCentar": true,
         "PrilagodjenoZaInv": true,
         "WiFi": true,
-        "PutanjeSlika": [
-          "smestaji/primavera1.jpg",
-          "smestaji/primavera2.jpg"
-        ],
         "ListaSmestJedinica": [
           {
             "BrojGostiju": 1,
             "KucniLjubimci": true,
-            "Cena": 2000,
+            "Cena": 2000.0,
             "Obrisana": false,
-            "Zauzeta": false
+            "Zauzeta": false,
+            "IdJedinice": "f47ac10b-58cc-4372-a567-0e02b2c3d479"
           },
           {
             "BrojGostiju": 2,
             "KucniLjubimci": false,
-            "Cena": 2400,
+            "Cena": 2400.0,
             "Obrisana": false,
-            "Zauzeta": false
+            "Zauzeta": false,
+            "IdJedinice": "c56a4180-65aa-42ec-a945-5fd21dec0538"
           }
+        ],
+        "Obrisan": false,
+        "PutanjeSlika": [
+          "smestaji/primavera1.jpg",
+          "smestaji/primavera2.jpg"
         ]
       },
       {
@@ -50,41 +51,44 @@
         "SpaCentar": false,
         "PrilagodjenoZaInv": true,
         "WiFi": true,
+        "ListaSmestJedinica": [
+          {
+            "BrojGostiju": 2,
+            "KucniLjubimci": false,
+            "Cena": 1100.0,
+            "Obrisana": false,
+            "Zauzeta": false,
+            "IdJedinice": "9a1b2c3d-4e5f-6789-abcd-1234567890ab"
+          },
+          {
+            "BrojGostiju": 3,
+            "KucniLjubimci": true,
+            "Cena": 1400.0,
+            "Obrisana": false,
+            "Zauzeta": false,
+            "IdJedinice": "1a2b3c4d-5e6f-7890-abcd-0987654321fe"
+          }
+        ],
+        "Obrisan": false,
         "PutanjeSlika": [
           "smestaji/tango1.jpg",
           "smestaji/tango2.jpg",
           "smestaji/tango3.jpg",
           "smestaji/tango4.jpg"
-        ],
-        "ListaSmestJedinica": [
-          {
-            "BrojGostiju": 2,
-            "KucniLjubimci": false,
-            "Cena": 1100,
-            "Obrisana": false,
-            "Zauzeta": false
-          },
-          {
-            "BrojGostiju": 3,
-            "KucniLjubimci": true,
-            "Cena": 1400,
-            "Obrisana": false,
-            "Zauzeta": false
-          }
         ]
       }
-    ]
+    ],
+    "Obrisan": false,
+    "Id": 1
   },
   {
-    "Obrisan": false,
-    "Id": 2,
     "Naziv": "Rio de Žaneiro - Samba i plaže",
-    "TipAranzmana": "ALL_INCLUSIVE",
+    "TipAranzmana": "POLUPANSION",
     "TipPrevoza": "AVION",
     "Lokacija": "Rio de Žaneiro, Brazil",
     "DatumPocetka": "15/02/2026",
     "DatumZavrsetka": "25/02/2026",
-    "MaxBrojPutnika": 40,
+    "MaxBrojPutnika": 37,
     "Opis": "Doživite nezaboravan karneval i uživajte na čuvenim plažama Copacabana i Ipanema. Posetite najpoznatije znamenitosti Ria, od spektakularnih pogleda sa Glave šećera i statue Hrista Spasitelja, do šarenih Selaron stepenica i modernog Olimpijskog bulevara. Otkrijte spoj kulture, muzike i sporta u ovom magičnom gradu.",
     "Program": "Karnevalska povorka, poseta Hristu Spasitelju na brdu Korkovado, obilazak Glave šećera, šetnja kroz Lage park, razgledanje Selaron stepenica, obilazak Olimpijskog bulevara, poseta stadionu Marakana i slobodno vreme na Copacabana i Ipanema plažama.",
     "PutanjaPostera": "images/rio.jpg",
@@ -97,26 +101,29 @@
         "SpaCentar": true,
         "PrilagodjenoZaInv": true,
         "WiFi": true,
-        "PutanjeSlika": [
-          "smestaji/copacabanapalace1.jpg",
-          "smestaji/copacabanapalace2.jpg",
-          "smestaji/copacabanapalace3.jpg"
-        ],
         "ListaSmestJedinica": [
           {
             "BrojGostiju": 2,
             "KucniLjubimci": false,
-            "Cena": 1600,
+            "Cena": 1600.0,
             "Obrisana": false,
-            "Zauzeta": false
+            "Zauzeta": false,
+            "IdJedinice": "abcd1234-5678-90ef-abcd-1234567890ab"
           },
           {
             "BrojGostiju": 3,
             "KucniLjubimci": true,
-            "Cena": 2000,
+            "Cena": 2000.0,
             "Obrisana": false,
-            "Zauzeta": false
+            "Zauzeta": false,
+            "IdJedinice": "123e4567-e89b-12d3-a456-426614174000"
           }
+        ],
+        "Obrisan": false,
+        "PutanjeSlika": [
+          "smestaji/copacabanapalace1.jpg",
+          "smestaji/copacabanapalace2.jpg",
+          "smestaji/copacabanapalace3.jpg"
         ]
       },
       {
@@ -127,25 +134,28 @@
         "SpaCentar": true,
         "PrilagodjenoZaInv": true,
         "WiFi": true,
-        "PutanjeSlika": [
-          "smestaji/primavera1.jpg",
-          "smestaji/primavera2.jpg"
-        ],
         "ListaSmestJedinica": [
           {
             "BrojGostiju": 1,
             "KucniLjubimci": true,
-            "Cena": 2000,
+            "Cena": 2000.0,
             "Obrisana": false,
-            "Zauzeta": false
+            "Zauzeta": false,
+            "IdJedinice": "0f8fad5b-d9cb-469f-a165-70867728950e"
           },
           {
             "BrojGostiju": 2,
             "KucniLjubimci": false,
-            "Cena": 2400,
+            "Cena": 2400.0,
             "Obrisana": false,
-            "Zauzeta": false
+            "Zauzeta": false,
+            "IdJedinice": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
           }
+        ],
+        "Obrisan": false,
+        "PutanjeSlika": [
+          "smestaji/primavera1.jpg",
+          "smestaji/primavera2.jpg"
         ]
       },
       {
@@ -156,34 +166,37 @@
         "SpaCentar": false,
         "PrilagodjenoZaInv": true,
         "WiFi": true,
+        "ListaSmestJedinica": [
+          {
+            "BrojGostiju": 2,
+            "KucniLjubimci": false,
+            "Cena": 1100.0,
+            "Obrisana": false,
+            "Zauzeta": false,
+            "IdJedinice": "6fa459ea-ee8a-3ca4-894e-db77e160355e"
+          },
+          {
+            "BrojGostiju": 3,
+            "KucniLjubimci": true,
+            "Cena": 1400.0,
+            "Obrisana": false,
+            "Zauzeta": false,
+            "IdJedinice": "16fd2706-8baf-433b-82eb-8c7fada847da"
+          }
+        ],
+        "Obrisan": false,
         "PutanjeSlika": [
           "smestaji/tango1.jpg",
           "smestaji/tango2.jpg",
           "smestaji/tango3.jpg",
           "smestaji/tango4.jpg"
-        ],
-        "ListaSmestJedinica": [
-          {
-            "BrojGostiju": 2,
-            "KucniLjubimci": false,
-            "Cena": 1100,
-            "Obrisana": false,
-            "Zauzeta": false
-          },
-          {
-            "BrojGostiju": 3,
-            "KucniLjubimci": true,
-            "Cena": 1400,
-            "Obrisana": false,
-            "Zauzeta": false
-          }
         ]
       }
-    ]
+    ],
+    "Obrisan": false,
+    "Id": 2
   },
   {
-    "Obrisan": false,
-    "Id": 3,
     "Naziv": "Njujork - Grad koji nikad ne spava",
     "TipAranzmana": "NAJAM_APARTMANA",
     "TipPrevoza": "AVION",
@@ -203,33 +216,36 @@
         "SpaCentar": false,
         "PrilagodjenoZaInv": true,
         "WiFi": true,
-        "PutanjeSlika": [
-          "smestaji/tsapartments1.jpg",
-          "smestaji/tsapartments2.jpg",
-          "smestaji/tsapartments3.jpg"
-        ],
         "ListaSmestJedinica": [
           {
             "BrojGostiju": 2,
             "KucniLjubimci": false,
-            "Cena": 1950,
+            "Cena": 1950.0,
             "Obrisana": false,
-            "Zauzeta": false
+            "Zauzeta": false,
+            "IdJedinice": "8a75c410-6427-4d46-855f-3ce9d28fb098"
           },
           {
             "BrojGostiju": 4,
             "KucniLjubimci": true,
-            "Cena": 1500,
+            "Cena": 1500.0,
             "Obrisana": false,
-            "Zauzeta": false
+            "Zauzeta": false,
+            "IdJedinice": "505eb479-8408-406d-a0d2-f29612b02eb2"
           }
+        ],
+        "Obrisan": false,
+        "PutanjeSlika": [
+          "smestaji/tsapartments1.jpg",
+          "smestaji/tsapartments2.jpg",
+          "smestaji/tsapartments3.jpg"
         ]
       }
-    ]
+    ],
+    "Obrisan": false,
+    "Id": 3
   },
   {
-    "Obrisan": false,
-    "Id": 4,
     "Naziv": "London - Kraljevski doživljaj",
     "TipAranzmana": "NOCENJE_SA_DORUCKOM",
     "TipPrevoza": "AVION",
@@ -249,25 +265,28 @@
         "SpaCentar": true,
         "PrilagodjenoZaInv": true,
         "WiFi": true,
-        "PutanjeSlika": [
-          "smestaji/royalinn1.jpg",
-          "smestaji/royalinn2.jpg"
-        ],
         "ListaSmestJedinica": [
           {
             "BrojGostiju": 2,
             "KucniLjubimci": false,
-            "Cena": 1000,
+            "Cena": 1000.0,
             "Obrisana": false,
-            "Zauzeta": false
+            "Zauzeta": false,
+            "IdJedinice": "74e1baf4-038c-4def-8a69-296e78c59433"
           },
           {
             "BrojGostiju": 2,
             "KucniLjubimci": false,
-            "Cena": 1450,
+            "Cena": 1450.0,
             "Obrisana": false,
-            "Zauzeta": false
+            "Zauzeta": false,
+            "IdJedinice": "dbfe2647-184b-4c6f-ac34-b38735f5f8a2"
           }
+        ],
+        "Obrisan": false,
+        "PutanjeSlika": [
+          "smestaji/royalinn1.jpg",
+          "smestaji/royalinn2.jpg"
         ]
       },
       {
@@ -278,33 +297,36 @@
         "SpaCentar": false,
         "PrilagodjenoZaInv": true,
         "WiFi": true,
-        "PutanjeSlika": [
-          "smestaji/tsapartments1.jpg",
-          "smestaji/tsapartments2.jpg",
-          "smestaji/tsapartments3.jpg"
-        ],
         "ListaSmestJedinica": [
           {
             "BrojGostiju": 2,
             "KucniLjubimci": false,
-            "Cena": 1950,
+            "Cena": 1950.0,
             "Obrisana": false,
-            "Zauzeta": false
+            "Zauzeta": false,
+            "IdJedinice": "a5914c2a-503f-4fd5-a707-858d747d117d"
           },
           {
             "BrojGostiju": 4,
             "KucniLjubimci": true,
-            "Cena": 1500,
+            "Cena": 1500.0,
             "Obrisana": false,
-            "Zauzeta": false
+            "Zauzeta": false,
+            "IdJedinice": "211bbc16-d96a-4fb3-b2cf-1a7ddd11a4e1"
           }
+        ],
+        "Obrisan": false,
+        "PutanjeSlika": [
+          "smestaji/tsapartments1.jpg",
+          "smestaji/tsapartments2.jpg",
+          "smestaji/tsapartments3.jpg"
         ]
       }
-    ]
+    ],
+    "Obrisan": false,
+    "Id": 4
   },
   {
-    "Obrisan": false,
-    "Id": 5,
     "Naziv": "Pariz - Grad svetlosti",
     "TipAranzmana": "PUN_PANSION",
     "TipPrevoza": "AVION",
@@ -324,33 +346,36 @@
         "SpaCentar": true,
         "PrilagodjenoZaInv": true,
         "WiFi": true,
-        "PutanjeSlika": [
-          "smestaji/lumiere1.jpg",
-          "smestaji/lumiere2.jpg",
-          "smestaji/lumiere3.jpg"
-        ],
         "ListaSmestJedinica": [
           {
             "BrojGostiju": 2,
             "KucniLjubimci": false,
-            "Cena": 950,
+            "Cena": 950.0,
             "Obrisana": false,
-            "Zauzeta": false
+            "Zauzeta": false,
+            "IdJedinice": "a699dcef-3f08-4de4-8e68-9a1d5cd98982"
           },
           {
             "BrojGostiju": 4,
             "KucniLjubimci": true,
-            "Cena": 1200,
+            "Cena": 1200.0,
             "Obrisana": false,
-            "Zauzeta": false
+            "Zauzeta": true,
+            "IdJedinice": "42eb2c8d-8c1f-4f5e-bebc-ef5240c97fc8"
           }
+        ],
+        "Obrisan": false,
+        "PutanjeSlika": [
+          "smestaji/lumiere1.jpg",
+          "smestaji/lumiere2.jpg",
+          "smestaji/lumiere3.jpg"
         ]
       }
-    ]
+    ],
+    "Obrisan": false,
+    "Id": 5
   },
   {
-    "Obrisan": false,
-    "Id": 6,
     "Naziv": "Jezero Komo - Italijanski biser",
     "TipAranzmana": "POLUPANSION",
     "TipPrevoza": "AUTOBUS_AVION",
@@ -370,33 +395,36 @@
         "SpaCentar": false,
         "PrilagodjenoZaInv": false,
         "WiFi": true,
-        "PutanjeSlika": [
-          "smestaji/vittabella1.jpg",
-          "smestaji/vittabella2.jpg",
-          "smestaji/vittabella3.jpg"
-        ],
         "ListaSmestJedinica": [
           {
             "BrojGostiju": 2,
             "KucniLjubimci": true,
-            "Cena": 1100,
+            "Cena": 1100.0,
             "Obrisana": false,
-            "Zauzeta": false
+            "Zauzeta": false,
+            "IdJedinice": "743098da-2d65-4ae3-992b-e54127b6f3b5"
           },
           {
             "BrojGostiju": 4,
             "KucniLjubimci": false,
-            "Cena": 1500,
+            "Cena": 1500.0,
             "Obrisana": false,
-            "Zauzeta": false
+            "Zauzeta": false,
+            "IdJedinice": "c2c3bd66-7815-461b-9d3c-e85085a9be9a"
           }
+        ],
+        "Obrisan": false,
+        "PutanjeSlika": [
+          "smestaji/vittabella1.jpg",
+          "smestaji/vittabella2.jpg",
+          "smestaji/vittabella3.jpg"
         ]
       }
-    ]
+    ],
+    "Obrisan": false,
+    "Id": 6
   },
   {
-    "Obrisan": false,
-    "Id": 7,
     "Naziv": "Rim - Večni grad",
     "TipAranzmana": "PUN_PANSION",
     "TipPrevoza": "AVION",
@@ -416,25 +444,28 @@
         "SpaCentar": true,
         "PrilagodjenoZaInv": true,
         "WiFi": true,
-        "PutanjeSlika": [
-          "smestaji/hotelroma1.jpg",
-          "smestaji/hotelroma2.jpg"
-        ],
         "ListaSmestJedinica": [
           {
             "BrojGostiju": 2,
             "KucniLjubimci": false,
-            "Cena": 750,
+            "Cena": 750.0,
             "Obrisana": false,
-            "Zauzeta": false
+            "Zauzeta": false,
+            "IdJedinice": "b030cd0e-770d-442e-af2f-e5b2612d19e5"
           },
           {
             "BrojGostiju": 2,
             "KucniLjubimci": true,
-            "Cena": 850,
+            "Cena": 850.0,
             "Obrisana": false,
-            "Zauzeta": false
+            "Zauzeta": false,
+            "IdJedinice": "783f22b4-58e3-423b-8ae2-f08eb2172708"
           }
+        ],
+        "Obrisan": false,
+        "PutanjeSlika": [
+          "smestaji/hotelroma1.jpg",
+          "smestaji/hotelroma2.jpg"
         ]
       },
       {
@@ -445,33 +476,36 @@
         "SpaCentar": false,
         "PrilagodjenoZaInv": false,
         "WiFi": true,
-        "PutanjeSlika": [
-          "smestaji/vittabella1.jpg",
-          "smestaji/vittabella2.jpg",
-          "smestaji/vittabella3.jpg"
-        ],
         "ListaSmestJedinica": [
           {
             "BrojGostiju": 2,
             "KucniLjubimci": true,
-            "Cena": 1100,
+            "Cena": 1100.0,
             "Obrisana": false,
-            "Zauzeta": false
+            "Zauzeta": false,
+            "IdJedinice": "228a86bb-1202-4655-a8b3-e08cecffd006"
           },
           {
             "BrojGostiju": 4,
             "KucniLjubimci": false,
-            "Cena": 1500,
+            "Cena": 1500.0,
             "Obrisana": false,
-            "Zauzeta": false
+            "Zauzeta": false,
+            "IdJedinice": "c07068d8-f6e5-496f-98da-1e2876a1dd28"
           }
+        ],
+        "Obrisan": false,
+        "PutanjeSlika": [
+          "smestaji/vittabella1.jpg",
+          "smestaji/vittabella2.jpg",
+          "smestaji/vittabella3.jpg"
         ]
       }
-    ]
+    ],
+    "Obrisan": false,
+    "Id": 7
   },
   {
-    "Obrisan": false,
-    "Id": 8,
     "Naziv": "Tokio - Tradicija i futurizam",
     "TipAranzmana": "ALL_INCLUSIVE",
     "TipPrevoza": "AVION",
@@ -491,33 +525,36 @@
         "SpaCentar": true,
         "PrilagodjenoZaInv": true,
         "WiFi": true,
-        "PutanjeSlika": [
-          "smestaji/sakura1.jpg",
-          "smestaji/sakura2.jpg",
-          "smestaji/sakura3.jpg"
-        ],
         "ListaSmestJedinica": [
           {
             "BrojGostiju": 2,
             "KucniLjubimci": false,
-            "Cena": 1250,
+            "Cena": 1250.0,
             "Obrisana": false,
-            "Zauzeta": false
+            "Zauzeta": false,
+            "IdJedinice": "caaf137c-32c6-402f-be81-14796517344c"
           },
           {
             "BrojGostiju": 3,
             "KucniLjubimci": true,
-            "Cena": 1050,
+            "Cena": 1050.0,
             "Obrisana": false,
-            "Zauzeta": false
+            "Zauzeta": true,
+            "IdJedinice": "46839f68-67b7-43b6-8bc1-03f14ea36f46"
           }
+        ],
+        "Obrisan": false,
+        "PutanjeSlika": [
+          "smestaji/sakura1.jpg",
+          "smestaji/sakura2.jpg",
+          "smestaji/sakura3.jpg"
         ]
       }
-    ]
+    ],
+    "Obrisan": false,
+    "Id": 8
   },
   {
-    "Obrisan": false,
-    "Id": 9,
     "Naziv": "Buenos Aires - Tango i strast",
     "TipAranzmana": "POLUPANSION",
     "TipPrevoza": "AVION",
@@ -537,34 +574,37 @@
         "SpaCentar": false,
         "PrilagodjenoZaInv": true,
         "WiFi": true,
+        "ListaSmestJedinica": [
+          {
+            "BrojGostiju": 2,
+            "KucniLjubimci": false,
+            "Cena": 1100.0,
+            "Obrisana": false,
+            "Zauzeta": false,
+            "IdJedinice": "0cd64100-ddae-4791-a628-fcab1fbda154"
+          },
+          {
+            "BrojGostiju": 3,
+            "KucniLjubimci": true,
+            "Cena": 1400.0,
+            "Obrisana": false,
+            "Zauzeta": false,
+            "IdJedinice": "cdae80bc-c03a-4fcb-a64a-3ceeca362ef5"
+          }
+        ],
+        "Obrisan": false,
         "PutanjeSlika": [
           "smestaji/tango1.jpg",
           "smestaji/tango2.jpg",
           "smestaji/tango3.jpg",
           "smestaji/tango4.jpg"
-        ],
-        "ListaSmestJedinica": [
-          {
-            "BrojGostiju": 2,
-            "KucniLjubimci": false,
-            "Cena": 1100,
-            "Obrisana": false,
-            "Zauzeta": false
-          },
-          {
-            "BrojGostiju": 3,
-            "KucniLjubimci": true,
-            "Cena": 1400,
-            "Obrisana": false,
-            "Zauzeta": false
-          }
         ]
       }
-    ]
+    ],
+    "Obrisan": false,
+    "Id": 9
   },
   {
-    "Obrisan": false,
-    "Id": 10,
     "Naziv": "Marakeš - Egzotika Maroka",
     "TipAranzmana": "ALL_INCLUSIVE",
     "TipPrevoza": "AVION",
@@ -584,33 +624,36 @@
         "SpaCentar": true,
         "PrilagodjenoZaInv": false,
         "WiFi": true,
-        "PutanjeSlika": [
-          "smestaji/riadoasis1.jpg",
-          "smestaji/riadoasis2.jpg",
-          "smestaji/riadoasis3.jpg"
-        ],
         "ListaSmestJedinica": [
           {
             "BrojGostiju": 2,
             "KucniLjubimci": true,
-            "Cena": 900,
+            "Cena": 900.0,
             "Obrisana": false,
-            "Zauzeta": false
+            "Zauzeta": false,
+            "IdJedinice": "9f5a26a8-bf15-4caf-8e79-7c2fb9d30c5e"
           },
           {
             "BrojGostiju": 4,
             "KucniLjubimci": false,
-            "Cena": 1400,
+            "Cena": 1400.0,
             "Obrisana": false,
-            "Zauzeta": false
+            "Zauzeta": false,
+            "IdJedinice": "78b6a0fa-0cee-49fd-9c6a-160d583a1baf"
           }
+        ],
+        "Obrisan": false,
+        "PutanjeSlika": [
+          "smestaji/riadoasis1.jpg",
+          "smestaji/riadoasis2.jpg",
+          "smestaji/riadoasis3.jpg"
         ]
       }
-    ]
+    ],
+    "Obrisan": false,
+    "Id": 10
   },
   {
-    "Obrisan": false,
-    "Id": 11,
     "Naziv": "Dubai - Luksuz i budućnost",
     "TipAranzmana": "ALL_INCLUSIVE",
     "TipPrevoza": "AVION",
@@ -630,28 +673,115 @@
         "SpaCentar": true,
         "PrilagodjenoZaInv": true,
         "WiFi": true,
-        "PutanjeSlika": [
-          "smestaji/atlantis1.jpg",
-          "smestaji/atlantis2.jpg",
-          "smestaji/atlantis3.jpg"
-        ],
         "ListaSmestJedinica": [
           {
             "BrojGostiju": 2,
             "KucniLjubimci": false,
-            "Cena": 1400,
+            "Cena": 1400.0,
             "Obrisana": false,
-            "Zauzeta": false
+            "Zauzeta": false,
+            "IdJedinice": "c54e8a3b-beec-4330-b906-8e4cc6137dab"
           },
           {
             "BrojGostiju": 4,
             "KucniLjubimci": true,
-            "Cena": 2300,
+            "Cena": 2300.0,
             "Obrisana": false,
-            "Zauzeta": true
+            "Zauzeta": true,
+            "IdJedinice": "39870c66-88c7-429d-903a-069bbae69ff2"
           }
+        ],
+        "Obrisan": false,
+        "PutanjeSlika": [
+          "smestaji/atlantis1.jpg",
+          "smestaji/atlantis2.jpg",
+          "smestaji/atlantis3.jpg"
         ]
       }
-    ]
+    ],
+    "Obrisan": false,
+    "Id": 11
+  },
+  {
+    "Naziv": "Medeljin - Grad proleća",
+    "TipAranzmana": "POLUPANSION",
+    "TipPrevoza": "AVION",
+    "Lokacija": "Medeljin, Kolumbija",
+    "DatumPocetka": "10/04/2025",
+    "DatumZavrsetka": "20/04/2025",
+    "MaxBrojPutnika": 30,
+    "Opis": "Upoznajte šareni Medeljin, grad večnog proleća i festivalskog duha. Otkrijte njegovu bogatu kulturu, umetnost i prirodne lepote, od panoramskih vožnji žičarom do slikovitih sela i tropskih ostrva.",
+    "Program": "Obilasci centra Medeljina i Botero trga, vožnja žičarom sa pogledom na grad, poseta Botaničkoj bašti, izlet u šareno selo Guatapé i uspon na stenu El Peñol, celodnevni izlet na Rosario ostrva sa opuštanjem na plažama i uživanjem u kristalno čistoj vodi.",
+    "PutanjaPostera": "images/medeljin.jpg",
+    "Smestaji": [
+      {
+        "TipSmestaja": "HOTEL",
+        "Naziv": "Hotel Primavera",
+        "BrojZvezdica": 4,
+        "Bazen": true,
+        "SpaCentar": true,
+        "PrilagodjenoZaInv": true,
+        "WiFi": true,
+        "ListaSmestJedinica": [
+          {
+            "BrojGostiju": 1,
+            "KucniLjubimci": true,
+            "Cena": 2000.0,
+            "Obrisana": false,
+            "Zauzeta": false,
+            "IdJedinice": "76113b45-ede2-430d-b8a9-1849b456fa48"
+          },
+          {
+            "BrojGostiju": 2,
+            "KucniLjubimci": false,
+            "Cena": 2400.0,
+            "Obrisana": false,
+            "Zauzeta": false,
+            "IdJedinice": "55aa5cb2-cea6-4d94-95d2-082de6892266"
+          }
+        ],
+        "Obrisan": false,
+        "PutanjeSlika": [
+          "smestaji/primavera1.jpg",
+          "smestaji/primavera2.jpg"
+        ]
+      },
+      {
+        "TipSmestaja": "HOTEL",
+        "Naziv": "Hotel Tango",
+        "BrojZvezdica": 4,
+        "Bazen": true,
+        "SpaCentar": false,
+        "PrilagodjenoZaInv": true,
+        "WiFi": true,
+        "ListaSmestJedinica": [
+          {
+            "BrojGostiju": 2,
+            "KucniLjubimci": false,
+            "Cena": 1100.0,
+            "Obrisana": false,
+            "Zauzeta": false,
+            "IdJedinice": "16101d87-e7b1-49a5-8f52-d20d2f643862"
+          },
+          {
+            "BrojGostiju": 3,
+            "KucniLjubimci": true,
+            "Cena": 1400.0,
+            "Obrisana": false,
+            "Zauzeta": false,
+            "IdJedinice": "467ad793-e236-4b78-9919-b4a63f081dec"
+          }
+        ],
+        "Obrisan": false,
+        "PutanjeSlika": [
+          "smestaji/tango1.jpg",
+          "smestaji/tango2.jpg",
+          "smestaji/tango3.jpg",
+          "smestaji/tango4.jpg"
+        ]
+      }
+    ],
+    "Obrisan": false,
+    "Id": 12
   }
 ]

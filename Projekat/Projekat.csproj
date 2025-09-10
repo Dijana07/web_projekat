@@ -168,6 +168,7 @@
     <Content Include="Scripts\bootstrap.min.js" />
     <Content Include="App_Data\korisnici.json" />
     <Content Include="App_Data\aranzmani.json" />
+    <Content Include="App_Data\komentari.json" />
     <None Include="Scripts\jquery-3.7.0.intellisense.js" />
     <Content Include="Scripts\jquery-3.7.0.js" />
     <Content Include="Scripts\jquery-3.7.0.min.js" />
@@ -199,6 +200,10 @@
     <Content Include="Views\User\Login.cshtml" />
     <Content Include="Views\User\Reservations.cshtml" />
     <Content Include="Views\User\Registration.cshtml" />
+    <Content Include="Views\User\AllUsers.cshtml" />
+    <Content Include="Views\User\AddManager.cshtml" />
+    <Content Include="Views\Details\AllOffers.cshtml" />
+    <Content Include="Views\Details\EditOffer.cshtml" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup>
