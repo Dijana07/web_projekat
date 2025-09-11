@@ -1,11 +1,10 @@
-﻿using Newtonsoft.Json.Converters;
-using Newtonsoft.Json;
+﻿using Newtonsoft.Json;
+using Newtonsoft.Json.Converters;
 using Projekat.Models;
-using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Web;
-using System.IO;
 
 namespace Projekat.Repositories
 {
@@ -20,7 +19,21 @@ namespace Projekat.Repositories
 
         public static List<Korisnik> Korisnici { get; set; } = new List<Korisnik>();
         public static List<Korisnik> RezultatPretrageKorisnici { get; set; } = new List<Korisnik>();
-        public static Korisnik UlogovaniKorisnik { get; set; }
+        public static Korisnik UlogovaniKorisnik
+        {
+            get
+            {
+                if (System.Web.HttpContext.Current != null && System.Web.HttpContext.Current.Session["UlogovaniKorisnik"] != null)
+                {
+                    return (Korisnik)System.Web.HttpContext.Current.Session["UlogovaniKorisnik"];
+                }
+                return null;
+            }
+            set
+            {
+                System.Web.HttpContext.Current.Session["UlogovaniKorisnik"] = value;
+            }
+        }
 
         public static List<Rezervacija> RezultatPretrageRezervacije { get; set; } = new List<Rezervacija>();
 
@@ -60,6 +73,30 @@ namespace Projekat.Repositories
             };
             string json = JsonConvert.SerializeObject(Komentari, Formatting.Indented, settings);
             File.WriteAllText(path, json);
+        }
+
+        public static List<Komentar> KomentariZaMenadzera()
+        {
+            var korisnik = UlogovaniKorisnik;
+            var smestaji = korisnik.Aranzmani.SelectMany(a => a.Smestaji).ToList();
+
+            var komentariZaMenadzera = Komentari.Where(k => smestaji.Any(s =>
+                s.Naziv == k.Smestaj.Naziv && s.BrojZvezdica == k.Smestaj.BrojZvezdica &&
+                s.TipSmestaja == k.Smestaj.TipSmestaja)).ToList();
+
+            return komentariZaMenadzera;
+        }
+
+        public static List<Rezervacija> RezervacijeZaMenadzera()
+        {
+            var korisnik = UlogovaniKorisnik;
+            var aranzmaniMenadzera = korisnik.Aranzmani;
+
+            var sveRezervacije = Korisnici.SelectMany(k => k.Rezervacije).ToList();
+            var rezervacijeZaMenadzera = sveRezervacije.Where(r => aranzmaniMenadzera.Any(a =>
+                a.Id == r.Aranzman.Id)).ToList();
+
+            return rezervacijeZaMenadzera;
         }
     }
 }

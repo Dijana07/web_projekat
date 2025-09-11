@@ -30,8 +30,10 @@
                             }
                             else if (Projekat.Repositories.BazaPodataka.UlogovaniKorisnik.Uloga == Uloga.MENADZER)
                             {
+                                <li><a href="@Url.Action("AllReservations", "User")"><img src="~/Content/sverezervacije.png" alt="Sve rezervacije" style="height: 50px;" /></a></li>
+                                <li><a href="@Url.Action("AllComments", "User")"><img src="~/Content/komentari.png" alt="Komentari" style="height: 50px;" /></a></li>
                                 <li><a href="@Url.Action("Reservations", "User")"><img src="~/Content/rezervacije.png" alt="Rezervacije" style="height: 50px;" /></a></li>
-                                <li><a href="@Url.Action("AllOffers", "Details")"><img src="~/Content/aranzmani.png" alt="Aranzmani" style="height: 50px;" /></a></li>
+                                <li><a href="@Url.Action("AllOffers", "Offer")"><img src="~/Content/aranzmani.png" alt="Aranzmani" style="height: 50px;" /></a></li>
                                 <li><a href="@Url.Action("Index", "User")"><img src="~/Content/profil.png" alt="Profil" style="height: 50px;" /></a></li>
                             }
                             else

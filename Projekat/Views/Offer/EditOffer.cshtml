@@ -1,0 +1,527 @@
+﻿@{
+    ViewBag.Title = "Izmena " + Model.Naziv;
+    var smestaji = Projekat.Repositories.BazaPodataka.RezultatPretrageSmestaji;
+    var sviKomentari = Projekat.Repositories.BazaPodataka.Komentari;
+}
+
+@model Projekat.Models.Aranzman
+
+<main>
+    <div class="details">
+        <div class="details-container">
+            <h6 style="color:darkred">@ViewBag.ErrorMessage</h6>
+            <form method="post" action="@Url.Action("Edit", "Offer", new { id = Model.Id })" enctype="multipart/form-data">
+                <input type="hidden" name="Id" value="@Model.Id" />
+                <input type="hidden" name="PutanjaPostera" value="@Model.PutanjaPostera" />
+
+                <div class="details-all-info">
+                    <div style="display:flex; flex-direction: column; align-items:center; gap: 10px">
+                        <img id="poster-image" src="~/Content/@Model.PutanjaPostera" alt="@Model.Lokacija" />
+                        <input id="image-upload" type="file" name="file" />
+                    </div>
+                    <div class="details-info">
+                        <p>
+                            Lokacija: <input type="text" name="Lokacija" value="@Model.Lokacija" required/>
+                        </p>
+                        <p>
+                            Od <input type="date" required name="DatumPocetka" value="@Model.DatumPocetka.ToString("yyyy-MM-dd")" />
+                            do <input type="date" required name="DatumZavrsetka" value="@Model.DatumZavrsetka.ToString("yyyy-MM-dd")" />
+                        </p>
+                        <p>
+                            Opis:
+                            <textarea name="Opis" required style="width:100%">@Model.Opis</textarea>
+                        </p>
+                        <p>
+                            Program putovanja:
+                            <textarea name="Program" required style="width:100%">@Model.Program</textarea>
+                        </p>
+                        <p>
+                            Tip prevoza:
+                            <select name="TipPrevoza" required>
+                                <option value="AUTOBUS" @(Model.TipPrevoza == TipPrevoza.AUTOBUS ? "selected" : "")>Autobus</option>
+                                <option value="AVION" @(Model.TipPrevoza == TipPrevoza.AVION ? "selected" : "")>Avion</option>
+                                <option value="AUTOBUS_AVION" @(Model.TipPrevoza == TipPrevoza.AUTOBUS_AVION ? "selected" : "")>Autobus i avion</option>
+                                <option value="INDIVIDUALAN" @(Model.TipPrevoza == TipPrevoza.INDIVIDUALAN ? "selected" : "")>Individualan</option>
+                                <option value="Ostalo" @(Model.TipPrevoza == TipPrevoza.OSTALO ? "selected" : "")>OSTALO</option>
+                            </select>
+                        </p>
+                        <p>
+                            Tip aranžmana:
+                            <select name="TipAranzmana" required>
+                                <option value="NOCENJE_SA_DORUCKOM" @(Model.TipAranzmana == TipAranzmana.NOCENJE_SA_DORUCKOM ? "selected" : "")>Noćenje sa doručkom</option>
+                                <option value="POLUPANSION" @(Model.TipAranzmana == TipAranzmana.POLUPANSION ? "selected" : "")>Polupansion</option>
+                                <option value="PUN_PANSION" @(Model.TipAranzmana == TipAranzmana.PUN_PANSION ? "selected" : "")>Pun pansion</option>
+                                <option value="ALL_INCLUSIVE" @(Model.TipAranzmana == TipAranzmana.ALL_INCLUSIVE ? "selected" : "")>All inclusive</option>
+                                <option value="NAJAM_APARTMANA" @(Model.TipAranzmana == TipAranzmana.NAJAM_APARTMANA ? "selected" : "")>Najam apartmana</option>
+                            </select>
+                        </p>
+                        <p>
+                            Maksimalan broj putnika:
+                            <input type="number" required name="MaxBrojPutnika" value="@Model.MaxBrojPutnika" />
+                        </p>
+                        <button type="submit">Sačuvaj izmene</button>
+                    </div>
+                </div>
+            </form>
+            <form method="get" action="@Url.Action("FilterSmestajaEdit", "Offer", new { id = Model.Id })">
+                <div class="search-options" style="height: fit-content; padding: 10px; gap: 0px; background-color: rgba(46, 91, 199, 0.5);">
+                    <h5> Pretraga smeštaja: </h5>
+                    <div class="search-options-row" style="margin-bottom: 10px;">
+                        <input type="text" name="NazivSmestaja" placeholder="Naziv smeštaja" value="@(Request["NazivSmestaja"] ?? "")" />
+                        <select name="TipSmestaja" title="TipSmestaja">
+                            <option value="">Tip smeštaja</option>
+                            <option value="HOTEL" @(Request["TipSmestaja"] == "HOTEL" ? "selected" : "")>Hotel</option>
+                            <option value="MOTEL" @(Request["TipSmestaja"] == "MOTEL" ? "selected" : "")>Motel</option>
+                            <option value="VILA" @(Request["TipSmestaja"] == "VILA" ? "selected" : "")>Vila</option>
+                        </select>
+                        <select name="Bazen" title="Bazen">
+                            <option value="">Bazen</option>
+                            <option value="da" @(Request["Bazen"] == "da" ? "selected" : "")>Da</option>
+                            <option value="ne" @(Request["Bazen"] == "ne" ? "selected" : "")>Ne</option>
+                        </select>
+                        <select name="Spa" title="Spa">
+                            <option value="">Spa centar</option>
+                            <option value="da" @(Request["Spa"] == "da" ? "selected" : "")>Da</option>
+                            <option value="ne" @(Request["Spa"] == "ne" ? "selected" : "")>Ne</option>
+                        </select>
+                        <select name="WiFi" title="WiFi">
+                            <option value="">WiFi</option>
+                            <option value="da" @(Request["WiFi"] == "da" ? "selected" : "")>Da</option>
+                            <option value="ne" @(Request["WiFi"] == "ne" ? "selected" : "")>Ne</option>
+                        </select>
+                        <select name="Prilagodjeno" title="Prilagodjeno">
+                            <option value="">Prilagođeno osobama sa invaliditetom</option>
+                            <option value="da" @(Request["Prilagodjeno"] == "da" ? "selected" : "")>Da</option>
+                            <option value="ne" @(Request["Prilagodjeno"] == "ne" ? "selected" : "")>Ne</option>
+                        </select>
+                    </div>
+                    <div class="search-options-row" style="margin-bottom: 10px;">
+                        <input type="text" name="DonjaGranica" placeholder="Broj gostiju od" value="@(Request["DonjaGranica"] ?? "")" />
+                        <input type="text" name="GornjaGranica" placeholder="Broj gostiju do" value="@(Request["GornjaGranica"] ?? "")" />
+                    </div>
+                    <div class="search-options-row" style="margin-bottom: 10px;">
+                        <select name="KucniLjubimci" title="KucniLjubimci">
+                            <option value="">Dozvoljeni kućni ljubimci</option>
+                            <option value="da" @(Request["KucniLjubimci"] == "da" ? "selected" : "")>Da</option>
+                            <option value="ne" @(Request["KucniLjubimci"] == "ne" ? "selected" : "")>Ne</option>
+                        </select>
+                        <input type="text" name="MinCena" placeholder="Cena od" value="@(Request["MinCena"] ?? "")" />
+                        <input type="text" name="MaxCena" placeholder="Cena do" value="@(Request["MaxCena"] ?? "")" />
+                    </div>
+                    <button type="submit" style="width:fit-content"> Pretražite smeštaje</button>
+                </div>
+                <div class="sort-options">
+                    <div>
+                        <label for="SortiranjeSmestaja">Sortiraj smeštaje: </label>
+                        <select title="SortiranjeSmestaja" name="SortiranjeSmestaja" onchange="this.form.submit();">
+                            <option value="">Podrazumevano</option>
+                            <option value="naziv_opadajuce" @(Request["SortiranjeSmestaja"] == "naziv_opadajuce" ? "selected" : "")>Po nazivu: opadajuće</option>
+                            <option value="naziv_rastuce" @(Request["SortiranjeSmestaja"] == "naziv_rastuce" ? "selected" : "")>Po nazivu: rastuće</option>
+                            <option value="br_sm_jed_opadajuce" @(Request["SortiranjeSmestaja"] == "br_sm_jed_opadajuce" ? "selected" : "")>Po ukupnom broju smeštajnih jedinica: opadajuće</option>
+                            <option value="br_sm_jed_rastuce" @(Request["SortiranjeSmestaja"] == "br_sm_jed_rastuce" ? "selected" : "")>Po ukupnom broju smeštajnih jedinica: rastuće</option>
+                            <option value="br_sl_sm_jed_opadajuce" @(Request["SortiranjeSmestaja"] == "br_sl_sm_jed_opadajuce" ? "selected" : "")>Po broju slobodnih smeštajnih jedinica: opadajuće</option>
+                            <option value="br_sl_sm_jed_rastuce" @(Request["SortiranjeSmestaja"] == "br_sl_sm_jed_rastuce" ? "selected" : "")>Po broju slobodnih smeštajnih jedinica: rastuće</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="SortiranjeJedinica">Sortiraj smeštajne jedinice: </label>
+                        <select title="SortiranjeJedinica" name="SortiranjeJedinica" onchange="this.form.submit();">
+                            <option value="">Podrazumevano</option>
+                            <option value="cena_opadajuce" @(Request["SortiranjeJedinica"] == "cena_opadajuce" ? "selected" : "")>Po ceni: opadajuće</option>
+                            <option value="cena_rastuce" @(Request["SortiranjeJedinica"] == "cena_rastuce" ? "selected" : "")>Po ceni: rastuće</option>
+                            <option value="br_gostiju_opadajuce" @(Request["SortiranjeJedinica"] == "br_gostiju_opadajuce" ? "selected" : "")>Po dozvoljenom broju gostiju: opadajuće</option>
+                            <option value="br_gostiju_rastuce" @(Request["SortiranjeJedinica"] == "br_gostiju_rastuce" ? "selected" : "")>Po dozvoljenom broju gostiju: rastuće</option>
+                        </select>
+                    </div>
+                </div>
+            </form>
+            @if (smestaji.Where(s => s.Obrisan == false).ToList().Count == 0)
+            {
+                <div class="search-row">
+                    <div class="message">
+                        <p> Trenutno nemate takav smeštaj u ponudi. </p>
+                    </div>
+                </div>
+            }
+
+            <form method="post" action="@Url.Action("AddAccomodation", "Offer", new { id = Model.Id })" enctype="multipart/form-data">
+                <div class="accomodation" style="flex-direction: column; padding: 10px; background-color: rgba(46, 91, 199, 0.35);">
+                    <h5 style="margin:0">Novi smeštaj: </h5>
+                    <div style="display: flex; width: 100%; justify-content: center; align-items: center; gap: 20px">
+                        <input style="height: fit-content;" type="text" name="Naziv" title="Naziv" placeholder="Naziv smeštaja" required/>
+                        <select style="height: fit-content;" name="Tip" title="Tip" required>
+                            <option value="" disabled selected hidden>Tip smeštaja</option>
+                            <option value="HOTEL" )>Hotel</option>
+                            <option value="MOTEL" )>Motel</option>
+                            <option value="VILA" )>Vila</option>
+                        </select>
+                        <p style="height: fit-content; margin-top: 1rem;">
+                            Broj zvezdica
+                            <input type="number" min="0" max="5" required value="1" name="Zvezdice" title="Zvezdice" />
+                        </p>
+                        <button style="height: fit-content; margin-left: 60px" type="submit">Dodaj smeštaj</button>
+                    </div>
+                    <div style="display: flex; flex-direction: row; gap: 20px">
+                        <select name="Bazen" title="Bazen" required>
+                            <option value="" disabled selected hidden>Bazen</option>
+                            <option value="DA">Sa bazenom</option>
+                            <option value="Ne">Bez bazena</option>
+                        </select>
+                        <select name="SpaCentar" title="SpaCentar" required>
+                            <option value="" disabled selected hidden>Spa centar</option>
+                            <option value="DA">Sa spa centrom</option>
+                            <option value="Ne">Bez spa centra</option>
+                        </select>
+                        <select name="WiFi" title="WiFi" required>
+                            <option value="" disabled selected hidden>WiFi</option>
+                            <option value="DA">Sa WiFi-em</option>
+                            <option value="Ne">Bez WiFi-a</option>
+                        </select>
+                        <select name="Prilagodjeno" title="Prilagodjeno" required>
+                            <option value="" disabled selected hidden>Prilagođeno za osobe sa invaliditetom</option>
+                            <option value="DA">Prilagođeno</option>
+                            <option value="Ne">Nije prilagođeno</option>
+                        </select>
+                    </div>
+
+                    <div class="image-upload-section" style="margin-top: 20px;">
+                        <p style="margin-bottom: 5px;">Dodajte slike (do 5):</p>
+                        <input type="file" name="AccomodationImages" id="image-input" accept="image/*" multiple="multiple" style="display: none;" onchange="showImagePreview(event);">
+                        <button type="button" onclick="document.getElementById('image-input').click();">Izaberite slike</button>
+                        <div id="image-preview-container" style="display: flex; gap: 10px; margin-top: 10px;"></div>
+                    </div>
+
+                    <div id="room-units-container">
+                        <div class="room-unit" style="display: flex; flex-direction: row; gap: 20px; align-items: center; margin-top: 20px;">
+                            <p style="margin: 0;">Smeštajna jedinica</p>
+                            <p style="margin: 0;">
+                                Cena:
+                                <input name="Cena" title="cena" type="text" placeholder="Cena" required/>
+                            </p>
+                            <p style="margin: 0;">
+                                Broj gostiju:
+                                <input type="number" min="1" max="10" required value="1" name="BrGostiju" title="BrGostiju" />
+                            </p>
+                            <select name="Ljubimci" title="Ljubimci" required>
+                                <option value="" disabled selected hidden>Kućni ljubimci</option>
+                                <option value="DA">Dozvoljeni</option>
+                                <option value="Ne">Nisu dozvoljeni</option>
+                            </select>
+                            <button type="button" class="add-room-btn">Dodaj</button>
+                            <button type="button" class="delete-room-btn">Obriši</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+            @foreach (var s in smestaji.Where(s => s.Obrisan == false))
+            {
+                <div class="accomodation" style="flex-direction: column; padding: 10px">
+                    <form method="post" action="@Url.Action("EditAccomodation", "Offer", new {id = Model.Id})">
+
+                        <div style="display: flex; flex-direction: row">
+                            <div style="display: flex; flex-direction:column; margin: 0; margin-left: 30px">
+                                <h3>
+                                    <input type="text" name="Naziv" value="@s.Naziv" required/>
+                                </h3>
+                                <input type="hidden" name="OriginalniNaziv" value="@s.Naziv" />
+
+                                <div style="display: flex; flex-direction: row; gap: 20px">
+                                    <p>Tip smeštaja: </p>
+                                    <select name="TipSmestaja" style="height: fit-content" required>
+                                        <option value="HOTEL" @(s.TipSmestaja == TipSmestaja.HOTEL ? "selected" : "")>Hotel</option>
+                                        <option value="MOTEL" @(s.TipSmestaja == TipSmestaja.MOTEL ? "selected" : "")>Motel</option>
+                                        <option value="VILA" @(s.TipSmestaja == TipSmestaja.VILA ? "selected" : "")>Vila</option>
+                                    </select>
+                                    <label>Broj zvezdica:</label>
+                                    <input type="number" name="BrojZvezdica" value="@s.BrojZvezdica" min="0" max="5" style="height: fit-content" required/>
+                                </div>
+                            </div>
+
+                            <div style="display: flex; flex-direction:column; margin: 0; margin-left: 30px">
+                                <div style="display: flex; flex-direction: row; gap: 20px">
+                                    <p>
+                                        <input type="checkbox" name="Bazen" value="true" @(s.Bazen ? "checked" : "") />
+                                        <label>Bazen &#x1F3CA;</label>
+                                    </p>
+                                    <p>
+                                        <input type="checkbox" name="SpaCentar" value="true" @(s.SpaCentar ? "checked" : "") />
+                                        <label>Spa centar &#x1F9D6;</label>
+                                    </p>
+                                    <button type="submit" style="margin-left: 60px">Sačuvaj izmene</button>
+                                </div>
+
+                                <div style="display: flex; flex-direction: row; gap: 20px">
+                                    <p>
+                                        <input type="checkbox" name="WiFi" value="true" @(s.WiFi ? "checked" : "") />
+                                        <label>Sa WiFi-em &#x1F4F6;</label>
+                                    </p>
+                                    <p>
+                                        <input type="checkbox" name="PrilagodjenoZaInv" value="true" @(s.PrilagodjenoZaInv ? "checked" : "") />
+                                        <label>Prilagođeno za osobe s invaliditetom&#x267F;</label>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                    <form method="post" action="@Url.Action("DeleteAccomodation", "Offer", new {id = Model.Id})" onsubmit="return confirm('Da li ste sigurni da želite da obrišete smeštaj?');">
+                        <input type="hidden" name="OriginalniNaziv" value="@s.Naziv" />
+                        <button type="submit" style="margin-top: 30px">Obriši smeštaj</button>
+                    </form>
+                </div>
+                <form method="post" action="@Url.Action("AddNewRoom", "Offer", new {id = Model.Id, smNaziv = s.Naziv})">
+                    <input type="hidden" name="idAranzmana" value="@Model.Id" />
+                    <input type="hidden" name="smestajNaziv" value="@s.Naziv" />
+
+                    <div id="new-room-units-container">
+                        <div class="new-room-unit" style="display: flex; flex-direction: row; gap: 20px; align-items: center; margin-top: 20px;">
+                            <p style="margin: 0;">Smeštajna jedinica</p>
+                            <p style="margin: 0;">
+                                Cena:
+                                <input required name="smestajneJedinice[0].Cena" title="cena" type="text" placeholder="Cena" />
+                            </p>
+                            <p style="margin: 0;">
+                                Broj gostiju:
+                                <input type="number" min="1" max="10" required value="1" name="smestajneJedinice[0].BrojGostiju" title="BrGostiju" />
+                            </p>
+                            <select required name="smestajneJedinice[0].Ljubimci" title="Ljubimci">
+                                <option value="" disabled selected hidden>Kućni ljubimci</option>
+                                <option value="DA">Dozvoljeni</option>
+                                <option value="Ne">Nisu dozvoljeni</option>
+                            </select>
+                            <button type="button" class="new-add-room-btn">Dodaj</button>
+                            <button type="button" class="new-delete-room-btn">Obriši</button>
+                        </div>
+                    </div>
+                    <button type="submit">Dodaj nove smeštajne jedinice</button>
+                </form>
+                foreach (var j in s.ListaSmestJedinica)
+                {
+                    if (!j.Obrisana && j.Zauzeta)
+                    {
+                        <div class="unavailable-room">
+                            <h5 style="margin: 0">Zauzeta</h5>
+                            <p style="margin: 0">Cena: @j.Cena</p>
+                            <p style="margin: 0">Dozvoljen broj gostiju: @j.BrojGostiju</p>
+                            @if (j.KucniLjubimci)
+                            {
+                                <p style="margin: 0">Dozvoljeni kućni ljubimci</p>
+                            }
+                            @if (!j.KucniLjubimci)
+                            {
+                                <p style="margin: 0">Nisu dozvoljeni kućni ljubimci</p>
+                            }
+                        </div>
+                    }
+                    if (!j.Obrisana && !j.Zauzeta)
+                    {
+                        <div class="available-room" style="grid-template-columns: 10fr 1fr">
+                            <form method="post" action="@Url.Action("EditRoom", "Offer", new {id = Model.Id, smId = j.IdJedinice, Naziv = s.Naziv})">
+
+                                <h5 style="margin: 0">Slobodna</h5>
+                                <p>
+                                    Cena:
+                                    <input type="text" style="margin: 0" min="0" required value="@j.Cena" name="Cena" />
+                                </p>
+                                <p>
+                                    Dozvoljen broj gostiju:
+                                    <input type="number" style="margin: 0" required min="0" value="@j.BrojGostiju" name="BrGostiju" />
+                                </p>
+                                <p>
+                                    Dozvoljeni kućni ljubimci:
+                                    <input type="checkbox" name="Ljubimci" value="true" @(j.KucniLjubimci ? "checked" : "") />
+                                </p>
+                                <button>Izmeni</button>
+                            </form>
+                            <form method="post" action="@Url.Action("DeleteRoom", "Offer", new {id = Model.Id, smId = j.IdJedinice, Naziv = s.Naziv})" onsubmit="return confirm('Da li ste sigurni da želite da obrišete smeštajnu jedinicu?');">
+                                <button>Obriši</button>
+                            </form>
+                        </div>
+                    }
+                }
+                <div class="comment-view">
+                    @{
+                        var komentari = sviKomentari.Where(a => a.Smestaj.Naziv == s.Naziv);
+                        foreach (var kom in komentari)
+                        {
+                            if (kom.StatusKomentara == StatusKomentara.NEPREGLEDAN)
+                            {
+                                <div class="comment-view-details comment-view-details-edit">
+                                    <h5>Komentar korisnika: @kom.IDTuriste</h5>
+                                    <h5>Ocena: @kom.Ocena</h5>
+                                    <p>@kom.Tekst</p>
+                                    <form method="post" action="@Url.Action("ApproveComment", "Offer", new {id = Model.Id})">
+                                        <input type="hidden" name="idTuriste" value="@kom.IDTuriste" />
+                                        <input type="hidden" name="smestajNaziv" value="@kom.Smestaj.Naziv" />
+                                        <input type="hidden" name="tekstKomentara" value="@kom.Tekst" />
+
+                                        <button type="submit">Odobri</button>
+                                    </form>
+                                    <form method="post" action="@Url.Action("RejectComment", "Offer", new {id = Model.Id})">
+                                        <input type="hidden" name="idTuriste" value="@kom.IDTuriste" />
+                                        <input type="hidden" name="smestajNaziv" value="@kom.Smestaj.Naziv" />
+                                        <input type="hidden" name="tekstKomentara" value="@kom.Tekst" />
+
+                                        <button type="submit">Odbij</button>
+                                    </form>
+                                </div>
+                            }
+                            if (kom.StatusKomentara == StatusKomentara.ODOBREN)
+                            {
+                                <div class="comment-view-details" style="background-color: rgb(0 255 33 / 0.25)">
+                                    <h5>Komentar korisnika: @kom.IDTuriste</h5>
+                                    <h5>Ocena: @kom.Ocena</h5>
+                                    <p>@kom.Tekst</p>
+                                </div>
+                            }
+                            if (kom.StatusKomentara == StatusKomentara.ODBIJEN)
+                            {
+                                <div class="comment-view-details" style="background-color: rgb(128 128 128 / 0.71)">
+                                    <h5>Komentar korisnika: @kom.IDTuriste</h5>
+                                    <h5>Ocena: @kom.Ocena</h5>
+                                    <p>@kom.Tekst</p>
+                                </div>
+                            }
+                        }
+                    }
+                </div>
+                <div class="details-images">
+                    @foreach (string putanja in s.PutanjeSlika)
+                    {
+                        var fullPath = Url.Content("~/Content/" + putanja);
+                        <a href="@fullPath" target="_blank">
+                            <img src="@fullPath" alt="Slika smestaja" />
+                        </a>
+                    }
+                </div>
+            }
+        </div>
+        <form method="post" action="@Url.Action("DeleteOffer", "Offer", new { id = Model.Id })"
+              onsubmit="return confirm('Da li ste sigurni da želite da obrišete ovaj aranžman?');">
+            <button type="submit"> Obriši aranžman </button>
+        </form>
+    </div>
+</main>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+        const posterImageInput = document.getElementById('image-upload');
+        const posterImageElement = document.getElementById('poster-image');
+
+        if (posterImageInput && posterImageElement) {
+            posterImageInput.addEventListener('change', (event) => {
+                const file = event.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        posterImageElement.src = e.target.result;
+                    }
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+
+        const roomUnitsContainer = document.getElementById('room-units-container');
+        if (roomUnitsContainer) {
+            roomUnitsContainer.addEventListener('click', (e) => {
+                if (e.target.classList.contains('add-room-btn')) {
+                    const roomUnit = e.target.closest('.room-unit');
+                    const newRoomUnit = roomUnit.cloneNode(true);
+
+                    newRoomUnit.querySelectorAll('input, select').forEach(element => {
+                        if (element.type === 'number') {
+                            element.value = element.min;
+                        } else if (element.tagName === 'SELECT') {
+                            element.selectedIndex = 0; 
+                        } else {
+                            element.value = '';
+                        }
+                    });
+
+                    roomUnitsContainer.appendChild(newRoomUnit);
+                }
+
+                if (e.target.classList.contains('delete-room-btn')) {
+                    const roomUnit = e.target.closest('.room-unit');
+                    if (roomUnit && roomUnitsContainer.children.length > 1) {
+                        roomUnit.remove();
+                    } else {
+                        alert("Mora postojati bar jedna smeštajna jedinica.");
+                    }
+                }
+            });
+        }
+
+        const galleryImageInput = document.getElementById('image-input');
+        const imagePreviewContainer = document.getElementById('image-preview-container');
+        const maxImages = 5;
+
+        if (!galleryImageInput || !imagePreviewContainer) return;
+
+        function addPreviewImage(file) {
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                const img = document.createElement('img');
+                img.src = event.target.result;
+                img.style.width = '100px';
+                img.style.height = '100px';
+                img.style.objectFit = 'cover';
+                img.style.borderRadius = '5px';
+                imagePreviewContainer.appendChild(img);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        galleryImageInput.addEventListener('change', (e) => {
+            const files = Array.from(e.target.files);
+            const existingCount = imagePreviewContainer.querySelectorAll('img').length;
+
+            if (existingCount + files.length > maxImages) {
+                alert(`Možete dodati najviše ${maxImages} slika.`);
+                galleryImageInput.value = '';
+                return;
+            }
+
+            files.forEach(file => {
+                if (file) addPreviewImage(file);
+            });
+        });
+
+        const newRoomUnitsContainer = document.getElementById('new-room-units-container');
+
+        if (newRoomUnitsContainer) {
+            newRoomUnitsContainer.addEventListener('click', (e) => {
+                if (e.target.classList.contains('new-add-room-btn')) {
+                    const roomUnit = e.target.closest('.new-room-unit');
+                    const newRoomUnit = roomUnit.cloneNode(true);
+
+                    const newIndex = newRoomUnitsContainer.children.length;
+
+                    newRoomUnit.querySelectorAll('input, select').forEach(element => {
+                        const originalName = element.name;
+                        element.name = originalName.replace(/\[\d+\]/, `[${newIndex}]`);
+
+                        if (element.type === 'number') {
+                            element.value = element.min;
+                        } else if (element.tagName === 'SELECT') {
+                            element.selectedIndex = 0;
+                        } else if (element.type === 'text') {
+                            element.value = '';
+                        }
+                    });
+
+                    newRoomUnitsContainer.appendChild(newRoomUnit);
+                }
+
+                if (e.target.classList.contains('new-delete-room-btn')) {
+                    const roomUnit = e.target.closest('.new-room-unit');
+                    if (newRoomUnitsContainer.children.length > 1) {
+                        roomUnit.remove();
+                    } else {
+                        alert("Mora postojati bar jedna smeštajna jedinica.");
+                    }
+                }
+            });
+        }
+    });
+</script>

@@ -123,6 +123,7 @@
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Controllers\DetailsController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\OfferController.cs" />
     <Compile Include="Controllers\SearchController.cs" />
     <Compile Include="Controllers\UserController.cs" />
     <Compile Include="Global.asax.cs">
@@ -202,8 +203,11 @@
     <Content Include="Views\User\Registration.cshtml" />
     <Content Include="Views\User\AllUsers.cshtml" />
     <Content Include="Views\User\AddManager.cshtml" />
-    <Content Include="Views\Details\AllOffers.cshtml" />
-    <Content Include="Views\Details\EditOffer.cshtml" />
+    <Content Include="Views\Offer\AllOffers.cshtml" />
+    <Content Include="Views\Offer\EditOffer.cshtml" />
+    <Content Include="Views\Offer\AddOffer.cshtml" />
+    <Content Include="Views\User\AllComments.cshtml" />
+    <Content Include="Views\User\AllReservations.cshtml" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup>

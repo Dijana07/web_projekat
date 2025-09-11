@@ -2,13 +2,8 @@
 using Newtonsoft.Json.Converters;
 using Projekat.Models;
 using Projekat.Repositories;
-using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.IO;
-using System.Linq;
-using System.Web;
-using System.Web.Configuration;
 using System.Web.Mvc;
 using System.Web.Optimization;
 using System.Web.Routing;
@@ -26,7 +21,7 @@ namespace Projekat
             FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
 
-			settings.Converters = new List<JsonConverter> { new StringEnumConverter() };
+            settings.Converters = new List<JsonConverter> { new StringEnumConverter() };
             settings.DateFormatString = "dd/MM/yyyy";
             settings.DateParseHandling = DateParseHandling.DateTime;
 

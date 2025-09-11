@@ -3,10 +3,7 @@ using Projekat.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
 using System.Web.Mvc;
-using System.Web.Services.Description;
-using System.Windows;
 
 namespace Projekat.Controllers
 {
@@ -34,9 +31,10 @@ namespace Projekat.Controllers
             List<Aranzman> aranzmani = BazaPodataka.Aranzmani;
             var aranzman = aranzmani.First(a => a.Id == id);
             var smestaji = aranzman.Smestaji;
-            var smestaj = smestaji.First(a=> a.Naziv == Request.Form["rezervacijaSmestaj"]);
+            smestaji = smestaji.Where(s => s.Obrisan == false).ToList();
+            var smestaj = smestaji.First(a => a.Naziv == Request.Form["rezervacijaSmestaj"]);
 
-            foreach (var jed in smestaj.ListaSmestJedinica)
+            foreach (var jed in smestaj.ListaSmestJedinica.Where(sj => sj.Obrisana == false).ToList())
             {
                 Guid idJed = new Guid(Request.Form["idJedinice"]);
                 if (jed.IdJedinice == idJed)
@@ -47,6 +45,7 @@ namespace Projekat.Controllers
                 }
             }
             BazaPodataka.SacuvajKorisnike();
+            BazaPodataka.SacuvajAranzmane();
             BazaPodataka.RezultatPretrageSmestaji = smestaji;
             // treba da se prosledi i smestaj
             // pa onda isto kao gore da se izvuce smestaj pa onda smestajna jedinica i da se kod nju postavi zauzeto na true
@@ -55,7 +54,7 @@ namespace Projekat.Controllers
 
         public ActionResult LoginForm()
         {
-            return View("Login", new {});
+            return View("Login", new { });
         }
 
         [HttpPost]
@@ -94,8 +93,8 @@ namespace Projekat.Controllers
         public ActionResult Register(string name, string surname, string email, DateTime dateOfBirth, string gender, string username, string password)
         {
             if (string.IsNullOrEmpty(name) || string.IsNullOrEmpty(surname)
-                || string.IsNullOrEmpty(email) || string.IsNullOrEmpty(gender) 
-                || string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password) 
+                || string.IsNullOrEmpty(email) || string.IsNullOrEmpty(gender)
+                || string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password)
                 || dateOfBirth == null)
             {
                 ViewBag.regPoruka = "Svi podaci su obavezni!";
@@ -111,7 +110,7 @@ namespace Projekat.Controllers
                 ViewBag.regPoruka = "Lozinka mora imati barem 5 karaktera!";
                 return View("Registration");
             }
-            foreach(Korisnik k in BazaPodataka.Korisnici)
+            foreach (Korisnik k in BazaPodataka.Korisnici)
             {
                 if (k.KorisnickoIme == username)
                 {
@@ -221,20 +220,20 @@ namespace Projekat.Controllers
         }
 
         [HttpPost]
-        public ActionResult AddComment(string TekstKomentara, string Ocena, string NazivSmestaja) 
+        public ActionResult AddComment(string TekstKomentara, string Ocena, string NazivSmestaja)
         {
             if (!string.IsNullOrEmpty(TekstKomentara) && !string.IsNullOrEmpty(Ocena))
             {
                 string korIme = BazaPodataka.UlogovaniKorisnik.KorisnickoIme;
                 Smestaj smestaj = new Smestaj();
-                foreach (var s in BazaPodataka.Smestaji) 
+                foreach (var s in BazaPodataka.Smestaji)
                 {
-                    if(s.Naziv == NazivSmestaja)
+                    if (s.Naziv == NazivSmestaja)
                     {
                         smestaj = s;
                     }
                 }
-                Komentar komentar = new Komentar(korIme, smestaj, TekstKomentara, Int32.Parse(Ocena));
+                Komentar komentar = new Komentar(korIme, smestaj, TekstKomentara, Int32.Parse(Ocena), StatusKomentara.NEPREGLEDAN);
                 BazaPodataka.Komentari.Add(komentar);
                 BazaPodataka.SacuvajKomentare();
             }
@@ -244,6 +243,16 @@ namespace Projekat.Controllers
         public ActionResult AllUsers()
         {
             BazaPodataka.RezultatPretrageKorisnici = BazaPodataka.Korisnici;
+            return View();
+        }
+
+        public ActionResult AllComments()
+        {
+            return View();
+        }
+
+        public ActionResult AllReservations()
+        {
             return View();
         }
 
@@ -265,7 +274,7 @@ namespace Projekat.Controllers
                 rezultat = rezultat.Where(a => a.Uloga == uloga);
             }
 
-           
+
             BazaPodataka.RezultatPretrageKorisnici = rezultat.ToList();
 
             return View("AllUsers");

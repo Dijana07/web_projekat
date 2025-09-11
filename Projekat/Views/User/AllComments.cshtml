@@ -1,0 +1,40 @@
+﻿
+@{
+    ViewBag.Title = "Svi komentari";
+    var komentari = Projekat.Repositories.BazaPodataka.KomentariZaMenadzera();
+}
+
+<main>
+    @if (komentari != null && komentari.Count > 0)
+    {
+        <h1> Svi korisnici: </h1>
+
+        <table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+            <thead style="background-color: #2e5bc7; color: white;">
+                <tr>
+                    <th>Korisničko ime</th>
+                    <th>Naziv smeštaja</th>
+                    <th>Tekst</th>
+                    <th>Ocena</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var k in komentari)
+                {
+                    <tr>
+                        <td>@k.IDTuriste</td>
+                        <td>@k.Smestaj.Naziv</td>
+                        <td>@k.Tekst</td>
+                        <td>@k.Ocena</td>
+                        <td>@k.StatusKomentara</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p>Trenutno nema komentara za Vaše aranžmane.</p>
+    }
+</main>

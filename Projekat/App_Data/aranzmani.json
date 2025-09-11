@@ -97,17 +97,17 @@
         "TipSmestaja": "HOTEL",
         "Naziv": "Copacabana Palace",
         "BrojZvezdica": 5,
-        "Bazen": true,
+        "Bazen": false,
         "SpaCentar": true,
         "PrilagodjenoZaInv": true,
-        "WiFi": true,
+        "WiFi": false,
         "ListaSmestJedinica": [
           {
             "BrojGostiju": 2,
             "KucniLjubimci": false,
             "Cena": 1600.0,
             "Obrisana": false,
-            "Zauzeta": false,
+            "Zauzeta": true,
             "IdJedinice": "abcd1234-5678-90ef-abcd-1234567890ab"
           },
           {
@@ -117,6 +117,14 @@
             "Obrisana": false,
             "Zauzeta": false,
             "IdJedinice": "123e4567-e89b-12d3-a456-426614174000"
+          },
+          {
+            "BrojGostiju": 2,
+            "KucniLjubimci": false,
+            "Cena": 2000.0,
+            "Obrisana": false,
+            "Zauzeta": false,
+            "IdJedinice": "1276575b-7f48-4d97-9db6-24025490534c"
           }
         ],
         "Obrisan": false,
@@ -352,7 +360,7 @@
             "KucniLjubimci": false,
             "Cena": 950.0,
             "Obrisana": false,
-            "Zauzeta": false,
+            "Zauzeta": true,
             "IdJedinice": "a699dcef-3f08-4de4-8e68-9a1d5cd98982"
           },
           {
@@ -450,7 +458,7 @@
             "KucniLjubimci": false,
             "Cena": 750.0,
             "Obrisana": false,
-            "Zauzeta": false,
+            "Zauzeta": true,
             "IdJedinice": "b030cd0e-770d-442e-af2f-e5b2612d19e5"
           },
           {
@@ -783,5 +791,44 @@
     ],
     "Obrisan": false,
     "Id": 12
+  },
+  {
+    "Naziv": "proba",
+    "TipAranzmana": "NOCENJE_SA_DORUCKOM",
+    "TipPrevoza": "AUTOBUS",
+    "Lokacija": "Rio de Žaneiro, Brazil",
+    "DatumPocetka": "02/09/2026",
+    "DatumZavrsetka": "04/09/2026",
+    "MaxBrojPutnika": 38,
+    "Opis": "ddddddddddd",
+    "Program": "fffffffffffff",
+    "PutanjaPostera": "images/5fb5c4d7d42aac80e275faf12ebc6e42.jpg",
+    "Smestaji": [
+      {
+        "TipSmestaja": "MOTEL",
+        "Naziv": "proba",
+        "BrojZvezdica": 1,
+        "Bazen": true,
+        "SpaCentar": true,
+        "PrilagodjenoZaInv": true,
+        "WiFi": true,
+        "ListaSmestJedinica": [
+          {
+            "BrojGostiju": 1,
+            "KucniLjubimci": true,
+            "Cena": 1200.0,
+            "Obrisana": false,
+            "Zauzeta": false,
+            "IdJedinice": "364cfa45-5db6-4b06-a338-8974f5ff872a"
+          }
+        ],
+        "Obrisan": false,
+        "PutanjeSlika": [
+          "smestaji/9d7e8233-f2a9-4a91-8b63-e17ec6feb36b5fb5c4d7d42aac80e275faf12ebc6e42.jpg"
+        ]
+      }
+    ],
+    "Obrisan": true,
+    "Id": 1145782761
   }
 ]

@@ -8,10 +8,10 @@
 <main>
     @if (Projekat.Repositories.BazaPodataka.UlogovaniKorisnik.Aranzmani.Count != 0)
     {
-        <form method="get" action="@Url.Action("AddOfferForm", "Details")">
+        <form method="get" action="@Url.Action("AddOfferForm", "Offer")">
             <button type="submit" style="border-radius: 15px; margin-bottom: 10px;">Dodaj aranžman</button>
         </form>
-        <form method="post" action="@Url.Action("FilterAranzmani", "Details")">
+        <form method="post" action="@Url.Action("FilterAranzmani", "Offer")">
             <div class="search-options">
                 <h1> Pretraga: </h1>
                 <br />
@@ -81,7 +81,7 @@
                     if (a.DatumPocetka > DateTime.Now)
                     {
                         <section class="scroll-item">
-                            <a href="@Url.Action("EditOffer", "Details", new { id = a.Id })">
+                            <a href="@Url.Action("EditOffer", "Offer", new { id = a.Id })">
                                 <h4>@a.Lokacija</h4>
                                 <img src="~/Content/@a.PutanjaPostera" alt="@a.Lokacija" />
                                 <h5>Cena već od: @a.MinCena €</h5>

@@ -2,13 +2,11 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Drawing;
 using System.Linq;
-using System.Web;
 
-public enum TipAranzmana { NOCENJE_SA_DORUCKOM, POLUPANSION, PUN_PANSION, ALL_INCLUSIVE, NAJAM_APARTMANA}
+public enum TipAranzmana { NOCENJE_SA_DORUCKOM, POLUPANSION, PUN_PANSION, ALL_INCLUSIVE, NAJAM_APARTMANA }
 
-public enum TipPrevoza { AUTOBUS, AVION, AUTOBUS_AVION, INDIVIDUALAN, OSTALO}
+public enum TipPrevoza { AUTOBUS, AVION, AUTOBUS_AVION, INDIVIDUALAN, OSTALO }
 
 namespace Projekat.Models
 {
@@ -43,7 +41,7 @@ namespace Projekat.Models
 
         public List<Smestaj> Smestaji { get; set; } = new List<Smestaj>();
 
-        public bool Obrisan {  get; set; }
+        public bool Obrisan { get; set; }
 
         [JsonIgnore]
         public decimal MinCena
@@ -54,15 +52,15 @@ namespace Projekat.Models
                 {
                     return Smestaji
                         .Where(s => s.ListaSmestJedinica != null && s.ListaSmestJedinica.Any())
-                        .SelectMany(s => s.ListaSmestJedinica) 
-                        .Min(sj => sj.Cena ?? 0);          
+                        .SelectMany(s => s.ListaSmestJedinica)
+                        .Min(sj => sj.Cena ?? 0);
                 }
 
                 return 0;
             }
         }
 
-        
+
         public int Id { get; set; }
 
         public Aranzman(string naziv, TipAranzmana tipAranzmana, TipPrevoza tipPrevoza, string lokacija, DateTime datumPocetka, DateTime datumZavrsetka, int maxBrojPutnika, string opis, string program, string putanjaPostera, List<Smestaj> smestaji, bool obrisan, int id)

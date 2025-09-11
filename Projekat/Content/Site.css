@@ -164,7 +164,7 @@
 .details {
     display: flex;
     flex-direction: row;
-    justify-content:space-between;
+    justify-content:space-evenly;
 }
 
 .details-container {
@@ -275,6 +275,7 @@
     gap: 10px;
     align-items: center;
     justify-content: center;
+    margin-left: 10px
 }
 
 .reservation-form form {
@@ -433,3 +434,52 @@
     margin-top: 0.7rem;
 }
 
+.room-unit, .new-room-unit {
+    border-radius: 10px;
+    border-color: black;
+    border-style: solid;
+    border-width: thin;
+    background-color: #ffffff78;
+    color: black;
+    padding: 10px;
+    height: fit-content;
+    display: flex;
+    gap: 20px;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+.image-upload-section {
+    margin-top: 20px;
+    padding: 10px;
+    border: 1px dashed #ccc;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}
+
+#image-preview-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+#image-preview-container img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 5px;
+    border: 2px solid #ddd;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease;
+}
+
+#room-units-container, #new-room-units-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.comment-view-details-edit {
+    grid-template-columns: 3fr 1fr 5fr 1fr 1fr;
+}

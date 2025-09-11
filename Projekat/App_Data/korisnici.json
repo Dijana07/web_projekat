@@ -20,9 +20,583 @@
     "Email": "anastasija.st@gmail.com",
     "DatumRodjenja": "11/04/2005",
     "Uloga": "MENADZER",
-    "Rezervacije": [],
-    "Aranzmani": 
-    [
+    "Rezervacije": [
+      {
+        "IDRezervacije": "faa5e49d-addd-487a-a1b6-56ae4937322e",
+        "KITuriste": "menadzer",
+        "Status": "OTKAZANA",
+        "Aranzman": {
+          "Naziv": "Rio de Žaneiro - Samba i plaže",
+          "TipAranzmana": "POLUPANSION",
+          "TipPrevoza": "AVION",
+          "Lokacija": "Rio de Žaneiro, Brazil",
+          "DatumPocetka": "15/02/2026",
+          "DatumZavrsetka": "25/02/2026",
+          "MaxBrojPutnika": 37,
+          "Opis": "Doživite nezaboravan karneval i uživajte na čuvenim plažama Copacabana i Ipanema. Posetite najpoznatije znamenitosti Ria, od spektakularnih pogleda sa Glave šećera i statue Hrista Spasitelja, do šarenih Selaron stepenica i modernog Olimpijskog bulevara. Otkrijte spoj kulture, muzike i sporta u ovom magičnom gradu.",
+          "Program": "Karnevalska povorka, poseta Hristu Spasitelju na brdu Korkovado, obilazak Glave šećera, šetnja kroz Lage park, razgledanje Selaron stepenica, obilazak Olimpijskog bulevara, poseta stadionu Marakana i slobodno vreme na Copacabana i Ipanema plažama.",
+          "PutanjaPostera": "images/rio.jpg",
+          "Smestaji": [
+            {
+              "TipSmestaja": "HOTEL",
+              "Naziv": "Copacabana Palace",
+              "BrojZvezdica": 5,
+              "Bazen": true,
+              "SpaCentar": true,
+              "PrilagodjenoZaInv": true,
+              "WiFi": true,
+              "ListaSmestJedinica": [
+                {
+                  "BrojGostiju": 2,
+                  "KucniLjubimci": false,
+                  "Cena": 1600.0,
+                  "Obrisana": false,
+                  "Zauzeta": true,
+                  "IdJedinice": "abcd1234-5678-90ef-abcd-1234567890ab"
+                },
+                {
+                  "BrojGostiju": 3,
+                  "KucniLjubimci": true,
+                  "Cena": 2000.0,
+                  "Obrisana": false,
+                  "Zauzeta": false,
+                  "IdJedinice": "123e4567-e89b-12d3-a456-426614174000"
+                }
+              ],
+              "Obrisan": false,
+              "PutanjeSlika": [
+                "smestaji/copacabanapalace1.jpg",
+                "smestaji/copacabanapalace2.jpg",
+                "smestaji/copacabanapalace3.jpg"
+              ]
+            },
+            {
+              "TipSmestaja": "HOTEL",
+              "Naziv": "Hotel Primavera",
+              "BrojZvezdica": 4,
+              "Bazen": true,
+              "SpaCentar": true,
+              "PrilagodjenoZaInv": true,
+              "WiFi": true,
+              "ListaSmestJedinica": [
+                {
+                  "BrojGostiju": 1,
+                  "KucniLjubimci": true,
+                  "Cena": 2000.0,
+                  "Obrisana": false,
+                  "Zauzeta": false,
+                  "IdJedinice": "0f8fad5b-d9cb-469f-a165-70867728950e"
+                },
+                {
+                  "BrojGostiju": 2,
+                  "KucniLjubimci": false,
+                  "Cena": 2400.0,
+                  "Obrisana": false,
+                  "Zauzeta": false,
+                  "IdJedinice": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+                }
+              ],
+              "Obrisan": false,
+              "PutanjeSlika": [
+                "smestaji/primavera1.jpg",
+                "smestaji/primavera2.jpg"
+              ]
+            },
+            {
+              "TipSmestaja": "HOTEL",
+              "Naziv": "Hotel Tango",
+              "BrojZvezdica": 4,
+              "Bazen": true,
+              "SpaCentar": false,
+              "PrilagodjenoZaInv": true,
+              "WiFi": true,
+              "ListaSmestJedinica": [
+                {
+                  "BrojGostiju": 2,
+                  "KucniLjubimci": false,
+                  "Cena": 1100.0,
+                  "Obrisana": false,
+                  "Zauzeta": false,
+                  "IdJedinice": "6fa459ea-ee8a-3ca4-894e-db77e160355e"
+                },
+                {
+                  "BrojGostiju": 3,
+                  "KucniLjubimci": true,
+                  "Cena": 1400.0,
+                  "Obrisana": false,
+                  "Zauzeta": false,
+                  "IdJedinice": "16fd2706-8baf-433b-82eb-8c7fada847da"
+                }
+              ],
+              "Obrisan": false,
+              "PutanjeSlika": [
+                "smestaji/tango1.jpg",
+                "smestaji/tango2.jpg",
+                "smestaji/tango3.jpg",
+                "smestaji/tango4.jpg"
+              ]
+            }
+          ],
+          "Obrisan": false,
+          "Id": 2
+        },
+        "SmestajnaJedinica": {
+          "BrojGostiju": 2,
+          "KucniLjubimci": false,
+          "Cena": 1600.0,
+          "Obrisana": false,
+          "Zauzeta": false,
+          "IdJedinice": "abcd1234-5678-90ef-abcd-1234567890ab"
+        }
+      },
+      {
+        "IDRezervacije": "3a5fc123-02a8-44ac-aa98-9f03f48e2bff",
+        "KITuriste": "menadzer",
+        "Status": "OTKAZANA",
+        "Aranzman": {
+          "Naziv": "Rio de Žaneiro - Samba i plaže",
+          "TipAranzmana": "POLUPANSION",
+          "TipPrevoza": "AVION",
+          "Lokacija": "Rio de Žaneiro, Brazil",
+          "DatumPocetka": "15/02/2026",
+          "DatumZavrsetka": "25/02/2026",
+          "MaxBrojPutnika": 37,
+          "Opis": "Doživite nezaboravan karneval i uživajte na čuvenim plažama Copacabana i Ipanema. Posetite najpoznatije znamenitosti Ria, od spektakularnih pogleda sa Glave šećera i statue Hrista Spasitelja, do šarenih Selaron stepenica i modernog Olimpijskog bulevara. Otkrijte spoj kulture, muzike i sporta u ovom magičnom gradu.",
+          "Program": "Karnevalska povorka, poseta Hristu Spasitelju na brdu Korkovado, obilazak Glave šećera, šetnja kroz Lage park, razgledanje Selaron stepenica, obilazak Olimpijskog bulevara, poseta stadionu Marakana i slobodno vreme na Copacabana i Ipanema plažama.",
+          "PutanjaPostera": "images/rio.jpg",
+          "Smestaji": [
+            {
+              "TipSmestaja": "HOTEL",
+              "Naziv": "Copacabana Palace",
+              "BrojZvezdica": 5,
+              "Bazen": true,
+              "SpaCentar": true,
+              "PrilagodjenoZaInv": true,
+              "WiFi": true,
+              "ListaSmestJedinica": [
+                {
+                  "BrojGostiju": 2,
+                  "KucniLjubimci": false,
+                  "Cena": 1600.0,
+                  "Obrisana": false,
+                  "Zauzeta": true,
+                  "IdJedinice": "abcd1234-5678-90ef-abcd-1234567890ab"
+                },
+                {
+                  "BrojGostiju": 3,
+                  "KucniLjubimci": true,
+                  "Cena": 2000.0,
+                  "Obrisana": false,
+                  "Zauzeta": false,
+                  "IdJedinice": "123e4567-e89b-12d3-a456-426614174000"
+                }
+              ],
+              "Obrisan": false,
+              "PutanjeSlika": [
+                "smestaji/copacabanapalace1.jpg",
+                "smestaji/copacabanapalace2.jpg",
+                "smestaji/copacabanapalace3.jpg"
+              ]
+            },
+            {
+              "TipSmestaja": "HOTEL",
+              "Naziv": "Hotel Primavera",
+              "BrojZvezdica": 4,
+              "Bazen": true,
+              "SpaCentar": true,
+              "PrilagodjenoZaInv": true,
+              "WiFi": true,
+              "ListaSmestJedinica": [
+                {
+                  "BrojGostiju": 1,
+                  "KucniLjubimci": true,
+                  "Cena": 2000.0,
+                  "Obrisana": false,
+                  "Zauzeta": false,
+                  "IdJedinice": "0f8fad5b-d9cb-469f-a165-70867728950e"
+                },
+                {
+                  "BrojGostiju": 2,
+                  "KucniLjubimci": false,
+                  "Cena": 2400.0,
+                  "Obrisana": false,
+                  "Zauzeta": false,
+                  "IdJedinice": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+                }
+              ],
+              "Obrisan": false,
+              "PutanjeSlika": [
+                "smestaji/primavera1.jpg",
+                "smestaji/primavera2.jpg"
+              ]
+            },
+            {
+              "TipSmestaja": "HOTEL",
+              "Naziv": "Hotel Tango",
+              "BrojZvezdica": 4,
+              "Bazen": true,
+              "SpaCentar": false,
+              "PrilagodjenoZaInv": true,
+              "WiFi": true,
+              "ListaSmestJedinica": [
+                {
+                  "BrojGostiju": 2,
+                  "KucniLjubimci": false,
+                  "Cena": 1100.0,
+                  "Obrisana": false,
+                  "Zauzeta": false,
+                  "IdJedinice": "6fa459ea-ee8a-3ca4-894e-db77e160355e"
+                },
+                {
+                  "BrojGostiju": 3,
+                  "KucniLjubimci": true,
+                  "Cena": 1400.0,
+                  "Obrisana": false,
+                  "Zauzeta": false,
+                  "IdJedinice": "16fd2706-8baf-433b-82eb-8c7fada847da"
+                }
+              ],
+              "Obrisan": false,
+              "PutanjeSlika": [
+                "smestaji/tango1.jpg",
+                "smestaji/tango2.jpg",
+                "smestaji/tango3.jpg",
+                "smestaji/tango4.jpg"
+              ]
+            }
+          ],
+          "Obrisan": false,
+          "Id": 2
+        },
+        "SmestajnaJedinica": {
+          "BrojGostiju": 2,
+          "KucniLjubimci": false,
+          "Cena": 1600.0,
+          "Obrisana": false,
+          "Zauzeta": false,
+          "IdJedinice": "abcd1234-5678-90ef-abcd-1234567890ab"
+        }
+      },
+      {
+        "IDRezervacije": "40c609c1-f07d-46b4-95c8-89cee16d2d25",
+        "KITuriste": "menadzer",
+        "Status": "OTKAZANA",
+        "Aranzman": {
+          "Naziv": "Rio de Žaneiro - Samba i plaže",
+          "TipAranzmana": "POLUPANSION",
+          "TipPrevoza": "AVION",
+          "Lokacija": "Rio de Žaneiro, Brazil",
+          "DatumPocetka": "15/02/2026",
+          "DatumZavrsetka": "25/02/2026",
+          "MaxBrojPutnika": 37,
+          "Opis": "Doživite nezaboravan karneval i uživajte na čuvenim plažama Copacabana i Ipanema. Posetite najpoznatije znamenitosti Ria, od spektakularnih pogleda sa Glave šećera i statue Hrista Spasitelja, do šarenih Selaron stepenica i modernog Olimpijskog bulevara. Otkrijte spoj kulture, muzike i sporta u ovom magičnom gradu.",
+          "Program": "Karnevalska povorka, poseta Hristu Spasitelju na brdu Korkovado, obilazak Glave šećera, šetnja kroz Lage park, razgledanje Selaron stepenica, obilazak Olimpijskog bulevara, poseta stadionu Marakana i slobodno vreme na Copacabana i Ipanema plažama.",
+          "PutanjaPostera": "images/rio.jpg",
+          "Smestaji": [
+            {
+              "TipSmestaja": "HOTEL",
+              "Naziv": "Copacabana Palace",
+              "BrojZvezdica": 5,
+              "Bazen": true,
+              "SpaCentar": true,
+              "PrilagodjenoZaInv": true,
+              "WiFi": true,
+              "ListaSmestJedinica": [
+                {
+                  "BrojGostiju": 2,
+                  "KucniLjubimci": false,
+                  "Cena": 1600.0,
+                  "Obrisana": false,
+                  "Zauzeta": false,
+                  "IdJedinice": "abcd1234-5678-90ef-abcd-1234567890ab"
+                },
+                {
+                  "BrojGostiju": 3,
+                  "KucniLjubimci": true,
+                  "Cena": 2000.0,
+                  "Obrisana": false,
+                  "Zauzeta": false,
+                  "IdJedinice": "123e4567-e89b-12d3-a456-426614174000"
+                }
+              ],
+              "Obrisan": false,
+              "PutanjeSlika": [
+                "smestaji/copacabanapalace1.jpg",
+                "smestaji/copacabanapalace2.jpg",
+                "smestaji/copacabanapalace3.jpg"
+              ]
+            },
+            {
+              "TipSmestaja": "HOTEL",
+              "Naziv": "Hotel Primavera",
+              "BrojZvezdica": 4,
+              "Bazen": true,
+              "SpaCentar": true,
+              "PrilagodjenoZaInv": true,
+              "WiFi": true,
+              "ListaSmestJedinica": [
+                {
+                  "BrojGostiju": 1,
+                  "KucniLjubimci": true,
+                  "Cena": 2000.0,
+                  "Obrisana": false,
+                  "Zauzeta": false,
+                  "IdJedinice": "0f8fad5b-d9cb-469f-a165-70867728950e"
+                },
+                {
+                  "BrojGostiju": 2,
+                  "KucniLjubimci": false,
+                  "Cena": 2400.0,
+                  "Obrisana": false,
+                  "Zauzeta": false,
+                  "IdJedinice": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+                }
+              ],
+              "Obrisan": false,
+              "PutanjeSlika": [
+                "smestaji/primavera1.jpg",
+                "smestaji/primavera2.jpg"
+              ]
+            },
+            {
+              "TipSmestaja": "HOTEL",
+              "Naziv": "Hotel Tango",
+              "BrojZvezdica": 4,
+              "Bazen": true,
+              "SpaCentar": false,
+              "PrilagodjenoZaInv": true,
+              "WiFi": true,
+              "ListaSmestJedinica": [
+                {
+                  "BrojGostiju": 2,
+                  "KucniLjubimci": false,
+                  "Cena": 1100.0,
+                  "Obrisana": false,
+                  "Zauzeta": false,
+                  "IdJedinice": "6fa459ea-ee8a-3ca4-894e-db77e160355e"
+                },
+                {
+                  "BrojGostiju": 3,
+                  "KucniLjubimci": true,
+                  "Cena": 1400.0,
+                  "Obrisana": false,
+                  "Zauzeta": false,
+                  "IdJedinice": "16fd2706-8baf-433b-82eb-8c7fada847da"
+                }
+              ],
+              "Obrisan": false,
+              "PutanjeSlika": [
+                "smestaji/tango1.jpg",
+                "smestaji/tango2.jpg",
+                "smestaji/tango3.jpg",
+                "smestaji/tango4.jpg"
+              ]
+            }
+          ],
+          "Obrisan": false,
+          "Id": 2
+        },
+        "SmestajnaJedinica": {
+          "BrojGostiju": 3,
+          "KucniLjubimci": true,
+          "Cena": 2000.0,
+          "Obrisana": false,
+          "Zauzeta": false,
+          "IdJedinice": "123e4567-e89b-12d3-a456-426614174000"
+        }
+      },
+      {
+        "IDRezervacije": "b84d560f-3543-4ca2-a6f6-919ae7fd0f95",
+        "KITuriste": "menadzer",
+        "Status": "AKTIVNA",
+        "Aranzman": {
+          "Naziv": "Pariz - Grad svetlosti",
+          "TipAranzmana": "PUN_PANSION",
+          "TipPrevoza": "AVION",
+          "Lokacija": "Pariz, Francuska",
+          "DatumPocetka": "05/09/2026",
+          "DatumZavrsetka": "12/09/2026",
+          "MaxBrojPutnika": 35,
+          "Opis": "Romantični Pariz vas očekuje sa svojim svetlima, muzejima i bezvremenskom atmosferom. Upoznajte grad umetnosti, mode i ljubavi.",
+          "Program": "Poseta Ajfelovom tornju i panoramski pogled na grad, obilazak Luvra i muzeja Orsej, šetnja Latinskom četvrti i Monmartru, krstarenje Senom i večernja vožnja kroz osvetljeni grad.",
+          "PutanjaPostera": "images/paris.jpg",
+          "Smestaji": [
+            {
+              "TipSmestaja": "HOTEL",
+              "Naziv": "Hotel Lumière",
+              "BrojZvezdica": 5,
+              "Bazen": true,
+              "SpaCentar": true,
+              "PrilagodjenoZaInv": true,
+              "WiFi": true,
+              "ListaSmestJedinica": [
+                {
+                  "BrojGostiju": 2,
+                  "KucniLjubimci": false,
+                  "Cena": 950.0,
+                  "Obrisana": false,
+                  "Zauzeta": true,
+                  "IdJedinice": "a699dcef-3f08-4de4-8e68-9a1d5cd98982"
+                },
+                {
+                  "BrojGostiju": 4,
+                  "KucniLjubimci": true,
+                  "Cena": 1200.0,
+                  "Obrisana": false,
+                  "Zauzeta": true,
+                  "IdJedinice": "42eb2c8d-8c1f-4f5e-bebc-ef5240c97fc8"
+                }
+              ],
+              "Obrisan": false,
+              "PutanjeSlika": [
+                "smestaji/lumiere1.jpg",
+                "smestaji/lumiere2.jpg",
+                "smestaji/lumiere3.jpg"
+              ]
+            }
+          ],
+          "Obrisan": false,
+          "Id": 5
+        },
+        "SmestajnaJedinica": {
+          "BrojGostiju": 2,
+          "KucniLjubimci": false,
+          "Cena": 950.0,
+          "Obrisana": false,
+          "Zauzeta": true,
+          "IdJedinice": "a699dcef-3f08-4de4-8e68-9a1d5cd98982"
+        }
+      },
+      {
+        "IDRezervacije": "7b7559d0-bc45-4d54-94d7-90d138fa0bf8",
+        "KITuriste": "menadzer",
+        "Status": "AKTIVNA",
+        "Aranzman": {
+          "Naziv": "Rio de Žaneiro - Samba i plaže",
+          "TipAranzmana": "POLUPANSION",
+          "TipPrevoza": "AVION",
+          "Lokacija": "Rio de Žaneiro, Brazil",
+          "DatumPocetka": "15/02/2026",
+          "DatumZavrsetka": "25/02/2026",
+          "MaxBrojPutnika": 37,
+          "Opis": "Doživite nezaboravan karneval i uživajte na čuvenim plažama Copacabana i Ipanema. Posetite najpoznatije znamenitosti Ria, od spektakularnih pogleda sa Glave šećera i statue Hrista Spasitelja, do šarenih Selaron stepenica i modernog Olimpijskog bulevara. Otkrijte spoj kulture, muzike i sporta u ovom magičnom gradu.",
+          "Program": "Karnevalska povorka, poseta Hristu Spasitelju na brdu Korkovado, obilazak Glave šećera, šetnja kroz Lage park, razgledanje Selaron stepenica, obilazak Olimpijskog bulevara, poseta stadionu Marakana i slobodno vreme na Copacabana i Ipanema plažama.",
+          "PutanjaPostera": "images/rio.jpg",
+          "Smestaji": [
+            {
+              "TipSmestaja": "HOTEL",
+              "Naziv": "Copacabana Palace",
+              "BrojZvezdica": 5,
+              "Bazen": true,
+              "SpaCentar": true,
+              "PrilagodjenoZaInv": true,
+              "WiFi": true,
+              "ListaSmestJedinica": [
+                {
+                  "BrojGostiju": 2,
+                  "KucniLjubimci": false,
+                  "Cena": 1600.0,
+                  "Obrisana": false,
+                  "Zauzeta": true,
+                  "IdJedinice": "abcd1234-5678-90ef-abcd-1234567890ab"
+                },
+                {
+                  "BrojGostiju": 3,
+                  "KucniLjubimci": true,
+                  "Cena": 2000.0,
+                  "Obrisana": false,
+                  "Zauzeta": false,
+                  "IdJedinice": "123e4567-e89b-12d3-a456-426614174000"
+                }
+              ],
+              "Obrisan": false,
+              "PutanjeSlika": [
+                "smestaji/copacabanapalace1.jpg",
+                "smestaji/copacabanapalace2.jpg",
+                "smestaji/copacabanapalace3.jpg"
+              ]
+            },
+            {
+              "TipSmestaja": "HOTEL",
+              "Naziv": "Hotel Primavera",
+              "BrojZvezdica": 4,
+              "Bazen": true,
+              "SpaCentar": true,
+              "PrilagodjenoZaInv": true,
+              "WiFi": true,
+              "ListaSmestJedinica": [
+                {
+                  "BrojGostiju": 1,
+                  "KucniLjubimci": true,
+                  "Cena": 2000.0,
+                  "Obrisana": false,
+                  "Zauzeta": false,
+                  "IdJedinice": "0f8fad5b-d9cb-469f-a165-70867728950e"
+                },
+                {
+                  "BrojGostiju": 2,
+                  "KucniLjubimci": false,
+                  "Cena": 2400.0,
+                  "Obrisana": false,
+                  "Zauzeta": false,
+                  "IdJedinice": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+                }
+              ],
+              "Obrisan": false,
+              "PutanjeSlika": [
+                "smestaji/primavera1.jpg",
+                "smestaji/primavera2.jpg"
+              ]
+            },
+            {
+              "TipSmestaja": "HOTEL",
+              "Naziv": "Hotel Tango",
+              "BrojZvezdica": 4,
+              "Bazen": true,
+              "SpaCentar": false,
+              "PrilagodjenoZaInv": true,
+              "WiFi": true,
+              "ListaSmestJedinica": [
+                {
+                  "BrojGostiju": 2,
+                  "KucniLjubimci": false,
+                  "Cena": 1100.0,
+                  "Obrisana": false,
+                  "Zauzeta": false,
+                  "IdJedinice": "6fa459ea-ee8a-3ca4-894e-db77e160355e"
+                },
+                {
+                  "BrojGostiju": 3,
+                  "KucniLjubimci": true,
+                  "Cena": 1400.0,
+                  "Obrisana": false,
+                  "Zauzeta": false,
+                  "IdJedinice": "16fd2706-8baf-433b-82eb-8c7fada847da"
+                }
+              ],
+              "Obrisan": false,
+              "PutanjeSlika": [
+                "smestaji/tango1.jpg",
+                "smestaji/tango2.jpg",
+                "smestaji/tango3.jpg",
+                "smestaji/tango4.jpg"
+              ]
+            }
+          ],
+          "Obrisan": false,
+          "Id": 2
+        },
+        "SmestajnaJedinica": {
+          "BrojGostiju": 2,
+          "KucniLjubimci": false,
+          "Cena": 1600.0,
+          "Obrisana": false,
+          "Zauzeta": true,
+          "IdJedinice": "abcd1234-5678-90ef-abcd-1234567890ab"
+        }
+      }
+    ],
+    "Aranzmani": [
       {
         "Naziv": "Rio de Žaneiro - Samba i plaže",
         "TipAranzmana": "ALL_INCLUSIVE",
@@ -39,10 +613,10 @@
             "TipSmestaja": "HOTEL",
             "Naziv": "Copacabana Palace",
             "BrojZvezdica": 5,
-            "Bazen": true,
+            "Bazen": false,
             "SpaCentar": true,
             "PrilagodjenoZaInv": true,
-            "WiFi": true,
+            "WiFi": false,
             "ListaSmestJedinica": [
               {
                 "BrojGostiju": 2,
@@ -59,6 +633,14 @@
                 "Obrisana": false,
                 "Zauzeta": false,
                 "IdJedinice": "123e4567-e89b-12d3-a456-426614174000"
+              },
+              {
+                "BrojGostiju": 2,
+                "KucniLjubimci": false,
+                "Cena": 2000.0,
+                "Obrisana": false,
+                "Zauzeta": false,
+                "IdJedinice": "1276575b-7f48-4d97-9db6-24025490534c"
               }
             ],
             "Obrisan": false,
@@ -186,6 +768,127 @@
         ],
         "Obrisan": false,
         "Id": 6
+      },
+      {
+        "Naziv": "proba",
+        "TipAranzmana": "NOCENJE_SA_DORUCKOM",
+        "TipPrevoza": "AUTOBUS",
+        "Lokacija": "Rio de Žaneiro, Brazil",
+        "DatumPocetka": "02/09/2026",
+        "DatumZavrsetka": "04/09/2026",
+        "MaxBrojPutnika": 38,
+        "Opis": "ddddddddddd",
+        "Program": "fffffffffffff",
+        "PutanjaPostera": "images/5fb5c4d7d42aac80e275faf12ebc6e42.jpg",
+        "Smestaji": [
+          {
+            "TipSmestaja": "MOTEL",
+            "Naziv": "proba",
+            "BrojZvezdica": 1,
+            "Bazen": true,
+            "SpaCentar": true,
+            "PrilagodjenoZaInv": true,
+            "WiFi": true,
+            "ListaSmestJedinica": [
+              {
+                "BrojGostiju": 1,
+                "KucniLjubimci": true,
+                "Cena": 1200.0,
+                "Obrisana": false,
+                "Zauzeta": false,
+                "IdJedinice": "364cfa45-5db6-4b06-a338-8974f5ff872a"
+              }
+            ],
+            "Obrisan": false,
+            "PutanjeSlika": [
+              "smestaji/9d7e8233-f2a9-4a91-8b63-e17ec6feb36b5fb5c4d7d42aac80e275faf12ebc6e42.jpg"
+            ]
+          }
+        ],
+        "Obrisan": true,
+        "Id": 1145782761
+      },
+      {
+        "Naziv": "Medeljin - Grad proleća",
+        "TipAranzmana": "POLUPANSION",
+        "TipPrevoza": "AVION",
+        "Lokacija": "Medeljin, Kolumbija",
+        "DatumPocetka": "10/04/2025",
+        "DatumZavrsetka": "20/04/2025",
+        "MaxBrojPutnika": 30,
+        "Opis": "Upoznajte šareni Medeljin, grad večnog proleća i festivalskog duha. Otkrijte njegovu bogatu kulturu, umetnost i prirodne lepote, od panoramskih vožnji žičarom do slikovitih sela i tropskih ostrva.",
+        "Program": "Obilasci centra Medeljina i Botero trga, vožnja žičarom sa pogledom na grad, poseta Botaničkoj bašti, izlet u šareno selo Guatapé i uspon na stenu El Peñol, celodnevni izlet na Rosario ostrva sa opuštanjem na plažama i uživanjem u kristalno čistoj vodi.",
+        "PutanjaPostera": "images/medeljin.jpg",
+        "Smestaji": [
+          {
+            "TipSmestaja": "HOTEL",
+            "Naziv": "Hotel Primavera",
+            "BrojZvezdica": 4,
+            "Bazen": true,
+            "SpaCentar": true,
+            "PrilagodjenoZaInv": true,
+            "WiFi": true,
+            "ListaSmestJedinica": [
+              {
+                "BrojGostiju": 1,
+                "KucniLjubimci": true,
+                "Cena": 2000.0,
+                "Obrisana": false,
+                "Zauzeta": false,
+                "IdJedinice": "76113b45-ede2-430d-b8a9-1849b456fa48"
+              },
+              {
+                "BrojGostiju": 2,
+                "KucniLjubimci": false,
+                "Cena": 2400.0,
+                "Obrisana": false,
+                "Zauzeta": false,
+                "IdJedinice": "55aa5cb2-cea6-4d94-95d2-082de6892266"
+              }
+            ],
+            "Obrisan": false,
+            "PutanjeSlika": [
+              "smestaji/primavera1.jpg",
+              "smestaji/primavera2.jpg"
+            ]
+          },
+          {
+            "TipSmestaja": "HOTEL",
+            "Naziv": "Hotel Tango",
+            "BrojZvezdica": 4,
+            "Bazen": true,
+            "SpaCentar": false,
+            "PrilagodjenoZaInv": true,
+            "WiFi": true,
+            "ListaSmestJedinica": [
+              {
+                "BrojGostiju": 2,
+                "KucniLjubimci": false,
+                "Cena": 1100.0,
+                "Obrisana": false,
+                "Zauzeta": false,
+                "IdJedinice": "16101d87-e7b1-49a5-8f52-d20d2f643862"
+              },
+              {
+                "BrojGostiju": 3,
+                "KucniLjubimci": true,
+                "Cena": 1400.0,
+                "Obrisana": false,
+                "Zauzeta": false,
+                "IdJedinice": "467ad793-e236-4b78-9919-b4a63f081dec"
+              }
+            ],
+            "Obrisan": false,
+            "PutanjeSlika": [
+              "smestaji/tango1.jpg",
+              "smestaji/tango2.jpg",
+              "smestaji/tango3.jpg",
+              "smestaji/tango4.jpg"
+            ]
+          }
+        ],
+        "Obrisan": false,
+        "Id": 12
       }
     ]
   },
@@ -198,7 +901,102 @@
     "Email": "vule@gmail.com",
     "DatumRodjenja": "29/01/2004",
     "Uloga": "TURISTA",
-    "Rezervacije": [],
+    "Rezervacije": [
+      {
+        "IDRezervacije": "50ab4fc3-8cd4-4190-8081-afb37a71b5c2",
+        "KITuriste": "vukasin",
+        "Status": "AKTIVNA",
+        "Aranzman": {
+          "Naziv": "Rim - Večni grad",
+          "TipAranzmana": "PUN_PANSION",
+          "TipPrevoza": "AVION",
+          "Lokacija": "Rim, Italija",
+          "DatumPocetka": "01/10/2026",
+          "DatumZavrsetka": "08/10/2026",
+          "MaxBrojPutnika": 40,
+          "Opis": "Zakoračite u istoriju kroz ulice i trgove večnog grada. Rim je jedinstvena mešavina antičkih ruševina i živopisnog savremenog života.",
+          "Program": "Poseta Koloseumu i Forumu Romanumu, obilazak Vatikana i Sikstinske kapele, poseta Panteonu, šetnja Trastevere četvrti, bacanje novčića u Fontanu di Trevi i obilazak Španskih stepenica.",
+          "PutanjaPostera": "images/rome.jpg",
+          "Smestaji": [
+            {
+              "TipSmestaja": "HOTEL",
+              "Naziv": "Hotel Roma",
+              "BrojZvezdica": 4,
+              "Bazen": false,
+              "SpaCentar": true,
+              "PrilagodjenoZaInv": true,
+              "WiFi": true,
+              "ListaSmestJedinica": [
+                {
+                  "BrojGostiju": 2,
+                  "KucniLjubimci": false,
+                  "Cena": 750.0,
+                  "Obrisana": false,
+                  "Zauzeta": true,
+                  "IdJedinice": "b030cd0e-770d-442e-af2f-e5b2612d19e5"
+                },
+                {
+                  "BrojGostiju": 2,
+                  "KucniLjubimci": true,
+                  "Cena": 850.0,
+                  "Obrisana": false,
+                  "Zauzeta": false,
+                  "IdJedinice": "783f22b4-58e3-423b-8ae2-f08eb2172708"
+                }
+              ],
+              "Obrisan": false,
+              "PutanjeSlika": [
+                "smestaji/hotelroma1.jpg",
+                "smestaji/hotelroma2.jpg"
+              ]
+            },
+            {
+              "TipSmestaja": "VILA",
+              "Naziv": "Villa Bella",
+              "BrojZvezdica": 5,
+              "Bazen": true,
+              "SpaCentar": false,
+              "PrilagodjenoZaInv": false,
+              "WiFi": true,
+              "ListaSmestJedinica": [
+                {
+                  "BrojGostiju": 2,
+                  "KucniLjubimci": true,
+                  "Cena": 1100.0,
+                  "Obrisana": false,
+                  "Zauzeta": false,
+                  "IdJedinice": "228a86bb-1202-4655-a8b3-e08cecffd006"
+                },
+                {
+                  "BrojGostiju": 4,
+                  "KucniLjubimci": false,
+                  "Cena": 1500.0,
+                  "Obrisana": false,
+                  "Zauzeta": false,
+                  "IdJedinice": "c07068d8-f6e5-496f-98da-1e2876a1dd28"
+                }
+              ],
+              "Obrisan": false,
+              "PutanjeSlika": [
+                "smestaji/vittabella1.jpg",
+                "smestaji/vittabella2.jpg",
+                "smestaji/vittabella3.jpg"
+              ]
+            }
+          ],
+          "Obrisan": false,
+          "Id": 7
+        },
+        "SmestajnaJedinica": {
+          "BrojGostiju": 2,
+          "KucniLjubimci": false,
+          "Cena": 750.0,
+          "Obrisana": false,
+          "Zauzeta": true,
+          "IdJedinice": "b030cd0e-770d-442e-af2f-e5b2612d19e5"
+        }
+      }
+    ],
     "Aranzmani": []
   },
   {
@@ -365,6 +1163,68 @@
           "Obrisana": false,
           "Zauzeta": false,
           "IdJedinice": "9f5a26a8-bf15-4caf-8e79-7c2fb9d30c5e"
+        }
+      },
+      {
+        "IDRezervacije": "358eceb1-5d91-468e-aac3-9249a7b7803b",
+        "KITuriste": "dijana2",
+        "Status": "AKTIVNA",
+        "Aranzman": {
+          "Naziv": "Marakeš - Egzotika Maroka",
+          "TipAranzmana": "ALL_INCLUSIVE",
+          "TipPrevoza": "AVION",
+          "Lokacija": "Marakeš, Maroko",
+          "DatumPocetka": "05/12/2026",
+          "DatumZavrsetka": "15/12/2026",
+          "MaxBrojPutnika": 20,
+          "Opis": "Doživite mistični svet Maroka kroz šarene pijace, drevne palate i mirisne bašte. Marakeš je spoj tradicije i egzotike.",
+          "Program": "Obilazak Djemaa el-Fna trga i kraljevske palate Bahia, poseta botaničkoj bašti Majorelle, vožnja kamilama kroz pustinju, izlet u Atlas planine i obilazak tradicionalnih berberskih sela.",
+          "PutanjaPostera": "images/marrakech.jpg",
+          "Smestaji": [
+            {
+              "TipSmestaja": "VILA",
+              "Naziv": "Riad Oasis",
+              "BrojZvezdica": 5,
+              "Bazen": true,
+              "SpaCentar": true,
+              "PrilagodjenoZaInv": false,
+              "WiFi": true,
+              "ListaSmestJedinica": [
+                {
+                  "BrojGostiju": 2,
+                  "KucniLjubimci": true,
+                  "Cena": 900.0,
+                  "Obrisana": false,
+                  "Zauzeta": false,
+                  "IdJedinice": "9f5a26a8-bf15-4caf-8e79-7c2fb9d30c5e"
+                },
+                {
+                  "BrojGostiju": 4,
+                  "KucniLjubimci": false,
+                  "Cena": 1400.0,
+                  "Obrisana": false,
+                  "Zauzeta": true,
+                  "IdJedinice": "78b6a0fa-0cee-49fd-9c6a-160d583a1baf"
+                }
+              ],
+              "Obrisan": false,
+              "PutanjeSlika": [
+                "smestaji/riadoasis1.jpg",
+                "smestaji/riadoasis2.jpg",
+                "smestaji/riadoasis3.jpg"
+              ]
+            }
+          ],
+          "Obrisan": false,
+          "Id": 10
+        },
+        "SmestajnaJedinica": {
+          "BrojGostiju": 4,
+          "KucniLjubimci": false,
+          "Cena": 1400.0,
+          "Obrisana": false,
+          "Zauzeta": true,
+          "IdJedinice": "78b6a0fa-0cee-49fd-9c6a-160d583a1baf"
         }
       }
     ],

@@ -1,0 +1,275 @@
+﻿
+@{
+    ViewBag.Title = "Sve rezervacije";
+    var rezervacije = Projekat.Repositories.BazaPodataka.RezervacijeZaMenadzera();
+}
+
+<main>
+    @if (rezervacije.Count > 0)
+    {
+        <div>
+            <label for="DetaljanPrikaz">Detaljan prikaz: </label>
+            <input type="checkbox" id="DetaljanPrikaz" onchange="toggleDetaljanPrikaz(this)" />
+        </div>
+        <div id="obicanPrikaz">
+            @foreach (var r in rezervacije)
+            {
+                if (r.Aranzman.DatumPocetka < DateTime.Now)
+                {
+                    <div class="passed-reservation">
+                        <h5 style="margin: 0">Aktivna</h5>
+                        <p style="margin: 0">ID: @r.IDRezervacije</p>
+                        <p style="margin: 0">@r.Aranzman.Naziv</p>
+                        <p style="margin: 0">Od @r.Aranzman.DatumPocetka.ToString("dd/MM/yyyy") do @r.Aranzman.DatumZavrsetka.ToString("dd/MM/yyyy")</p>
+                    </div>
+                }
+                else
+                {
+                    if (r.Status == Status.AKTIVNA)
+                    {
+                        <div class="active-reservation">
+                            <h5 style="margin: 0">Aktivna</h5>
+                            <p style="margin: 0">ID: @r.IDRezervacije</p>
+                            <p style="margin: 0">@r.Aranzman.Naziv</p>
+                            <p style="margin: 0">Od @r.Aranzman.DatumPocetka.ToString("dd/MM/yyyy") do @r.Aranzman.DatumZavrsetka.ToString("dd/MM/yyyy")</p>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="canceled-reservation">
+                            <h5 style="margin: 0">Otkazana</h5>
+                            <p style="margin: 0">ID: @r.IDRezervacije</p>
+                            <p style="margin: 0">@r.Aranzman.Naziv</p>
+                            <p style="margin: 0">Od @r.Aranzman.DatumPocetka.ToString("dd/MM/yyyy") do @r.Aranzman.DatumZavrsetka.ToString("dd/MM/yyyy")</p>
+                        </div>
+                    }
+                }
+            }
+        </div>
+        <div id="detaljanPrikaz" style="display:none">
+            @foreach (var r in rezervacije)
+            {
+                if (r.Aranzman.DatumPocetka < DateTime.Now)
+                {
+                    <div class="passed-reservation">
+                        <h5 style="margin: 5px; ">Aktivna</h5>
+                        <p style="margin: 5px; grid-area: 1 / 2 / 2 / 3; ">@r.IDRezervacije</p>
+                        <p style="margin: 5px; grid-area: 1 / 3 / 2 / 4;">@r.Aranzman.Naziv</p>
+                        <p style="margin: 5px; grid-area: 1 / 4 / 2 / 5;">Od @r.Aranzman.DatumPocetka.ToString("dd/MM/yyyy") do @r.Aranzman.DatumZavrsetka.ToString("dd/MM/yyyy")</p>
+
+
+                        <p style="margin: 5px; grid-area: 2 / 1 / 3 / 3; ">Tip aranžmana: @r.Aranzman.GetTipAranzmana()</p>
+                        <p style="margin: 5px; grid-area: 2 / 4 / 3 / 6; ">Tip prevoza: @r.Aranzman.GetTipPrevoza()</p>
+
+                        <p style="margin: 5px; grid-area: 3 / 1 / 4 / 6; ">Opis: @r.Aranzman.Opis</p>
+
+                        <p style="margin: 5px; grid-area: 4 / 1 / 5 / 6; ">Program: @r.Aranzman.Program</p>
+
+                        @{
+                            foreach (var s in r.Aranzman.Smestaji)
+                            {
+                                foreach (var sj in s.ListaSmestJedinica)
+                                {
+                                    if (sj.IdJedinice == r.SmestajnaJedinica.IdJedinice)
+                                    {
+                                        <div style="background-color:transparent; grid-area: 5 / 1 / 7 / 6; display: flex; flex-direction: column; align-items: flex-start;">
+                                            <div style="display: flex; flex-direction:row; gap: 20px;">
+                                                <h3>@s.GetTipSmestaja() - @s.Naziv </h3>
+                                                <div style="gap: 0; display:flex; flex-direction: row">
+                                                    @for (int i = 0; i < s.BrojZvezdica; i++)
+                                                    {
+                                                        <p>&#9733;</p>
+                                                    }
+                                                </div>
+                                                @if (s.Bazen)
+                                                {
+                                                    <p>Sa bazenom &#x1F3CA;</p>
+                                                }
+                                                @if (s.SpaCentar)
+                                                {
+                                                    <p>Sa spa centrom &#x1F9D6;</p>
+                                                }
+                                                @if (s.WiFi)
+                                                {
+                                                    <p>Sa WiFi-em &#x1F4F6;</p>
+                                                }
+                                                @if (s.PrilagodjenoZaInv)
+                                                {
+                                                    <p>Prilagođeno za osobe s invaliditetom&#x267F;</p>
+                                                }
+                                            </div>
+                                            <div style="display: flex; flex-direction:row; gap: 20px;">
+                                                <p style="margin: 0">Cena: @sj.Cena</p>
+                                                <p style="margin: 0">Dozvoljen broj gostiju: @sj.BrojGostiju</p>
+                                                @if (sj.KucniLjubimci)
+                                                {
+                                                    <p style="margin: 0">Dozvoljeni kućni ljubimci</p>
+                                                }
+                                                @if (!sj.KucniLjubimci)
+                                                {
+                                                    <p style="margin: 0">Nisu dozvoljeni kućni ljubimci</p>
+                                                }
+                                            </div>
+                                        </div>
+                                    }
+                                }
+                            }
+                        }
+                        <p>Korisničko ime turiste: @r.KITuriste</p>
+                    </div>
+                }
+                else
+                {
+                    if (r.Status == Status.AKTIVNA)
+                    {
+                        <div class="active-reservation" style="grid-template-columns: 1fr 3fr 2fr 4fr;">
+                            <h5 style="margin: 5px; ">Aktivna</h5>
+                            <p style="margin: 5px; grid-area: 1 / 2 / 2 / 3; ">@r.IDRezervacije</p>
+                            <p style="margin: 5px; grid-area: 1 / 3 / 2 / 4;">@r.Aranzman.Naziv</p>
+                            <p style="margin: 5px; grid-area: 1 / 4 / 2 / 5;">Od @r.Aranzman.DatumPocetka.ToString("dd/MM/yyyy") do @r.Aranzman.DatumZavrsetka.ToString("dd/MM/yyyy")</p>
+                            <p style="margin: 5px; grid-area: 2 / 1 / 3 / 3; ">Tip aranžmana: @r.Aranzman.GetTipAranzmana()</p>
+                            <p style="margin: 5px; grid-area: 2 / 4 / 3 / 6; ">Tip prevoza: @r.Aranzman.GetTipPrevoza()</p>
+
+                            <p style="margin: 5px; grid-area: 3 / 1 / 4 / 6; ">Opis: @r.Aranzman.Opis</p>
+
+                            <p style="margin: 5px; grid-area: 4 / 1 / 5 / 6; ">Program: @r.Aranzman.Program</p>
+                            @foreach (var s in r.Aranzman.Smestaji)
+                            {
+                                foreach (var sj in s.ListaSmestJedinica)
+                                {
+                                    if (sj.IdJedinice == r.SmestajnaJedinica.IdJedinice)
+                                    {
+                                        <div style="background-color:transparent; grid-area: 5 / 1 / 7 / 6; display: flex; flex-direction: column; align-items: flex-start;">
+                                            <div style="display: flex; flex-direction:row; gap: 20px;">
+                                                <h3>@s.GetTipSmestaja() - @s.Naziv </h3>
+                                                <div style="gap: 0; display:flex; flex-direction: row">
+                                                    @for (int i = 0; i < s.BrojZvezdica; i++)
+                                                    {
+                                                        <p>&#9733;</p>
+                                                    }
+                                                </div>
+                                                @if (s.Bazen)
+                                                {
+                                                    <p>Sa bazenom &#x1F3CA;</p>
+                                                }
+                                                @if (s.SpaCentar)
+                                                {
+                                                    <p>Sa spa centrom &#x1F9D6;</p>
+                                                }
+                                                @if (s.WiFi)
+                                                {
+                                                    <p>Sa WiFi-em &#x1F4F6;</p>
+                                                }
+                                                @if (s.PrilagodjenoZaInv)
+                                                {
+                                                    <p>Prilagođeno za osobe s invaliditetom&#x267F;</p>
+                                                }
+                                            </div>
+                                            <div style="display: flex; flex-direction:row; gap: 20px;">
+                                                <p style="margin: 0">Cena: @sj.Cena</p>
+                                                <p style="margin: 0">Dozvoljen broj gostiju: @sj.BrojGostiju</p>
+                                                @if (sj.KucniLjubimci)
+                                                {
+                                                    <p style="margin: 0">Dozvoljeni kućni ljubimci</p>
+                                                }
+                                                @if (!sj.KucniLjubimci)
+                                                {
+                                                    <p style="margin: 0">Nisu dozvoljeni kućni ljubimci</p>
+                                                }
+                                            </div>
+                                        </div>
+                                    }
+                                }
+                             }
+                            <p>Korisničko ime turiste: @r.KITuriste</p>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="canceled-reservation">
+                            <h5 style="margin: 5px; ">Otkazana</h5>
+                            <p style="margin: 5px; grid-area: 1 / 2 / 2 / 3; ">@r.IDRezervacije</p>
+                            <p style="margin: 5px; grid-area: 1 / 3 / 2 / 4;">@r.Aranzman.Naziv</p>
+                            <p style="margin: 5px; grid-area: 1 / 4 / 2 / 5;">Od @r.Aranzman.DatumPocetka.ToString("dd/MM/yyyy") do @r.Aranzman.DatumZavrsetka.ToString("dd/MM/yyyy")</p>
+
+                            <p style="margin: 5px; grid-area: 2 / 1 / 3 / 3; ">Tip aranžmana: @r.Aranzman.GetTipAranzmana()</p>
+                            <p style="margin: 5px; grid-area: 2 / 4 / 3 / 6; ">Tip prevoza: @r.Aranzman.GetTipPrevoza()</p>
+
+                            <p style="margin: 5px; grid-area: 3 / 1 / 4 / 6; ">Opis: @r.Aranzman.Opis</p>
+
+                            <p style="margin: 5px; grid-area: 4 / 1 / 5 / 6; ">Program: @r.Aranzman.Program</p>
+
+                            @foreach (var s in r.Aranzman.Smestaji)
+                            {
+                                foreach (var sj in s.ListaSmestJedinica)
+                                {
+                                    if (sj.IdJedinice == r.SmestajnaJedinica.IdJedinice)
+                                    {
+                                        <div style="background-color:transparent; grid-area: 5 / 1 / 7 / 6; display: flex; flex-direction: column; align-items: flex-start;">
+                                            <div style="display: flex; flex-direction:row; gap: 20px;">
+                                                <h3>@s.GetTipSmestaja() - @s.Naziv </h3>
+                                                <div style="gap: 0; display:flex; flex-direction: row">
+                                                    @for (int i = 0; i < s.BrojZvezdica; i++)
+                                                    {
+                                                        <p>&#9733;</p>
+                                                    }
+                                                </div>
+                                                @if (s.Bazen)
+                                                {
+                                                    <p>Sa bazenom &#x1F3CA;</p>
+                                                }
+                                                @if (s.SpaCentar)
+                                                {
+                                                    <p>Sa spa centrom &#x1F9D6;</p>
+                                                }
+                                                @if (s.WiFi)
+                                                {
+                                                    <p>Sa WiFi-em &#x1F4F6;</p>
+                                                }
+                                                @if (s.PrilagodjenoZaInv)
+                                                {
+                                                    <p>Prilagođeno za osobe s invaliditetom&#x267F;</p>
+                                                }
+                                            </div>
+                                            <div style="display: flex; flex-direction:row; gap: 20px;">
+                                                <p style="margin: 0">Cena: @sj.Cena</p>
+                                                <p style="margin: 0">Dozvoljen broj gostiju: @sj.BrojGostiju</p>
+                                                @if (sj.KucniLjubimci)
+                                                {
+                                                    <p style="margin: 0">Dozvoljeni kućni ljubimci</p>
+                                                }
+                                                @if (!sj.KucniLjubimci)
+                                                {
+                                                    <p style="margin: 0">Nisu dozvoljeni kućni ljubimci</p>
+                                                }
+                                            </div>
+                                        </div>
+                                    }
+                                }
+                             }
+                            <p>Korisničko ime turiste: @r.KITuriste</p>
+                        </div>
+                    }
+                }
+            }
+        </div>
+    }
+    else
+    {
+        <div style="width: 100%; display:inline-flex; justify-content: center; align-content: center">
+            <div class="message" style="width: 40%; display:inline-flex; justify-content: center; align-content: center">
+                <p> Trenutno nemate nijednu rezervaciju za Vaše aranžmane.</p>
+            </div>
+        </div>
+    }
+</main>
+
+
+<script>
+    function toggleDetaljanPrikaz(chk) {
+            document.getElementById("obicanPrikaz").style.display = chk.checked ? "none" : "block";
+            document.getElementById("detaljanPrikaz").style.display = chk.checked ? "block" : "none";
+            }
+</script>
+
+

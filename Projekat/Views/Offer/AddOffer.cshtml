@@ -1,0 +1,219 @@
+﻿@{
+    ViewBag.Title = "Novi aranžman";
+}
+
+@model Projekat.Models.Aranzman
+
+<main>
+    <div class="details">
+        <div class="details-container">
+            <h6 style="color:darkred">@ViewBag.ErrorMessage</h6>
+            <form method="post" action="@Url.Action("AddOffer", "Offer")" enctype="multipart/form-data">
+                <div class="details-all-info">
+                    <div style="display:flex; flex-direction: column; align-items:center; gap: 10px">
+                        <img id="poster-image" />
+                        <input id="image-upload" type="file" name="file" />
+                    </div>
+                    <div class="details-info">
+                        <p>
+                            Naziv: <input type="text" name="Naziv" required value="@(Request["Naziv"] ?? "")" />
+                        </p>
+                        <p>
+                            Lokacija: <input type="text" name="Lokacija" required value="@(Request["Lokacija"] ?? "")" />
+                        </p>
+                        <p>
+                            Od <input type="date" required name="DatumPocetka" value="@(Request["DatumPocetka"] ?? "" )" />
+                            do <input type="date" required name="DatumZavrsetka" value="@(Request["DatumZavrsetka"] ?? "")" />
+                        </p>
+                        <p>
+                            Opis:
+                            <textarea name="Opis" required style="width:100%">@(Request["Opis"] ?? "")</textarea>
+                        </p>
+                        <p>
+                            Program putovanja:
+                            <textarea name="Program" required style="width:100%">@(Request["Program"] ?? "")</textarea>
+                        </p>
+                        <p>
+                            Tip prevoza:
+                            <select name="TipPrevoza" required>
+                                <option value="AUTOBUS" @(Request["TipPrevoza"] == "AUTOBUS" ? "selected" : "" )>Autobus</option>
+                                <option value="AVION" @(Request["TipPrevoza"] == "AVION" ? "selected" : "" )>Avion</option>
+                                <option value="AUTOBUS_AVION" @(Request["TipPrevoza"] == "AUTOBUS_AVION" ? "selected" : "" )>Autobus i avion</option>
+                                <option value="INDIVIDUALAN" @(Request["TipPrevoza"] == "INDIVIDUALAN" ? "selected" : "" )>Individualan</option>
+                                <option value="OSTALO" @(Request["TipPrevoza"] == "OSTALO" ? "selected" : "" )>Ostalo</option>
+                            </select>
+                        </p>
+                        <p>
+                            Tip aranžmana:
+                            <select name="TipAranzmana" required>
+                                <option value="NOCENJE_SA_DORUCKOM" @(Request["TipAranzmana"] == "NOCENJE_SA_DORUCKOM" ? "selected" : "" )>Noćenje sa doručkom</option>
+                                <option value="POLUPANSION" @(Request["TipAranzmana"] == "POLUPANSION" ? "selected" : "" )>Polupansion</option>
+                                <option value="PUN_PANSION" @(Request["TipAranzmana"] == "PUN_PANSION" ? "selected" : "" )>Pun pansion</option>
+                                <option value="ALL_INCLUSIVE" @(Request["TipAranzmana"] == "ALL_INCLUSIVE" ? "selected" : "" )>All inclusive</option>
+                                <option value="NAJAM_APARTMANA" @(Request["TipAranzmana"] == "NAJAM_APARTMANA" ? "selected" : "" )>Najam apartmana</option>
+                            </select>
+                        </p>
+                        <p>
+                            Maksimalan broj putnika:
+                            <input type="number" required name="MaxBrojPutnika" value="@(Request["MaxBrojPutnika"] ?? "")" />
+                        </p>
+                        <button type="submit">Dodaj aranžman</button>
+                    </div>
+                </div>
+                <div class="accomodation" style="flex-direction: column; padding: 10px; background-color: rgba(46, 91, 199, 0.35);">
+                    <h5 style="margin:0">Novi smeštaj: </h5>
+                    <div style="display: flex; width: 100%; justify-content: center; align-items: center; gap: 20px">
+                        <input style="height: fit-content;" type="text" name="NazivSmestaja" title="Naziv" placeholder="Naziv smeštaja" required />
+                        <select style="height: fit-content;" name="Tip" title="Tip" required>
+                            <option value="" disabled selected hidden>Tip smeštaja</option>
+                            <option value="HOTEL" )>Hotel</option>
+                            <option value="MOTEL" )>Motel</option>
+                            <option value="VILA" )>Vila</option>
+                        </select>
+                        <p style="height: fit-content; margin-top: 1rem;">
+                            Broj zvezdica
+                            <input type="number" min="0" max="5" required value="1" name="Zvezdice" title="Zvezdice" />
+                        </p>
+                    </div>
+                    <div style="display: flex; flex-direction: row; gap: 20px">
+                        <select name="Bazen" title="Bazen" required>
+                            <option value="" disabled selected hidden>Bazen</option>
+                            <option value="DA">Sa bazenom</option>
+                            <option value="Ne">Bez bazena</option>
+                        </select>
+                        <select name="SpaCentar" title="SpaCentar" required>
+                            <option value="" disabled selected hidden>Spa centar</option>
+                            <option value="DA">Sa spa centrom</option>
+                            <option value="Ne">Bez spa centra</option>
+                        </select>
+                        <select name="WiFi" title="WiFi" required>
+                            <option value="" disabled selected hidden>WiFi</option>
+                            <option value="DA">Sa WiFi-em</option>
+                            <option value="Ne">Bez WiFi-a</option>
+                        </select>
+                        <select name="Prilagodjeno" title="Prilagodjeno" required>
+                            <option value="" disabled selected hidden>Prilagođeno za osobe sa invaliditetom</option>
+                            <option value="DA">Prilagođeno</option>
+                            <option value="Ne">Nije prilagođeno</option>
+                        </select>
+                    </div>
+
+                    <div class="image-upload-section" style="margin-top: 20px;">
+                        <p style="margin-bottom: 5px;">Dodajte slike (do 5):</p>
+                        <input type="file" name="AccomodationImages" id="image-input" accept="image/*" multiple="multiple" style="display: none;" onchange="showImagePreview(event);">
+                        <button type="button" onclick="document.getElementById('image-input').click();">Izaberite slike</button>
+                        <div id="image-preview-container" style="display: flex; gap: 10px; margin-top: 10px;"></div>
+                    </div>
+
+                    <div id="room-units-container">
+                        <div class="room-unit" style="display: flex; flex-direction: row; gap: 20px; align-items: center; margin-top: 20px;">
+                            <p style="margin: 0;">Smeštajna jedinica</p>
+                            <p style="margin: 0;">
+                                Cena:
+                                <input name="Cena" title="cena" type="text" placeholder="Cena" />
+                            </p>
+                            <p style="margin: 0;">
+                                Broj gostiju:
+                                <input type="number" min="1" max="10" value="1" name="BrGostiju" title="BrGostiju" />
+                            </p>
+                            <select name="Ljubimci" title="Ljubimci">
+                                <option value="" disabled selected hidden>Kućni ljubimci</option>
+                                <option value="DA">Dozvoljeni</option>
+                                <option value="Ne">Nisu dozvoljeni</option>
+                            </select>
+                            <button type="button" class="add-room-btn">Dodaj</button>
+                            <button type="button" class="delete-room-btn">Obriši</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+        const posterImageInput = document.getElementById('image-upload');
+        const posterImageElement = document.getElementById('poster-image');
+
+        if (posterImageInput && posterImageElement) {
+            posterImageInput.addEventListener('change', (event) => {
+                const file = event.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        posterImageElement.src = e.target.result;
+                    }
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+
+        const roomUnitsContainer = document.getElementById('room-units-container');
+        if (roomUnitsContainer) {
+            roomUnitsContainer.addEventListener('click', (e) => {
+                if (e.target.classList.contains('add-room-btn')) {
+                    const roomUnit = e.target.closest('.room-unit');
+                    const newRoomUnit = roomUnit.cloneNode(true);
+
+                    newRoomUnit.querySelectorAll('input, select').forEach(element => {
+                        if (element.type === 'number') {
+                            element.value = element.min;
+                        } else if (element.tagName === 'SELECT') {
+                            element.selectedIndex = 0;
+                        } else {
+                            element.value = '';
+                        }
+                    });
+
+                    roomUnitsContainer.appendChild(newRoomUnit);
+                }
+
+                if (e.target.classList.contains('delete-room-btn')) {
+                    const roomUnit = e.target.closest('.room-unit');
+                    if (roomUnit && roomUnitsContainer.children.length > 1) {
+                        roomUnit.remove();
+                    } else {
+                        alert("Mora postojati bar jedna smeštajna jedinica.");
+                    }
+                }
+            });
+        }
+
+        const galleryImageInput = document.getElementById('image-input');
+        const imagePreviewContainer = document.getElementById('image-preview-container');
+        const maxImages = 5;
+
+        if (!galleryImageInput || !imagePreviewContainer) return;
+
+        function addPreviewImage(file) {
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                const img = document.createElement('img');
+                img.src = event.target.result;
+                img.style.width = '100px';
+                img.style.height = '100px';
+                img.style.objectFit = 'cover';
+                img.style.borderRadius = '5px';
+                imagePreviewContainer.appendChild(img);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        galleryImageInput.addEventListener('change', (e) => {
+            const files = Array.from(e.target.files);
+            const existingCount = imagePreviewContainer.querySelectorAll('img').length;
+
+            if (existingCount + files.length > maxImages) {
+                alert(`Možete dodati najviše ${maxImages} slika.`);
+                galleryImageInput.value = '';
+                return;
+            }
+
+            files.forEach(file => {
+                if (file) addPreviewImage(file);
+            });
+        });
+    });
+</script>

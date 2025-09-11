@@ -101,7 +101,7 @@
                     </div>
                 </div>
             </form>
-            @if (smestaji.Count == 0)
+            @if (smestaji.Where(s => s.Obrisan == false).ToList().Count == 0)
             {
                 <div class="search-row">
                     <div class="message">
@@ -110,7 +110,7 @@
                 </div>
             }
 
-            @foreach (var s in smestaji)
+            @foreach (var s in smestaji.Where(s => s.Obrisan == false))
             {
                 <div class="accomodation">
                     <h3>@s.GetTipSmestaja() - @s.Naziv </h3>
@@ -188,7 +188,7 @@
                 }
                 <div class="comment-view">
                     @{ 
-                        var komentari = sviKomentari.Where(a => a.Smestaj.Naziv == s.Naziv);
+                        var komentari = sviKomentari.Where(a => (a.Smestaj.Naziv == s.Naziv) && (a.StatusKomentara == StatusKomentara.ODOBREN) );
                         foreach (var kom in komentari)
                         {
                             <div class="comment-view-details">

@@ -3,7 +3,6 @@ using Projekat.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 
 namespace Projekat.Controllers
@@ -13,7 +12,9 @@ namespace Projekat.Controllers
         // GET: Search
         public ActionResult Index()
         {
-            BazaPodataka.RezultatPretrageAranzmani = BazaPodataka.Aranzmani;
+            List<Aranzman> aranzmani = BazaPodataka.Aranzmani;
+            aranzmani = aranzmani.Where(a => a.Obrisan == false).ToList();
+            BazaPodataka.RezultatPretrageAranzmani = aranzmani;
             return View("Search");
         }
 
@@ -23,6 +24,7 @@ namespace Projekat.Controllers
             string TipPrevoza, string TipAranzmana, string Naziv, string Sortiranje)
         {
             var aranzmani = BazaPodataka.Aranzmani;
+            aranzmani = aranzmani.Where(a => a.Obrisan == false).ToList();
             var rezultat = aranzmani.AsQueryable();
 
             if (DatumPocetkaMin.HasValue)

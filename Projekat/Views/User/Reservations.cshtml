@@ -46,7 +46,7 @@
                         {
                             <div class="passed-reservation">
                                 <h5 style="margin: 0">Aktivna</h5>
-                                <p style="margin: 0">@r.IDRezervacije</p>
+                                <p style="margin: 0">ID: @r.IDRezervacije</p>
                                 <p style="margin: 0">@r.Aranzman.Naziv</p>
                                 <p style="margin: 0">Od @r.Aranzman.DatumPocetka.ToString("dd/MM/yyyy") do @r.Aranzman.DatumZavrsetka.ToString("dd/MM/yyyy")</p>
                             </div>
@@ -57,7 +57,7 @@
                             {
                                 <div class="active-reservation">
                                     <h5 style="margin: 0">Aktivna</h5>
-                                    <p style="margin: 0">@r.IDRezervacije</p>
+                                    <p style="margin: 0">ID: @r.IDRezervacije</p>
                                     <p style="margin: 0">@r.Aranzman.Naziv</p>
                                     <p style="margin: 0">Od @r.Aranzman.DatumPocetka.ToString("dd/MM/yyyy") do @r.Aranzman.DatumZavrsetka.ToString("dd/MM/yyyy")</p>
                                     <form method="post" action="@Url.Action("Cancel", "User")" onsubmit="return confirm('Da li ste sigurni da želite da otkažete ovu rezervaciju?');">
@@ -70,7 +70,7 @@
                             {
                                 <div class="canceled-reservation">
                                     <h5 style="margin: 0">Otkazana</h5>
-                                    <p style="margin: 0">@r.IDRezervacije</p>
+                                    <p style="margin: 0">ID: @r.IDRezervacije</p>
                                     <p style="margin: 0">@r.Aranzman.Naziv</p>
                                     <p style="margin: 0">Od @r.Aranzman.DatumPocetka.ToString("dd/MM/yyyy") do @r.Aranzman.DatumZavrsetka.ToString("dd/MM/yyyy")</p>
                                 </div>

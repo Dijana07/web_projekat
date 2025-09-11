@@ -1,20 +1,17 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Web;
 
-public enum Status { AKTIVNA, OTKAZANA}
+public enum Status { AKTIVNA, OTKAZANA }
 
 namespace Projekat.Models
 {
     public class Rezervacija
     {
         [Required(AllowEmptyStrings = false, ErrorMessage = "ID rezervacije nije dobro unet.")]
-        public Guid IDRezervacije {  get; set; }
+        public Guid IDRezervacije { get; set; }
 
         [Required(AllowEmptyStrings = false, ErrorMessage = "Korisnicko ime turiste nije dobro unet0.")]
-        public string KITuriste {  get; set; }
+        public string KITuriste { get; set; }
 
         public Status Status { get; set; } = Status.AKTIVNA;
 
