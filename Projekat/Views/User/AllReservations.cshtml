@@ -7,6 +7,7 @@
 <main>
     @if (rezervacije.Count > 0)
     {
+        <h1> Sve rezervacije Vaših aranžmana: </h1>
         <div>
             <label for="DetaljanPrikaz">Detaljan prikaz: </label>
             <input type="checkbox" id="DetaljanPrikaz" onchange="toggleDetaljanPrikaz(this)" />
@@ -180,7 +181,7 @@
                                         </div>
                                     }
                                 }
-                             }
+                            }
                             <p>Korisničko ime turiste: @r.KITuriste</p>
                         </div>
                     }
@@ -246,7 +247,7 @@
                                         </div>
                                     }
                                 }
-                             }
+                            }
                             <p>Korisničko ime turiste: @r.KITuriste</p>
                         </div>
                     }

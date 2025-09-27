@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 
 public enum TipSmestaja { HOTEL, MOTEL, VILA }
@@ -27,8 +28,10 @@ namespace Projekat.Models
 
         public List<string> PutanjeSlika { get; set; }
 
+        public Guid Id { get; set; }
 
-        public Smestaj(TipSmestaja tipSmestaja, string naziv, int brojZvezdica, bool bazen, bool spaCentar, bool prilagodjenoZaInv, bool wiFi, List<SmestajnaJedinica> listaSmestJedinica, bool obrisan, List<string> putanjeSlika)
+
+        public Smestaj(TipSmestaja tipSmestaja, string naziv, int brojZvezdica, bool bazen, bool spaCentar, bool prilagodjenoZaInv, bool wiFi, List<SmestajnaJedinica> listaSmestJedinica, bool obrisan, List<string> putanjeSlika, Guid id)
         {
             TipSmestaja = tipSmestaja;
             Naziv = naziv;
@@ -40,6 +43,7 @@ namespace Projekat.Models
             ListaSmestJedinica = listaSmestJedinica;
             Obrisan = obrisan;
             PutanjeSlika = putanjeSlika;
+            Id = id;
         }
 
         public Smestaj() { }

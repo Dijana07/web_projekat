@@ -41,7 +41,8 @@
         "PutanjeSlika": [
           "smestaji/primavera1.jpg",
           "smestaji/primavera2.jpg"
-        ]
+        ],
+        "Id": "60da718b-a181-4331-91d1-26dcbfb3cd9b"
       },
       {
         "TipSmestaja": "HOTEL",
@@ -75,7 +76,8 @@
           "smestaji/tango2.jpg",
           "smestaji/tango3.jpg",
           "smestaji/tango4.jpg"
-        ]
+        ],
+        "Id": "6c1761f2-f0c8-4c13-b0c8-b459ce43d314"
       }
     ],
     "Obrisan": false,
@@ -123,7 +125,7 @@
             "KucniLjubimci": false,
             "Cena": 2000.0,
             "Obrisana": false,
-            "Zauzeta": false,
+            "Zauzeta": true,
             "IdJedinice": "1276575b-7f48-4d97-9db6-24025490534c"
           }
         ],
@@ -132,11 +134,12 @@
           "smestaji/copacabanapalace1.jpg",
           "smestaji/copacabanapalace2.jpg",
           "smestaji/copacabanapalace3.jpg"
-        ]
+        ],
+        "Id": "050c31ad-2ecf-461d-b5a5-4d28ab20dac3"
       },
       {
         "TipSmestaja": "HOTEL",
-        "Naziv": "Hotel Primavera",
+        "Naziv": "Hotel Margo",
         "BrojZvezdica": 4,
         "Bazen": true,
         "SpaCentar": true,
@@ -164,11 +167,12 @@
         "PutanjeSlika": [
           "smestaji/primavera1.jpg",
           "smestaji/primavera2.jpg"
-        ]
+        ],
+        "Id": "a3ea6ff5-9be4-43ed-95f2-3a47a749fc72"
       },
       {
         "TipSmestaja": "HOTEL",
-        "Naziv": "Hotel Tango",
+        "Naziv": "Hotel Larissa",
         "BrojZvezdica": 4,
         "Bazen": true,
         "SpaCentar": false,
@@ -198,7 +202,8 @@
           "smestaji/tango2.jpg",
           "smestaji/tango3.jpg",
           "smestaji/tango4.jpg"
-        ]
+        ],
+        "Id": "492c1304-9966-4922-85c5-83f0f050ab16"
       }
     ],
     "Obrisan": false,
@@ -247,7 +252,8 @@
           "smestaji/tsapartments1.jpg",
           "smestaji/tsapartments2.jpg",
           "smestaji/tsapartments3.jpg"
-        ]
+        ],
+        "Id": "7758e214-2b87-4670-8caf-12bf2e1d372c"
       }
     ],
     "Obrisan": false,
@@ -295,11 +301,12 @@
         "PutanjeSlika": [
           "smestaji/royalinn1.jpg",
           "smestaji/royalinn2.jpg"
-        ]
+        ],
+        "Id": "c2b2deb1-6f41-4e57-a8e0-4cc26c1b94e5"
       },
       {
         "TipSmestaja": "VILA",
-        "Naziv": "Times Square Apartments",
+        "Naziv": "Queen's palace",
         "BrojZvezdica": 3,
         "Bazen": false,
         "SpaCentar": false,
@@ -328,7 +335,8 @@
           "smestaji/tsapartments1.jpg",
           "smestaji/tsapartments2.jpg",
           "smestaji/tsapartments3.jpg"
-        ]
+        ],
+        "Id": "ad138038-d744-4000-9eff-9811030cc038"
       }
     ],
     "Obrisan": false,
@@ -377,7 +385,8 @@
           "smestaji/lumiere1.jpg",
           "smestaji/lumiere2.jpg",
           "smestaji/lumiere3.jpg"
-        ]
+        ],
+        "Id": "9221b83c-d6bc-4caf-a4ca-79a81faf52c1"
       }
     ],
     "Obrisan": false,
@@ -407,7 +416,7 @@
           {
             "BrojGostiju": 2,
             "KucniLjubimci": true,
-            "Cena": 1100.0,
+            "Cena": 1000.0,
             "Obrisana": false,
             "Zauzeta": false,
             "IdJedinice": "743098da-2d65-4ae3-992b-e54127b6f3b5"
@@ -426,7 +435,8 @@
           "smestaji/vittabella1.jpg",
           "smestaji/vittabella2.jpg",
           "smestaji/vittabella3.jpg"
-        ]
+        ],
+        "Id": "9b50dbb0-2f84-4c26-8c20-62ae74c11ba5"
       }
     ],
     "Obrisan": false,
@@ -474,11 +484,12 @@
         "PutanjeSlika": [
           "smestaji/hotelroma1.jpg",
           "smestaji/hotelroma2.jpg"
-        ]
+        ],
+        "Id": "1d78cc85-1b92-4b28-a59b-d286ebb87869"
       },
       {
         "TipSmestaja": "VILA",
-        "Naziv": "Villa Bella",
+        "Naziv": "Villa Monica",
         "BrojZvezdica": 5,
         "Bazen": true,
         "SpaCentar": false,
@@ -507,7 +518,8 @@
           "smestaji/vittabella1.jpg",
           "smestaji/vittabella2.jpg",
           "smestaji/vittabella3.jpg"
-        ]
+        ],
+        "Id": "ce98b51a-e883-4618-98f2-af56669cdee0"
       }
     ],
     "Obrisan": false,
@@ -556,7 +568,8 @@
           "smestaji/sakura1.jpg",
           "smestaji/sakura2.jpg",
           "smestaji/sakura3.jpg"
-        ]
+        ],
+        "Id": "4fb6b40f-fdef-4d4f-bc32-1746de2f1995"
       }
     ],
     "Obrisan": false,
@@ -576,7 +589,7 @@
     "Smestaji": [
       {
         "TipSmestaja": "HOTEL",
-        "Naziv": "Hotel Tango",
+        "Naziv": "Hotel Julieta",
         "BrojZvezdica": 4,
         "Bazen": true,
         "SpaCentar": false,
@@ -606,7 +619,8 @@
           "smestaji/tango2.jpg",
           "smestaji/tango3.jpg",
           "smestaji/tango4.jpg"
-        ]
+        ],
+        "Id": "73352611-78a0-42e2-9f7b-0913e2f676ba"
       }
     ],
     "Obrisan": false,
@@ -655,7 +669,8 @@
           "smestaji/riadoasis1.jpg",
           "smestaji/riadoasis2.jpg",
           "smestaji/riadoasis3.jpg"
-        ]
+        ],
+        "Id": "e3c5f74a-8f25-4030-ab46-3723597c4035"
       }
     ],
     "Obrisan": false,
@@ -704,7 +719,8 @@
           "smestaji/atlantis1.jpg",
           "smestaji/atlantis2.jpg",
           "smestaji/atlantis3.jpg"
-        ]
+        ],
+        "Id": "2c490925-48e8-4f5d-ac3a-27120d700c2b"
       }
     ],
     "Obrisan": false,
@@ -737,7 +753,7 @@
             "Cena": 2000.0,
             "Obrisana": false,
             "Zauzeta": false,
-            "IdJedinice": "76113b45-ede2-430d-b8a9-1849b456fa48"
+            "IdJedinice": "f47ac10b-58cc-4372-a567-0e02b2c3d479"
           },
           {
             "BrojGostiju": 2,
@@ -745,14 +761,15 @@
             "Cena": 2400.0,
             "Obrisana": false,
             "Zauzeta": false,
-            "IdJedinice": "55aa5cb2-cea6-4d94-95d2-082de6892266"
+            "IdJedinice": "c56a4180-65aa-42ec-a945-5fd21dec0538"
           }
         ],
         "Obrisan": false,
         "PutanjeSlika": [
           "smestaji/primavera1.jpg",
           "smestaji/primavera2.jpg"
-        ]
+        ],
+        "Id": "60da718b-a181-4331-91d1-26dcbfb3cd9b"
       },
       {
         "TipSmestaja": "HOTEL",
@@ -769,7 +786,7 @@
             "Cena": 1100.0,
             "Obrisana": false,
             "Zauzeta": false,
-            "IdJedinice": "16101d87-e7b1-49a5-8f52-d20d2f643862"
+            "IdJedinice": "9a1b2c3d-4e5f-6789-abcd-1234567890ab"
           },
           {
             "BrojGostiju": 3,
@@ -777,7 +794,7 @@
             "Cena": 1400.0,
             "Obrisana": false,
             "Zauzeta": false,
-            "IdJedinice": "467ad793-e236-4b78-9919-b4a63f081dec"
+            "IdJedinice": "1a2b3c4d-5e6f-7890-abcd-0987654321fe"
           }
         ],
         "Obrisan": false,
@@ -786,49 +803,11 @@
           "smestaji/tango2.jpg",
           "smestaji/tango3.jpg",
           "smestaji/tango4.jpg"
-        ]
+        ],
+        "Id": "6c1761f2-f0c8-4c13-b0c8-b459ce43d314"
       }
     ],
     "Obrisan": false,
     "Id": 12
-  },
-  {
-    "Naziv": "proba",
-    "TipAranzmana": "NOCENJE_SA_DORUCKOM",
-    "TipPrevoza": "AUTOBUS",
-    "Lokacija": "Rio de Žaneiro, Brazil",
-    "DatumPocetka": "02/09/2026",
-    "DatumZavrsetka": "04/09/2026",
-    "MaxBrojPutnika": 38,
-    "Opis": "ddddddddddd",
-    "Program": "fffffffffffff",
-    "PutanjaPostera": "images/5fb5c4d7d42aac80e275faf12ebc6e42.jpg",
-    "Smestaji": [
-      {
-        "TipSmestaja": "MOTEL",
-        "Naziv": "proba",
-        "BrojZvezdica": 1,
-        "Bazen": true,
-        "SpaCentar": true,
-        "PrilagodjenoZaInv": true,
-        "WiFi": true,
-        "ListaSmestJedinica": [
-          {
-            "BrojGostiju": 1,
-            "KucniLjubimci": true,
-            "Cena": 1200.0,
-            "Obrisana": false,
-            "Zauzeta": false,
-            "IdJedinice": "364cfa45-5db6-4b06-a338-8974f5ff872a"
-          }
-        ],
-        "Obrisan": false,
-        "PutanjeSlika": [
-          "smestaji/9d7e8233-f2a9-4a91-8b63-e17ec6feb36b5fb5c4d7d42aac80e275faf12ebc6e42.jpg"
-        ]
-      }
-    ],
-    "Obrisan": true,
-    "Id": 1145782761
   }
 ]

@@ -3,40 +3,118 @@
     "IDTuriste": "marija322",
     "Smestaj": {
       "TipSmestaja": "HOTEL",
-      "Naziv": "Hotel Tango",
+      "Naziv": "Hotel Primavera",
       "BrojZvezdica": 4,
       "Bazen": true,
-      "SpaCentar": false,
+      "SpaCentar": true,
+      "PrilagodjenoZaInv": true,
+      "WiFi": true,
+      "ListaSmestJedinica": [
+        {
+          "BrojGostiju": 1,
+          "KucniLjubimci": true,
+          "Cena": 2000.0,
+          "Obrisana": false,
+          "Zauzeta": false,
+          "IdJedinice": "f47ac10b-58cc-4372-a567-0e02b2c3d479"
+        },
+        {
+          "BrojGostiju": 2,
+          "KucniLjubimci": false,
+          "Cena": 2400.0,
+          "Obrisana": false,
+          "Zauzeta": false,
+          "IdJedinice": "c56a4180-65aa-42ec-a945-5fd21dec0538"
+        }
+      ],
+      "Obrisan": false,
+      "PutanjeSlika": [
+        "smestaji/primavera1.jpg",
+        "smestaji/primavera2.jpg"
+      ],
+      "Id": "60da718b-a181-4331-91d1-26dcbfb3cd9b"
+    },
+    "Tekst": "Putovanje za pamćenje! Sve preporuke!",
+    "Ocena": 5,
+    "StatusKomentara": "ODOBREN"
+  },
+  {
+    "IDTuriste": "anonimus32",
+    "Smestaj": {
+      "TipSmestaja": "HOTEL",
+      "Naziv": "Hotel Primavera",
+      "BrojZvezdica": 4,
+      "Bazen": true,
+      "SpaCentar": true,
+      "PrilagodjenoZaInv": true,
+      "WiFi": true,
+      "ListaSmestJedinica": [
+        {
+          "BrojGostiju": 1,
+          "KucniLjubimci": true,
+          "Cena": 2000.0,
+          "Obrisana": false,
+          "Zauzeta": false,
+          "IdJedinice": "f47ac10b-58cc-4372-a567-0e02b2c3d479"
+        },
+        {
+          "BrojGostiju": 2,
+          "KucniLjubimci": false,
+          "Cena": 2400.0,
+          "Obrisana": false,
+          "Zauzeta": false,
+          "IdJedinice": "c56a4180-65aa-42ec-a945-5fd21dec0538"
+        }
+      ],
+      "Obrisan": false,
+      "PutanjeSlika": [
+        "smestaji/primavera1.jpg",
+        "smestaji/primavera2.jpg"
+      ],
+      "Id": "60da718b-a181-4331-91d1-26dcbfb3cd9b"
+    },
+    "Tekst": "Sve je lepše izgledalo na slikama, ali nije bilo loše.",
+    "Ocena": 3,
+    "StatusKomentara": "NEPREGLEDAN"
+  },
+  {
+    "IDTuriste": "anonimus32",
+    "Smestaj": {
+      "TipSmestaja": "HOTEL",
+      "Naziv": "Hotel Lumière",
+      "BrojZvezdica": 5,
+      "Bazen": true,
+      "SpaCentar": true,
       "PrilagodjenoZaInv": true,
       "WiFi": true,
       "ListaSmestJedinica": [
         {
           "BrojGostiju": 2,
           "KucniLjubimci": false,
-          "Cena": 1100.0,
+          "Cena": 950.0,
           "Obrisana": false,
-          "Zauzeta": false,
-          "IdJedinice": "16101d87-e7b1-49a5-8f52-d20d2f643862"
+          "Zauzeta": true,
+          "IdJedinice": "a699dcef-3f08-4de4-8e68-9a1d5cd98982"
         },
         {
-          "BrojGostiju": 3,
+          "BrojGostiju": 4,
           "KucniLjubimci": true,
-          "Cena": 1400.0,
+          "Cena": 1200.0,
           "Obrisana": false,
-          "Zauzeta": false,
-          "IdJedinice": "467ad793-e236-4b78-9919-b4a63f081dec"
+          "Zauzeta": true,
+          "IdJedinice": "42eb2c8d-8c1f-4f5e-bebc-ef5240c97fc8"
         }
       ],
       "Obrisan": false,
       "PutanjeSlika": [
-        "smestaji/tango1.jpg",
-        "smestaji/tango2.jpg",
-        "smestaji/tango3.jpg",
-        "smestaji/tango4.jpg"
-      ]
+        "smestaji/lumiere1.jpg",
+        "smestaji/lumiere2.jpg",
+        "smestaji/lumiere3.jpg"
+      ],
+      "Id": "9221b83c-d6bc-4caf-a4ca-79a81faf52c1"
     },
-    "Tekst": "Putovanje za pamćenje! Sve preporuke!",
-    "Ocena": 5,
-    "StatusKomentara": "ODOBREN"
+    "Tekst": "Organizacija nije bila najbolja, ali je Pariz prelep grad.",
+    "Ocena": 4,
+    "StatusKomentara": "NEPREGLEDAN"
   }
 ]

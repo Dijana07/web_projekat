@@ -7,10 +7,8 @@ namespace Projekat.Models
 {
     public class Rezervacija
     {
-        [Required(AllowEmptyStrings = false, ErrorMessage = "ID rezervacije nije dobro unet.")]
         public Guid IDRezervacije { get; set; }
 
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Korisnicko ime turiste nije dobro unet0.")]
         public string KITuriste { get; set; }
 
         public Status Status { get; set; } = Status.AKTIVNA;

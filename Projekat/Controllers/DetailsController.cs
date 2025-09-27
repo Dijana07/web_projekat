@@ -9,7 +9,7 @@ namespace Projekat.Controllers
 {
     public class DetailsController : Controller
     {
-        // GET: Details
+        [HttpGet]
         public ActionResult Index(int id)
         {
             List<Aranzman> aranzmani = BazaPodataka.Aranzmani;
@@ -24,7 +24,7 @@ namespace Projekat.Controllers
             return View("Details", aranzman);
         }
 
-        // GET: Details/FilterSmestaja
+        [HttpGet]
         public ActionResult FilterSmestaja(string NazivSmestaja, string TipSmestaja, string Bazen, string Spa, string WiFi, string Prilagodjeno, string SortiranjeSmestaja, string DonjaGranica, string GornjaGranica, string MinCena, string MaxCena, string KucniLjubimci, string SortiranjeJedinica, int id)
         {
             List<Aranzman> aranzmani = BazaPodataka.Aranzmani;

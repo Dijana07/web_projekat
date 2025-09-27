@@ -482,4 +482,31 @@
 
 .comment-view-details-edit {
     grid-template-columns: 3fr 1fr 5fr 1fr 1fr;
+    margin-bottom: 5px;
+    width: 100%;
+}
+
+.center-container
+{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.error-message {
+    border-radius: 10px;
+    border-color: darkred;
+    border-style: solid;
+    border-width: thin;
+    background-color: #8b000063;
+    color: darkred;
+    padding: 10px;
+    height: fit-content;
+    width: fit-content;
+    text-align:center;
+}
+
+.error-message h2 
+{
+    font-size: 25px;
 }

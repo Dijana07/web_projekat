@@ -12,31 +12,23 @@ namespace Projekat.Models
 {
     public class Aranzman
     {
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Naziv aranzmana nije dobro unet.")]
         public string Naziv { get; set; }
         public TipAranzmana TipAranzmana { get; set; }
 
         public TipPrevoza TipPrevoza { get; set; }
 
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Lokacija aranzmana nije dobro uneta.")]
         public string Lokacija { get; set; }
 
-        [Required(ErrorMessage = "Datum pocetka aranzmana nije dobro unet.")]
         public DateTime DatumPocetka { get; set; }
 
-        [Required(ErrorMessage = "Datum zavrsetka aranzmana nije dobro unet.")]
         public DateTime DatumZavrsetka { get; set; }
 
-        [Required(ErrorMessage = "Maksimalan broj putnika nije dobro unet.")]
         public int? MaxBrojPutnika { get; set; }
 
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Opis aranzmana nije dobro unet.")]
         public string Opis { get; set; }
 
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Program aranzmana nije dobro unet.")]
         public string Program { get; set; }
 
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Putanja slike aranzmana nije dobro uneta.")]
         public string PutanjaPostera { get; set; }
 
         public List<Smestaj> Smestaji { get; set; } = new List<Smestaj>();

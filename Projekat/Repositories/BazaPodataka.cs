@@ -80,11 +80,16 @@ namespace Projekat.Repositories
             var korisnik = UlogovaniKorisnik;
             var smestaji = korisnik.Aranzmani.SelectMany(a => a.Smestaji).ToList();
 
-            var komentariZaMenadzera = Komentari.Where(k => smestaji.Any(s =>
-                s.Naziv == k.Smestaj.Naziv && s.BrojZvezdica == k.Smestaj.BrojZvezdica &&
-                s.TipSmestaja == k.Smestaj.TipSmestaja)).ToList();
+            List<Komentar> komentari = new List<Komentar>();
+            foreach (var kom in Komentari)
+            {
+                if (smestaji.Any(a => a.Id == kom.Smestaj.Id))
+                {
+                    komentari.Add(kom);
+                }
+            }
 
-            return komentariZaMenadzera;
+            return komentari;
         }
 
         public static List<Rezervacija> RezervacijeZaMenadzera()

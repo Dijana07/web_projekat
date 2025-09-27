@@ -6,11 +6,9 @@ namespace Projekat.Models
 {
     public class SmestajnaJedinica
     {
-        [Required(ErrorMessage = "Broj gostiju nije dobro unet.")]
         public int? BrojGostiju { get; set; }
         public bool KucniLjubimci { get; set; }
 
-        [Required(ErrorMessage = "Cena nije dobro uneta.")]
         public decimal? Cena { get; set; }
 
         public bool Obrisana { get; set; }

@@ -7,34 +7,82 @@
 <main>
     @if (komentari != null && komentari.Count > 0)
     {
-        <h1> Svi korisnici: </h1>
-
-        <table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
-            <thead style="background-color: #2e5bc7; color: white;">
-                <tr>
-                    <th>Korisničko ime</th>
-                    <th>Naziv smeštaja</th>
-                    <th>Tekst</th>
-                    <th>Ocena</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var k in komentari)
+        <h1> Svi komentari: </h1>
+        <div class="comment-view">
+            @foreach (var kom in komentari)
+            {
+                if (kom.StatusKomentara == StatusKomentara.NEPREGLEDAN)
                 {
-                    <tr>
-                        <td>@k.IDTuriste</td>
-                        <td>@k.Smestaj.Naziv</td>
-                        <td>@k.Tekst</td>
-                        <td>@k.Ocena</td>
-                        <td>@k.StatusKomentara</td>
-                    </tr>
+                    <div class="comment-view-details comment-view-details-edit">
+                        <h5>Komentar korisnika: @kom.IDTuriste</h5>
+                        <h5>Ocena: @kom.Ocena</h5>
+                        <p>@kom.Tekst</p>
+                        <button onclick="ApproveComment('@kom.IDTuriste', '@kom.Smestaj.Id')" style="margin-right: 10px">Odobri</button>
+                        <button onclick="RejectComment('@kom.IDTuriste', '@kom.Smestaj.Id')">Odbij</button>
+                    </div>
                 }
-            </tbody>
-        </table>
+                if (kom.StatusKomentara == StatusKomentara.ODOBREN)
+                {
+                    <div class="comment-view-details" style="background-color: rgb(0 255 33 / 0.25)">
+                        <h5>Komentar korisnika: @kom.IDTuriste</h5>
+                        <h5>Ocena: @kom.Ocena</h5>
+                        <p>@kom.Tekst</p>
+                    </div>
+                }
+                if (kom.StatusKomentara == StatusKomentara.ODBIJEN)
+                {
+                    <div class="comment-view-details" style="background-color: rgb(128 128 128 / 0.71)">
+                        <h5>Komentar korisnika: @kom.IDTuriste</h5>
+                        <h5>Ocena: @kom.Ocena</h5>
+                        <p>@kom.Tekst</p>
+                    </div>
+                }
+            }
+        </div>
     }
     else
     {
         <p>Trenutno nema komentara za Vaše aranžmane.</p>
     }
 </main>
+
+<script>
+    function ApproveComment(idTuriste, smestajId) {
+        $.ajax({
+            url: '/User/ApproveComment/' + idTuriste + '/' + smestajId,
+            method: 'PUT',
+            success: function (response) {
+                if (response.success) {
+                    alert(response.message);
+                    // Osveži stranicu da prikaže promene
+                    window.location.reload();
+                } else {
+                    alert(response.message);
+                }
+            },
+            error: function () {
+                alert("Došlo je do greške prilikom odobravanja komentara.");
+            }
+        });
+    }
+
+    // Funkcija za odbijanje komentara
+    function RejectComment(idTuriste, smestajId) {
+        $.ajax({
+            url: '/User/RejectComment/' + idTuriste + '/' + smestajId,
+            method: 'PUT', // Promenjeno u PUT
+            success: function (response) {
+                if (response.success) {
+                    alert(response.message);
+                    // Osveži stranicu da prikaže promene
+                    window.location.reload();
+                } else {
+                    alert(response.message);
+                }
+            },
+            error: function () {
+                alert("Došlo je do greške prilikom odbijanja komentara.");
+            }
+        });
+    }
+</script>

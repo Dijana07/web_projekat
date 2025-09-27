@@ -188,7 +188,7 @@
                 }
                 <div class="comment-view">
                     @{ 
-                        var komentari = sviKomentari.Where(a => (a.Smestaj.Naziv == s.Naziv) && (a.StatusKomentara == StatusKomentara.ODOBREN) );
+                        var komentari = sviKomentari.Where(a => (a.Smestaj.Id == s.Id) && (a.StatusKomentara == StatusKomentara.ODOBREN) );
                         foreach (var kom in komentari)
                         {
                             <div class="comment-view-details">
