@@ -7,9 +7,10 @@ using System.Web.Mvc;
 
 namespace Projekat.Controllers
 {
+    // Kontroler koji je zaduzen za filtriranje svih aranzmana u sistemu
     public class SearchController : Controller
     {
-        // GET: Search
+        // Prikazuje sve aranzmane
         public ActionResult Index()
         {
             List<Aranzman> aranzmani = BazaPodataka.Aranzmani;
@@ -18,7 +19,7 @@ namespace Projekat.Controllers
             return View("Search");
         }
 
-        // GET: Search/Filter
+        // Filtrira i sortira aranzmane 
         public ActionResult Filter(DateTime? DatumPocetkaMin, DateTime? DatumPocetkaMax,
             DateTime? DatumZavrsetkaMin, DateTime? DatumZavrsetkaMax,
             string TipPrevoza, string TipAranzmana, string Naziv, string Sortiranje)
@@ -52,7 +53,7 @@ namespace Projekat.Controllers
             }
 
             if (!string.IsNullOrEmpty(Naziv))
-                rezultat = rezultat.Where(a => a.Lokacija.ToLower().Contains(Naziv.ToLower()));
+                rezultat = rezultat.Where(a => a.Naziv.ToLower().Contains(Naziv.ToLower()));
 
             switch (Sortiranje)
             {

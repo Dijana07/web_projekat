@@ -43,7 +43,7 @@
                     <option value="NAJAM_APARTMANA" @(Request["TipAranzmana"] == "NAJAM_APARTMANA" ? "selected" : "")>Najam apartmana</option>
                 </select>
 
-                <input type="text" name="Naziv" placeholder="Naziv lokacije" value="@(Request["Naziv"] ?? "")"/>
+                <input type="text" name="Naziv" placeholder="Naziv aranžmana" value="@(Request["Naziv"] ?? "")"/>
             </div>
             <button type="submit"> Pretražite </button>
         </div>
@@ -75,7 +75,7 @@
                 if (a.DatumPocetka > DateTime.Now) { 
                     <section class="scroll-item">
                         <a href="@Url.Action("Index", "Details", new { id = a.Id })">
-                            <h4>@a.Lokacija</h4>
+                            <h4>@a.Naziv</h4>
                             <img src="~/Content/@a.PutanjaPostera" alt="@a.Lokacija" />
                             <h5>Cena već od: @a.MinCena €</h5>
                             <p> Od @a.DatumPocetka.ToString("dd/MM/yyyy") do @a.DatumZavrsetka.ToString("dd/MM/yyyy")</p>

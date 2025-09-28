@@ -313,22 +313,18 @@
     }
 
     function cancelReservation(idRezerv) {
-        // Prikazuje dijalog za potvrdu otkazivanja
         if (confirm('Da li ste sigurni da želite da otkažete ovu rezervaciju?')) {
-            // Ako je korisnik potvrdio, šaljemo PUT zahtev
             fetch('@Url.Action("Cancel", "User")', {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json'
                 },
-                // Šaljemo ID rezervacije u telu zahteva
                 body: JSON.stringify({ IdRezerv: idRezerv })
             })
             .then(response => response.json())
             .then(data => {
                 if (data.success) {
                     alert(data.message);
-                    // Osvežite stranicu nakon uspešnog otkazivanja
                     window.location.reload();
                 } else {
                     alert(data.message);

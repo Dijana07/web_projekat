@@ -7,8 +7,12 @@ using System.Web.Mvc;
 
 namespace Projekat.Controllers
 {
+
+    //Kontroler koji sluzi za detaljan prikaz aranzmana, kao i za njegovu rezervaciju       
+
     public class DetailsController : Controller
     {
+        // Vraca detaljan prikaz aranzmana sa ID-em {id}
         [HttpGet]
         public ActionResult Index(int id)
         {
@@ -24,6 +28,8 @@ namespace Projekat.Controllers
             return View("Details", aranzman);
         }
 
+        // Filtrira smestaje u zavisnosti od unesenih parametara, ali i smestajnih jedinica u okviru tih smestaja
+        // takodje, koristi se i za sortiranje smestaja, i smestajnih jedinica
         [HttpGet]
         public ActionResult FilterSmestaja(string NazivSmestaja, string TipSmestaja, string Bazen, string Spa, string WiFi, string Prilagodjeno, string SortiranjeSmestaja, string DonjaGranica, string GornjaGranica, string MinCena, string MaxCena, string KucniLjubimci, string SortiranjeJedinica, int id)
         {

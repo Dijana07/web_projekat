@@ -248,13 +248,16 @@
 
 <script>
     document.addEventListener("DOMContentLoaded", function () {
+        // za prikaz poruke ako se uspesno rezervise nesto
         var successMessage = '@TempData["SuccessMessage"]';
         if (successMessage && successMessage !== '') {
             alert(successMessage);
         }
 
+        // ako se klikne dugme Rezervisi
         document.querySelectorAll(".rezervisi-dugme").forEach(btn => {
             btn.addEventListener("click", function () {
+                // ukoliko korisnik nije prijavljen, preusmerava se na stranicu za prijavu
                 var ulogovani = @(Projekat.Repositories.BazaPodataka.UlogovaniKorisnik != null ? "true" : "false");
                 if (!ulogovani)
                 {
@@ -263,6 +266,8 @@
                     window.location.href = '@Url.Action("LoginForm", "User")?returnUrl=' + encodeURIComponent(returnUrl);
                 }
 
+                // u suprotnom, se forma za rezervaciju automatski popunjava podacima korisnika
+                // + podacima o izabranoj smestajnoj jedinici
                 let smestaj = this.getAttribute("data-smestaj");
                 let cena = this.getAttribute("data-cena");
                 let id = this.getAttribute("data-id-jedinice");

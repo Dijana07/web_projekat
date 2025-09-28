@@ -133,7 +133,6 @@
 
 <script>
     document.addEventListener('DOMContentLoaded', () => {
-
         const posterImageInput = document.getElementById('image-upload');
         const posterImageElement = document.getElementById('poster-image');
 
@@ -150,6 +149,8 @@
             });
         }
 
+        // ako se klikne na dugme Dodaj 
+        // pojavljuje se jos jedna forma za unos nove sobe (smestajne jedinice)
         const roomUnitsContainer = document.getElementById('room-units-container');
         if (roomUnitsContainer) {
             roomUnitsContainer.addEventListener('click', (e) => {
@@ -170,6 +171,9 @@
                     roomUnitsContainer.appendChild(newRoomUnit);
                 }
 
+                // a ako se klikne na dugme Obrisi
+                // postavlja se ogranicenje da mora da postoji bar 1 soba
+                // tj da ne mozemo da izbrisemo formu za unos nove sobe
                 if (e.target.classList.contains('delete-room-btn')) {
                     const roomUnit = e.target.closest('.room-unit');
                     if (roomUnit && roomUnitsContainer.children.length > 1) {
@@ -187,6 +191,7 @@
 
         if (!galleryImageInput || !imagePreviewContainer) return;
 
+        // dodaju se slike i odmah prikazuju
         function addPreviewImage(file) {
             const reader = new FileReader();
             reader.onload = (event) => {

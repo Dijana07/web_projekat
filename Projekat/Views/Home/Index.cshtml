@@ -18,7 +18,7 @@
         {
             <section class="scroll-item">
                 <a href="@Url.Action("Index", "Details", new { id = a.Id })">
-                    <h4>@a.Lokacija</h4>
+                    <h4>@a.Naziv</h4>
                     <img src="~/Content/@a.PutanjaPostera" alt="@a.Lokacija" />
                     <h5> Cena već od: @a.MinCena € </h5>
                     <p> Od @a.DatumPocetka.ToString("dd/MM/yyyy") do @a.DatumZavrsetka.ToString("dd/MM/yyyy")</p>

@@ -58,7 +58,6 @@
             success: function (response) {
                 if (response.success) {
                     alert(response.message);
-                    // Osveži stranicu da prikaže promene
                     window.location.reload();
                 } else {
                     alert(response.message);
@@ -70,15 +69,13 @@
         });
     }
 
-    // Funkcija za odbijanje komentara
     function RejectComment(idTuriste, smestajId) {
         $.ajax({
             url: '/User/RejectComment/' + idTuriste + '/' + smestajId,
-            method: 'PUT', // Promenjeno u PUT
+            method: 'PUT', 
             success: function (response) {
                 if (response.success) {
                     alert(response.message);
-                    // Osveži stranicu da prikaže promene
                     window.location.reload();
                 } else {
                     alert(response.message);

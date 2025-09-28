@@ -11,14 +11,23 @@ using RouteAttribute = System.Web.Http.RouteAttribute;
 
 namespace Projekat.Controllers
 {
+    // Kontroler koji je zaduzen za sve akcije vezane za korisnika
+    // rezervacija, izmena profila, prijava, registracija, dodavanje novog menadzera (od strane admina)...
+    // kada kod se napravi neka izmena, azuriraju se dve kolekcije u 'bazi'
+    // Aranzmani su svi aranzmani u sistemu, svih menadzera, i sa SacuvajAranzmane() se cuvaju promene u aranzmani.json fajlu
+    // SacuvajKorisnike() se koristi da bi se sacuvale promene i za trenutno prijavljenog korisnika, kako bi bile odmah vidljive i
+    // promene se cuvaju u korisnici.json fajlu
     public class UserController : Controller
     {
         #region GET metode
+
+        // Prikazuje stranicu sa podacima za korisnika
         public ActionResult Index()
         {
             return View("User");
         }
 
+        // Prikauje stranicu za prijavljivanje, ako je korisnik vec prijavljen, preusmerava na pocetnu stranicu
         public ActionResult LoginForm(string returnUrl)
         {
             if (BazaPodataka.UlogovaniKorisnik != null)
@@ -29,6 +38,7 @@ namespace Projekat.Controllers
             return View("Login", new { });
         }
 
+        // Prikazuje rezervacije za korisnika, ako je prijavljen
         public ActionResult Reservations()
         {
             if (BazaPodataka.UlogovaniKorisnik == null)
@@ -41,6 +51,7 @@ namespace Projekat.Controllers
             return View();
         }
 
+        // Prikazuje stranicu za registraciju, ako je korisnik vec prijavljen, preusmerava ga na pocetnu stranicu
         public ActionResult RegisterForm(string returnUrl)
         {
             if (BazaPodataka.UlogovaniKorisnik != null)
@@ -51,7 +62,7 @@ namespace Projekat.Controllers
             return View("Registration");
         }
 
-
+        // Metoda za pretragu rezervacija
         public ActionResult FilterRezervacija(string NazivAranzmana, string SortiranjeRezervacija, string IdRez, string Status)
         {
             if (BazaPodataka.UlogovaniKorisnik == null)
@@ -87,12 +98,14 @@ namespace Projekat.Controllers
             return View("Reservations");
         }
 
+        // MEtoda za odjavljivanje
         public ActionResult Logout()
         {
             BazaPodataka.UlogovaniKorisnik = null;
             return RedirectToAction("Index", "Home");
         }
 
+        // Metoda koja prikazuje stranicu za pregled svih korisnika u sistemu
         public ActionResult AllUsers()
         {
             if (BazaPodataka.UlogovaniKorisnik == null)
@@ -109,6 +122,7 @@ namespace Projekat.Controllers
             return View();
         }
 
+        // Metoda koja prikazuje stranicu za pregled svih komentara za prijavljenog menadzera
         public ActionResult AllComments()
         {
             if (BazaPodataka.UlogovaniKorisnik == null)
@@ -124,6 +138,7 @@ namespace Projekat.Controllers
             return View();
         }
 
+        // Metoda koja prikazuje stranicu za pregled svih rezervacija za prijavljenog menadzera
         public ActionResult AllReservations()
         {
             if (BazaPodataka.UlogovaniKorisnik == null)
@@ -139,6 +154,7 @@ namespace Projekat.Controllers
             return View();
         }
 
+        // Metoda za pretragu korisnika na stranici za prikaz svih korisnika
         public ActionResult FilterUsers(string Ime, string Prezime, string Uloga)
         {
             if (BazaPodataka.UlogovaniKorisnik == null)
@@ -173,6 +189,7 @@ namespace Projekat.Controllers
             return View("AllUsers");
         }
 
+        // Prikazuje stranicu za dodavanje novog menadzera od strane administratora
         public ActionResult AddManagerForm()
         {
             if (BazaPodataka.UlogovaniKorisnik == null)
@@ -192,6 +209,7 @@ namespace Projekat.Controllers
 
         #region POST metode
 
+        // Metoda koja pravi rezervaciju za ulogovanog korisnika
         [HttpPost]
         public ActionResult Reserve(int id)
         {
@@ -225,6 +243,7 @@ namespace Projekat.Controllers
             return RedirectToAction("Index", "Details", new { id = id });
         }
 
+        // Prijavljivanje
         [HttpPost]
         public ActionResult Login(string username, string password, string returnUrl)
         {
@@ -256,6 +275,7 @@ namespace Projekat.Controllers
             return View("Login");
         }
 
+        // Registracija
         [HttpPost]
         public ActionResult Register(string name, string surname, string email, DateTime dateOfBirth, string gender, string username, string password, string returnUrl)
         {
@@ -305,6 +325,7 @@ namespace Projekat.Controllers
             return RedirectToAction("Index", "Home");
         }
 
+        // Dodavanje komentara
         [HttpPost]
         public ActionResult AddComment(string TekstKomentara, string Ocena, string NazivSmestaja)
         {
@@ -332,6 +353,7 @@ namespace Projekat.Controllers
             return View("Reservations");
         }
 
+        // Dodavanje menadzera
         [HttpPost]
         public ActionResult AddManager(string name, string surname, string email, DateTime dateOfBirth, string gender, string username, string password)
         {
@@ -371,6 +393,7 @@ namespace Projekat.Controllers
 
         #region PUT metode
 
+        // Izmena korisnickih podataka
         [HttpPut] 
         [Route("User/EditUser")] 
         public ActionResult EditUser([FromBody] KorisnikDTO userData)
@@ -442,6 +465,7 @@ namespace Projekat.Controllers
             return Json(new { success = true, message = "Podaci su uspešno sačuvani." });
         }
 
+        // Otkazivanje rezervacije
         [HttpPut]
         public ActionResult Cancel(string IdRezerv)
         {
@@ -468,6 +492,7 @@ namespace Projekat.Controllers
             return Json(new { success = false, message = "Rezervacija nije pronađena." });
         }
 
+        // Odobravanje komentara
         [HttpPut]
         [Route("User/ApproveComment/{idTuriste}/{smestajId}")]
         public ActionResult ApproveComment(string idTuriste, Guid smestajId)
@@ -482,6 +507,7 @@ namespace Projekat.Controllers
             return Json(new { success = false, message = "Komentar nije pronađen." });
         }
 
+        // Odbijanje komentara
         [HttpPut]
         [Route("User/RejectComment/{idTuriste}/{smestajId}")]
         public ActionResult RejectComment(string idTuriste, Guid smestajId)

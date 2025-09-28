@@ -194,13 +194,13 @@
                             <p style="margin: 0;">Smeštajna jedinica</p>
                             <p style="margin: 0;">
                                 Cena:
-                                <input name="Cena" title="cena" type="text" placeholder="Cena" required/>
+                                <input name="Cena" title="cena" type="text" placeholder="Cena"/>
                             </p>
                             <p style="margin: 0;">
                                 Broj gostiju:
-                                <input type="number" min="1" max="10" required value="1" name="BrGostiju" title="BrGostiju" />
+                                <input type="number" min="1" max="10" value="1" name="BrGostiju" title="BrGostiju" />
                             </p>
-                            <select name="Ljubimci" title="Ljubimci" required>
+                            <select name="Ljubimci" title="Ljubimci">
                                 <option value="" disabled selected hidden>Kućni ljubimci</option>
                                 <option value="DA">Dozvoljeni</option>
                                 <option value="Ne">Nisu dozvoljeni</option>
@@ -352,7 +352,13 @@
 
 <script>
     document.addEventListener('DOMContentLoaded', () => {
+        // za prikazivanje poruka ako je uspesno izmenjen smestaj/smestajna jedinica
+        var successMessage = '@TempData["SuccessMessage"]';
+        if (successMessage && successMessage !== '') {
+            alert(successMessage);
+        } 
 
+        // za izmenu postera aranzmana
         const posterImageInput = document.getElementById('image-upload');
         const posterImageElement = document.getElementById('poster-image');
 
@@ -369,9 +375,12 @@
             });
         }
 
+        // za dodavanje novih soba
         const roomUnitsContainer = document.getElementById('room-units-container');
         if (roomUnitsContainer) {
             roomUnitsContainer.addEventListener('click', (e) => {
+                // ako se klikne na dugme Dodaj 
+                // onda se pojavljuje jos jedna forma za unos nove sobe
                 if (e.target.classList.contains('add-room-btn')) {
                     const roomUnit = e.target.closest('.room-unit');
                     const newRoomUnit = roomUnit.cloneNode(true);
@@ -389,6 +398,9 @@
                     roomUnitsContainer.appendChild(newRoomUnit);
                 }
 
+                // a ako se klikne na dugme Obrisi onda se brise nova (uneta) soba
+                // i stavlja se ogranicenje da broj soba mora biti > 0
+                // tj da ne mozemo da izbrisemo skroz formu za unos sobe
                 if (e.target.classList.contains('delete-room-btn')) {
                     const roomUnit = e.target.closest('.room-unit');
                     if (roomUnit && roomUnitsContainer.children.length > 1) {
@@ -400,6 +412,7 @@
             });
         }
 
+        // za prikaz slika smestaja
         const galleryImageInput = document.getElementById('image-input');
         const imagePreviewContainer = document.getElementById('image-preview-container');
         const maxImages = 5;
@@ -478,7 +491,7 @@
         }
 
         $.ajax({
-            url: '/Offer/DeleteOffer/' + id, // ruta do tvoje HttpDelete metode
+            url: '/Offer/DeleteOffer/' + id, 
             method: "DELETE",
             contentType: 'application/json',
             success: function (res) {
@@ -533,10 +546,10 @@
         }
 
         $.ajax({
-            url: '/Offer/DeleteRoom', // Promenjena putanja da bude jednostavna
+            url: '/Offer/DeleteRoom', 
             method: "DELETE",
             contentType: 'application/json',
-            data: JSON.stringify({ // Podaci se šalju u JSON formatu
+            data: JSON.stringify({ 
                 aranzmanId: aranzmanId,
                 jedinicaId: jedinicaId,
                 smestajNaziv: smestajNaziv
@@ -559,7 +572,7 @@
     }
 
     function AzurirajAranzman(id) {
-        // 1. Prikupi podatke iz forme za tekstualni deo
+        // prikupljaju se podaci iz forme
         var aranzmanData = {
             Id: id,
             Lokacija: document.querySelector('input[name="Lokacija"]').value,
@@ -572,11 +585,9 @@
             MaxBrojPutnika: parseInt(document.querySelector('input[name="MaxBrojPutnika"]').value),
         };
 
-        // 2. Pronađi fajl za sliku, ako postoji
         var fileInput = document.getElementById('image-upload');
         var file = fileInput.files[0];
 
-        // 3. Pošalji PUT zahtev za ažuriranje tekstualnih podataka
         $.ajax({
             url: '/Offer/UpdateOffer/' + id,
             method: 'PUT',
@@ -584,9 +595,8 @@
             data: JSON.stringify(aranzmanData),
             success: function (response) {
                 if (response.success) {
-                    // Ako je ažuriranje podataka uspelo, proveri da li je izabrana nova slika
+                    // ako je izabrana nova slika onda treba da je izmenimo
                     if (file) {
-                        // Pošalji POST zahtev za ažuriranje slike
                         var formData = new FormData();
                         formData.append('file', file);
 
@@ -594,12 +604,11 @@
                             url: '/Offer/UpdatePoster/' + id,
                             method: 'POST',
                             data: formData,
-                            processData: false, // Ne obrađuj podatke
-                            contentType: false, // Ne postavljaj Content-Type
+                            processData: false, 
+                            contentType: false, 
                             success: function (imgResponse) {
                                 if (imgResponse.success) {
                                     alert("Aranžman i slika su uspešno ažurirani!");
-                                    // Preusmeri na stranicu sa svim ponudama
                                     window.location.href = '/Offer/EditOffer/' + id;
                                 } else {
                                     alert("Podaci su ažurirani, ali slika nije: " + imgResponse.message);
@@ -611,7 +620,6 @@
                         });
                     } else {
                         alert("Aranžman je uspešno ažuriran!");
-                        // Preusmeri na stranicu sa svim ponudama ako nema nove slike
                         window.location.href = '/Offer/EditOffer/' + id;
                     }
                 } else {
@@ -623,21 +631,19 @@
                 console.error('Greška:', xhr.responseText);
             }
         });
-    }  
+    }
 
     function IzmeniSmestaj(aranzmanId, originalniNaziv) {
-        // Prikupite vrednosti iz forme
+        // prikupljamo podatke iz forme
         var naziv = $("#naziv").val();
         var tipSmestaja = $("#tipSmestaja").val();
         var brojZvezdica = parseInt($("#brojZvezdica").val());
 
-        // Checkbox-ovi
         var bazen = $("#bazen").is(":checked");
         var spaCentar = $("#spaCentar").is(":checked");
         var wifi = $("#wifi").is(":checked");
         var prilagodjenoZaInv = $("#prilagodjenoZaInv").is(":checked");
 
-        // Kreirajte DTO objekat
         var smestajData = {
             OriginalniNaziv: originalniNaziv,
             Naziv: naziv,
@@ -649,23 +655,20 @@
             PrilagodjenoZaInv: prilagodjenoZaInv
         };
 
-        // AJAX poziv
         $.ajax({
             url: '/Offer/EditAccomodation/' + aranzmanId,
             method: 'PUT',
-            contentType: 'application/json', // Slanje JSON formata
-            data: JSON.stringify(smestajData), // Pretvaranje objekta u JSON string
+            contentType: 'application/json', 
+            data: JSON.stringify(smestajData), 
             success: function (response) {
                 if (response.success) {
                     alert(response.message);
-                    // Osveži stranicu ili ažuriraj UI
                     window.location.reload();
                 } else {
                     alert(response.message);
                 }
             },
             error: function (xhr, status, error) {
-                // Detaljnija obrada greške
                 var errorMessage = xhr.status + ': ' + xhr.statusText;
                 alert('Došlo je do greške prilikom izmene smeštaja. Detalji: ' + errorMessage);
             }
@@ -673,17 +676,14 @@
     }
 
     function IzmeniSobu(aranzmanId, dugme) {
-        // Pronađite roditeljski element (div) koji sadrži sve inpute za tu sobu
         var sobaKontejner = $(dugme).closest('.soba-kontejner');
 
-        // Prikupite vrednosti iz input polja koristeći klase unutar tog kontejnera
         var jedinicaId = sobaKontejner.find(".jedinica-id").val();
         var smestajNaziv = sobaKontejner.find(".smestaj-naziv").val();
         var cena = parseFloat(sobaKontejner.find(".cena-input").val());
         var brojGostiju = parseInt(sobaKontejner.find(".broj-gostiju-input").val());
         var ljubimci = sobaKontejner.find(".ljubimci-input").is(":checked");
 
-        // Kreirajte DTO objekat
         var jedinicaData = {
             SmestajnaJedinicaId: jedinicaId,
             SmestajNaziv: smestajNaziv,
@@ -692,7 +692,6 @@
             Ljubimci: ljubimci
         };
 
-        // AJAX poziv (ovaj deo koda je ispravan)
         $.ajax({
             url: '/Offer/EditRoom/' + aranzmanId,
             method: 'PUT',

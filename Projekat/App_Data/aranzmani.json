@@ -127,6 +127,14 @@
             "Obrisana": false,
             "Zauzeta": false,
             "IdJedinice": "1276575b-7f48-4d97-9db6-24025490534c"
+          },
+          {
+            "BrojGostiju": 1,
+            "KucniLjubimci": false,
+            "Cena": 2000.0,
+            "Obrisana": true,
+            "Zauzeta": false,
+            "IdJedinice": "60ed48e3-208b-417c-9768-332a414d5a2f"
           }
         ],
         "Obrisan": false,
@@ -204,6 +212,28 @@
           "smestaji/tango4.jpg"
         ],
         "Id": "492c1304-9966-4922-85c5-83f0f050ab16"
+      },
+      {
+        "TipSmestaja": "HOTEL",
+        "Naziv": "proba",
+        "BrojZvezdica": 1,
+        "Bazen": true,
+        "SpaCentar": true,
+        "PrilagodjenoZaInv": true,
+        "WiFi": true,
+        "ListaSmestJedinica": [
+          {
+            "BrojGostiju": 1,
+            "KucniLjubimci": true,
+            "Cena": 1200.0,
+            "Obrisana": true,
+            "Zauzeta": false,
+            "IdJedinice": "2fdcbdf2-5648-451d-bcbc-2ac9fbea6764"
+          }
+        ],
+        "Obrisan": true,
+        "PutanjeSlika": [],
+        "Id": "e7bc4308-b7f4-4024-b856-31f31a9e0ff4"
       }
     ],
     "Obrisan": false,

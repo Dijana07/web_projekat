@@ -15,10 +15,19 @@ using RouteAttribute = System.Web.Http.RouteAttribute;
 
 namespace Projekat.Controllers
 {
+    // Kontorler koji je zaduzen za prikaz i izmenu aranzmana od strane menadzera
+    // prikazuje aranzman, i upravlja svim izmenama u okviru aranzmana
+    // (izmena/brisanje aranzmana, izmena/brisanje/dodavanje smestaja, izmena/brisanje/dodavanje smestajnih jedinica)
+
+    // kada kod se napravi neka izmena, azuriraju se dve kolekcije u 'bazi'
+    // Aranzmani su svi aranzmani u sistemu, svih menadzera, i sa SacuvajAranzmane() se cuvaju promene u aranzmani.json fajlu
+    // SacuvajKorisnike() se koristi da bi se sacuvale promene i za trenutno prijavljenog korisnika, kako bi bile odmah vidljive i
+    // promene se cuvaju u korisnici.json fajlu
     public class OfferController : Controller
     {
         #region GET metode
 
+        // Dobavlja sve aranzmane za konkretnog, ulogovanog menadzera
         [HttpGet]
         public ActionResult AllOffers()
         {
@@ -39,6 +48,8 @@ namespace Projekat.Controllers
             return View();
         }
 
+
+        // Filtrira i sortira aranzmane menadzera, na identican nacin kao i u obicnom prikazu svih aranzmana
         [HttpGet]
         public ActionResult FilterAranzmani(DateTime? DatumPocetkaMin, DateTime? DatumPocetkaMax,
             DateTime? DatumZavrsetkaMin, DateTime? DatumZavrsetkaMax,
@@ -72,7 +83,7 @@ namespace Projekat.Controllers
             }
 
             if (!string.IsNullOrEmpty(Naziv))
-                rezultat = rezultat.Where(a => a.Lokacija.ToLower().Contains(Naziv.ToLower()));
+                rezultat = rezultat.Where(a => a.Naziv.ToLower().Contains(Naziv.ToLower()));
 
             switch (Sortiranje)
             {
@@ -90,6 +101,7 @@ namespace Projekat.Controllers
             return View("AllOffers");
         }
 
+        // Filtrira i sortira smestaje i smestajne jedinice konkretnog aranzmana koji se menja
         [HttpGet]
         public ActionResult FilterSmestajaEdit(string NazivSmestaja, string TipSmestaja, string Bazen, string Spa, string WiFi, string Prilagodjeno, string SortiranjeSmestaja, string DonjaGranica, string GornjaGranica, string MinCena, string MaxCena, string KucniLjubimci, string SortiranjeJedinica, int id)
         {
@@ -389,6 +401,8 @@ namespace Projekat.Controllers
             return View("EditOffer", aranzman);
         }
 
+
+        // Prikazuje stranicu za izmenu aranzmana sa ID-em {id}
         [HttpGet]
         public ActionResult EditOffer(int id)
         {
@@ -415,6 +429,7 @@ namespace Projekat.Controllers
             return View("EditOffer", aranzman);
         }
 
+        // Prikazuje stranicu za dodavanje novog aranzmana
         public ActionResult AddOfferForm()
         {
             if (BazaPodataka.UlogovaniKorisnik == null)
@@ -434,6 +449,7 @@ namespace Projekat.Controllers
 
         #region POST metode
 
+        // Metoda koja dodaje novi smestaj
         [HttpPost]
         public ActionResult AddAccomodation(string Naziv, string Tip, int? Zvezdice, string Bazen, string SpaCentar,
             string WiFi, string Prilagodjeno, List<decimal> Cena, List<int> BrGostiju, List<string> Ljubimci, List<HttpPostedFileBase> AccomodationImages, int id)
@@ -529,9 +545,12 @@ namespace Projekat.Controllers
                 BazaPodataka.SacuvajAranzmane();
             }
 
+            TempData["SuccessMessage"] = "Uspešno ste dodali novi smeštaj.";
             return RedirectToAction("EditOffer", aranzman);
         }
 
+
+        // Metoda koja dodaje novu smestajnu jednicu (sobu) za neki smestaj
         [HttpPost]
         public ActionResult AddNewRoom(int id, string smNaziv, List<SmestajnaJedinica> smestajneJedinice)
         {
@@ -594,13 +613,14 @@ namespace Projekat.Controllers
                 }
             }
 
-
+            TempData["SuccessMessage"] = "Uspešno ste dodali novu smeštajnu jedinicu.";
             BazaPodataka.SacuvajAranzmane();
             BazaPodataka.SacuvajKorisnike();
 
             return RedirectToAction("EditOffer", aranzman1);
         }
       
+        // MEtoda koja dodaje novi aranzman
         [HttpPost]
         public ActionResult AddOffer(string Lokacija, DateTime DatumPocetka, DateTime DatumZavrsetka, string Opis,
                                     string Program, TipPrevoza TipPrevoza, TipAranzmana TipAranzmana, int MaxBrojPutnika,
@@ -718,6 +738,7 @@ namespace Projekat.Controllers
             return RedirectToAction("AllOffers", "Offer");
         }
 
+        // MEtoda koja menja sliku aranzmana
         [HttpPost]
         [Route("Offer/UpdatePoster/{id}")]
         public ActionResult UpdatePoster(int id, HttpPostedFileBase file)
@@ -779,6 +800,7 @@ namespace Projekat.Controllers
 
         #region DELETE metode
 
+        // MEtoda koja brise aranzman ako nema nijednu aktivnu rezervaciju
         [HttpDelete]
         [Route("Offer/DeleteOffer/{id}")]
         public ActionResult DeleteOffer(int id)
@@ -825,6 +847,7 @@ namespace Projekat.Controllers
             return Json(new { success = true });
         }
 
+        // Metoda koja brise smestaj ako nema nijednu aktivnu rezervaciju
         [HttpDelete]
         [Route("Offer/DeleteAccomodation")]
         public ActionResult DeleteAccomodation([FromBody] SmestajRequest request)
@@ -854,7 +877,9 @@ namespace Projekat.Controllers
        
             foreach (var rezervacija in BazaPodataka.RezervacijeZaMenadzera())
             {
-                if (rezervacija.Aranzman.Smestaji.FirstOrDefault(s => s.Id == request.idSmestaja) != null && rezervacija.Status == Status.AKTIVNA)
+                var sm = rezervacija.Aranzman.Smestaji.FirstOrDefault(s => s.Id == request.idSmestaja);
+                if (sm != null && sm.ListaSmestJedinica.FirstOrDefault(s => s.IdJedinice == rezervacija.SmestajnaJedinica.IdJedinice) != null 
+                        && rezervacija.Status == Status.AKTIVNA)
                 {
                     return Json(new { success = false, message = "Ne možete izbrisati smeštaj za koji postoje rezervacije." });
                 }
@@ -890,6 +915,8 @@ namespace Projekat.Controllers
             return Json(new { success = true });
         }
 
+        // MEtoda koja brise sobu, ne proverava se da li je zauzeta
+        // zato sto se za zauzete sobe ne prikazuje dugme Obrisi koje je povezano sa ovom metodom
         [HttpDelete]
         [Route("Offer/DeleteRoom")]
         public ActionResult DeleteRoom([FromBody] DeleteRoomRequest request)
@@ -953,6 +980,7 @@ namespace Projekat.Controllers
 
         #region PUT metode
 
+        // Metoda za izmenu aranzmana
         [HttpPut]
         [Route("Offer/UpdateOffer/{id}")]
         public ActionResult UpdateOffer(int id, [FromBody] Aranzman model)
@@ -1011,6 +1039,7 @@ namespace Projekat.Controllers
             return Json(new { success = true, message = "Aranžman je uspešno ažuriran." });
         }
 
+        // MEtoda za izmenu smestaja
         [HttpPut]
         [Route("Offer/EditAccomodation/{id}")]
         public ActionResult EditAccomodation(int id, [FromBody] SmestajDTO smestajData)
@@ -1074,6 +1103,7 @@ namespace Projekat.Controllers
             return Json(new { success = true, message = "Smeštaj je uspešno izmenjen." });
         }
 
+        // Metoda za izmenu sobe tj. smestajne jedinice
         [HttpPut]
         [Route("Offer/EditRoom/{id}")]
         public ActionResult EditRoom(int id, [FromBody] SmestajnaJedinicaDTO jedinicaData)
@@ -1152,6 +1182,8 @@ namespace Projekat.Controllers
         #endregion
     }
 
+    // Ovo su pomocne strukture koje se koriste za prenosenje informacija sa fronta na back
+    // male su, zato nisu izdvojene u posebne klase kao ostali DTOs
     #region Requests
     public class SmestajRequest
     {

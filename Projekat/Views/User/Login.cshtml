@@ -23,6 +23,7 @@
 
 <script>
     document.addEventListener("DOMContentLoaded", function () {
+        // za prikaz poruke ako smo preusmereni nakon pokusaja da rezervisemo nesto a nismo prijavljeni
         var poruka = sessionStorage.getItem('poruka');
         if (poruka) {
             document.getElementById('loginPoruka').textContent = poruka;
