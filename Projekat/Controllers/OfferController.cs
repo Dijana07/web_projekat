@@ -415,6 +415,21 @@ namespace Projekat.Controllers
             return View("EditOffer", aranzman);
         }
 
+        public ActionResult AddOfferForm()
+        {
+            if (BazaPodataka.UlogovaniKorisnik == null)
+            {
+                ViewBag.AccessError = "Ulogujte se da biste pristupili ovoj stranici.";
+                return View("Error");
+            }
+            if (BazaPodataka.UlogovaniKorisnik.Uloga != Uloga.MENADZER)
+            {
+                ViewBag.AccessError = "Morate biti menadžer da biste pristupili ovoj stranici.";
+                return View("Error");
+            }
+            return View("AddOffer");
+        }
+
         #endregion
 
         #region POST metode
@@ -424,19 +439,24 @@ namespace Projekat.Controllers
             string WiFi, string Prilagodjeno, List<decimal> Cena, List<int> BrGostiju, List<string> Ljubimci, List<HttpPostedFileBase> AccomodationImages, int id)
         {
             var aranzman = BazaPodataka.UlogovaniKorisnik.Aranzmani.FirstOrDefault(a => a.Id == id);
+
+            if (Cena == null || Cena.Count == 0 || Ljubimci == null || Ljubimci.Count == 0 || BrGostiju == null || BrGostiju.Count == 0)
+            {
+                ViewBag.ErrorMessage = "Mora postojati najmanje jedna smeštajna jedinica. Da dodate smeštajnu jednicu pritisnite dugme \"Dodaj\" u okviru forme za unos smeštajne jedinice.";
+                return View("EditOffer", aranzman);
+            }
+
             if (string.IsNullOrWhiteSpace(Naziv) || string.IsNullOrWhiteSpace(Tip) || !Zvezdice.HasValue ||
                 string.IsNullOrWhiteSpace(Bazen) || string.IsNullOrWhiteSpace(SpaCentar) ||
-                string.IsNullOrWhiteSpace(WiFi) || string.IsNullOrWhiteSpace(Prilagodjeno) || Cena == null ||
-                Cena.Count == 0 || Ljubimci == null || Ljubimci.Count == 0 || BrGostiju == null ||
-                BrGostiju.Count == 0 || AccomodationImages == null || AccomodationImages.Count == 0)
+                string.IsNullOrWhiteSpace(WiFi) || string.IsNullOrWhiteSpace(Prilagodjeno) || AccomodationImages == null || AccomodationImages.Count == 0)
             {
-                ViewBag.ErrorMessage = "Svi podaci moraju biti uneti pre nego dodate smeštaj, kao i najmanje jedna smeštajna jedinica.";
+                ViewBag.ErrorMessage = "Svi podaci moraju biti uneti pre nego dodate smeštaj.";
                 return View("EditOffer", aranzman);
             }
 
             for (int i = 0; i < Cena.Count - 1; i++)
             {
-                if (Cena[i] <= 0 || BrGostiju[i] <= 0 || string.IsNullOrWhiteSpace(Ljubimci[i]))
+                if (Cena[i] <= 0 || BrGostiju[i] <= 0 || Ljubimci[i] == "nista")
                 {
                     ViewBag.ErrorMessage = "Svi podaci o smeštajnim jedinicama moraju biti popunjeni i validni.";
                     return View("EditOffer", aranzman);
@@ -488,6 +508,17 @@ namespace Projekat.Controllers
             if (aranzman != null)
             {
                 aranzman.Smestaji.Add(noviSmestaj);
+
+                foreach (var k in BazaPodataka.Korisnici)
+                {
+                    foreach (var rezervacija in k.Rezervacije)
+                    {
+                        if (rezervacija.Aranzman.Id == id)
+                        {       
+                            rezervacija.Aranzman = aranzman;
+                        }
+                    }
+                }
                 BazaPodataka.SacuvajKorisnike();
             }
 
@@ -527,12 +558,18 @@ namespace Projekat.Controllers
                 return HttpNotFound();
             }
 
+            if (smestajneJedinice.Count == 1)
+            { 
+                ViewBag.ErrorMessage = "Da dodate smeštajnu jednicu pritisnite dugme \"Dodaj\" u okviru forme za unos smeštajne jedinice.";
+                return View("EditOffer", aranzman1);
+            }
+
             for (int i = 0; i < smestajneJedinice.Count - 1; i++)
             {
                 if (smestajneJedinice[i].BrojGostiju < 0 || smestajneJedinice[i].BrojGostiju == null ||
                     smestajneJedinice[i].Cena < 0 || smestajneJedinice[i].Cena == null)
                 {
-                    ViewBag.ErrorMessage("Pre nego dodate novu smeštajnu jedinicu, svi podaci moraju biti uneti.");
+                    ViewBag.ErrorMessage = "Pre nego dodate novu smeštajnu jedinicu, svi podaci moraju biti uneti.";
                     return View("EditOffer", aranzman1);
                 }
             }
@@ -546,27 +583,24 @@ namespace Projekat.Controllers
                 smestaj1.ListaSmestJedinica.Add(smestajneJedinice[i]);
             }
 
+            foreach (var k in BazaPodataka.Korisnici)
+            {
+                foreach (var rezervacija in k.Rezervacije)
+                {
+                    if (rezervacija.Aranzman.Id == id)
+                    {
+                        rezervacija.Aranzman = aranzman;
+                    }
+                }
+            }
+
+
             BazaPodataka.SacuvajAranzmane();
             BazaPodataka.SacuvajKorisnike();
 
             return RedirectToAction("EditOffer", aranzman1);
         }
-
-        public ActionResult AddOfferForm()
-        {
-            if (BazaPodataka.UlogovaniKorisnik == null)
-            {
-                ViewBag.AccessError = "Ulogujte se da biste pristupili ovoj stranici.";
-                return View("Error");
-            }
-            if (BazaPodataka.UlogovaniKorisnik.Uloga != Uloga.MENADZER)
-            {
-                ViewBag.AccessError = "Morate biti menadžer da biste pristupili ovoj stranici.";
-                return View("Error");
-            }
-            return View("AddOffer");
-        }
-
+      
         [HttpPost]
         public ActionResult AddOffer(string Lokacija, DateTime DatumPocetka, DateTime DatumZavrsetka, string Opis,
                                     string Program, TipPrevoza TipPrevoza, TipAranzmana TipAranzmana, int MaxBrojPutnika,
@@ -583,19 +617,23 @@ namespace Projekat.Controllers
                 return View("AddOffer");
             }
 
+            if (Cena == null || Cena.Count == 0 || Ljubimci == null || Ljubimci.Count == 0 || BrGostiju == null || BrGostiju.Count == 0)
+            {
+                ViewBag.ErrorMessage = "Mora postojati najmanje jedna smeštajna jedinica. Da dodate smeštajnu jednicu pritisnite dugme \"Dodaj\" u okviru forme za unos smeštajne jedinice.";
+                return View("AddOffer");
+            }
+
             if (string.IsNullOrWhiteSpace(Naziv) || string.IsNullOrWhiteSpace(Tip) || !Zvezdice.HasValue ||
                 string.IsNullOrWhiteSpace(Bazen) || string.IsNullOrWhiteSpace(SpaCentar) ||
-                string.IsNullOrWhiteSpace(WiFi) || string.IsNullOrWhiteSpace(Prilagodjeno) || Cena == null ||
-                Cena.Count == 0 || Ljubimci == null || Ljubimci.Count == 0 || BrGostiju == null ||
-                BrGostiju.Count == 0 || AccomodationImages == null || AccomodationImages.Count == 0)
+                string.IsNullOrWhiteSpace(WiFi) || string.IsNullOrWhiteSpace(Prilagodjeno) || AccomodationImages == null || AccomodationImages.Count == 0)
             {
-                ViewBag.ErrorMessage = "Svi podaci moraju biti uneti pre nego dodate smeštaj, kao i najmanje jedna smeštajna jedinica.";
+                ViewBag.ErrorMessage = "Svi podaci moraju biti uneti pre nego dodate smeštaj.";
                 return View("AddOffer");
             }
 
             for (int i = 0; i < Cena.Count - 1; i++)
             {
-                if (Cena[i] <= 0 || BrGostiju[i] <= 0 || string.IsNullOrWhiteSpace(Ljubimci[i]))
+                if (Cena[i] <= 0 || BrGostiju[i] <= 0 || Ljubimci[i] == "nista")
                 {
                     ViewBag.ErrorMessage = "Svi podaci o smeštajnim jedinicama moraju biti popunjeni i validni.";
                     return View("AddOffer");
@@ -677,7 +715,7 @@ namespace Projekat.Controllers
             BazaPodataka.UlogovaniKorisnik.Aranzmani.Add(noviAranzman);
             BazaPodataka.SacuvajKorisnike();
 
-            return View("AllOffers");
+            return RedirectToAction("AllOffers", "Offer");
         }
 
         [HttpPost]
@@ -716,6 +754,16 @@ namespace Projekat.Controllers
                 if (index != -1)
                 {
                     BazaPodataka.UlogovaniKorisnik.Aranzmani[index] = postojeciAranzman;
+                    foreach (var k in BazaPodataka.Korisnici)
+                    {
+                        foreach (var rezervacija in k.Rezervacije)
+                        {
+                            if (rezervacija.Aranzman.Id == id)
+                            {
+                                rezervacija.Aranzman = postojeciAranzman;
+                            }
+                        }
+                    }
                     BazaPodataka.SacuvajKorisnike();
                 }
 
@@ -778,52 +826,40 @@ namespace Projekat.Controllers
         }
 
         [HttpDelete]
-        [Route("Offer/DeleteAccomodation/{id}/{OriginalniNaziv}")]
-        public ActionResult DeleteAccomodation(string OriginalniNaziv, int id)
+        [Route("Offer/DeleteAccomodation")]
+        public ActionResult DeleteAccomodation([FromBody] SmestajRequest request)
         {
-            var aranzman = BazaPodataka.UlogovaniKorisnik.Aranzmani.FirstOrDefault(a => a.Id == id);
+            var aranzman = BazaPodataka.UlogovaniKorisnik.Aranzmani.FirstOrDefault(a => a.Id == request.id);
             if (aranzman == null)
             {
                 return Json(new { success = false, message = "Aranžman nije pronađen." });
             }
-            var smestaj = aranzman.Smestaji.FirstOrDefault(s => s.Naziv == OriginalniNaziv);
+            var smestaj = aranzman.Smestaji.FirstOrDefault(s => s.Id == request.idSmestaja);
             if (smestaj == null)
             {
                 return Json(new { success = false, message = "Smeštaj nije pronađen." });
             }
 
-            var aranzman1 = BazaPodataka.Aranzmani.FirstOrDefault(a => a.Id == id);
+            var aranzman1 = BazaPodataka.Aranzmani.FirstOrDefault(a => a.Id == request.id);
             if (aranzman1 == null)
             {
                 return Json(new { success = false, message = "Aranžman nije pronađen." });
             }
-            var smestaj1 = aranzman1.Smestaji.FirstOrDefault(s => s.Naziv == OriginalniNaziv);
+            var smestaj1 = aranzman1.Smestaji.FirstOrDefault(s => s.Id == request.idSmestaja);
             if (smestaj1 == null)
             {
                 return Json(new { success = false, message = "Smeštaj nije pronađen." });
             }
 
-            bool imaAktivnuRezervaciju = false;
-            foreach (var korisnik in BazaPodataka.Korisnici)
+       
+            foreach (var rezervacija in BazaPodataka.RezervacijeZaMenadzera())
             {
-                foreach (var rezervacija in korisnik.Rezervacije)
+                if (rezervacija.Aranzman.Smestaji.FirstOrDefault(s => s.Id == request.idSmestaja) != null && rezervacija.Status == Status.AKTIVNA)
                 {
-                    if (rezervacija.Aranzman.Smestaji.Any(s => s.Naziv == OriginalniNaziv) && rezervacija.Status == Status.AKTIVNA)
-                    {
-                        imaAktivnuRezervaciju = true;
-                        break;
-                    }
-                }
-                if (imaAktivnuRezervaciju)
-                {
-                    break;
+                    return Json(new { success = false, message = "Ne možete izbrisati smeštaj za koji postoje rezervacije." });
                 }
             }
 
-            if (imaAktivnuRezervaciju)
-            {
-                return Json(new { success = false, message = "Ne možete izbrisati smeštaj za koji postoje rezervacije." });
-            }
 
             foreach (var sj in smestaj.ListaSmestJedinica)
             {
@@ -837,6 +873,17 @@ namespace Projekat.Controllers
             }
             smestaj1.Obrisan = true;
 
+            foreach (var k in BazaPodataka.Korisnici)
+            {
+                foreach (var rezervacija in k.Rezervacije)
+                {
+                    if (rezervacija.Aranzman.Id == request.id)
+                    {
+                        rezervacija.Aranzman = aranzman;
+                    }
+                }
+            }
+
             BazaPodataka.SacuvajAranzmane();
             BazaPodataka.SacuvajKorisnike();
 
@@ -844,39 +891,39 @@ namespace Projekat.Controllers
         }
 
         [HttpDelete]
-        [Route("Offer/DeleteRoom/{id}/{smId}/{Naziv}")]
-        public ActionResult DeleteRoom(int id, Guid smId, string Naziv)
+        [Route("Offer/DeleteRoom")]
+        public ActionResult DeleteRoom([FromBody] DeleteRoomRequest request)
         {
-            var aranzman = BazaPodataka.UlogovaniKorisnik.Aranzmani.FirstOrDefault(a => a.Id == id);
+            var aranzman = BazaPodataka.UlogovaniKorisnik.Aranzmani.FirstOrDefault(a => a.Id == request.aranzmanId);
             if (aranzman == null)
             {
                 return Json(new { success = false, message = "Aranžman nije pronađen." });
             }
 
-            var smestaj = aranzman.Smestaji.FirstOrDefault(s => s.Naziv == Naziv);
+            var smestaj = aranzman.Smestaji.FirstOrDefault(s => s.Naziv == request.smestajNaziv);
             if (smestaj == null)
             {
                 return Json(new { success = false, message = "Smeštaj nije pronađen." });
             }
 
-            var jedinica = smestaj.ListaSmestJedinica.FirstOrDefault(sj => sj.IdJedinice == smId);
+            var jedinica = smestaj.ListaSmestJedinica.FirstOrDefault(sj => sj.IdJedinice == request.jedinicaId);
             if (jedinica == null)
             {
                 return Json(new { success = false, message = "Smeštajna jedinica nije pronađena." });
             }
 
-            var aranzman1 = BazaPodataka.Aranzmani.FirstOrDefault(a => a.Id == id);
+            var aranzman1 = BazaPodataka.Aranzmani.FirstOrDefault(a => a.Id == request.aranzmanId);
             if (aranzman1 == null)
             {
                 return Json(new { success = false, message = "Aranžman nije pronađen." });
             }
-            var smestaj1 = aranzman1.Smestaji.FirstOrDefault(s => s.Naziv == Naziv);
+            var smestaj1 = aranzman1.Smestaji.FirstOrDefault(s => s.Naziv == request.smestajNaziv);
             if (smestaj1 == null)
             {
                 return Json(new { success = false, message = "Smeštaj nije pronađen." });
             }
 
-            var jedinica1 = smestaj1.ListaSmestJedinica.FirstOrDefault(sj => sj.IdJedinice == smId);
+            var jedinica1 = smestaj1.ListaSmestJedinica.FirstOrDefault(sj => sj.IdJedinice == request.jedinicaId);
             if (jedinica1 == null)
             {
                 return Json(new { success = false, message = "Smeštajna jedinica nije pronađena." });
@@ -885,10 +932,21 @@ namespace Projekat.Controllers
             jedinica.Obrisana = true;
             jedinica1.Obrisana = true;
 
+            foreach (var k in BazaPodataka.Korisnici)
+            {
+                foreach (var rezervacija in k.Rezervacije)
+                {
+                    if (rezervacija.Aranzman.Id == request.aranzmanId)
+                    {
+                        rezervacija.Aranzman = aranzman;
+                    }
+                }
+            }
+
             BazaPodataka.SacuvajAranzmane();
             BazaPodataka.SacuvajKorisnike();
 
-            return Json(new { success = true, redirectUrl = Url.Action("EditOffer", "Offer", new { id = id }) });
+            return Json(new { success = true, redirectUrl = Url.Action("EditOffer", "Offer", new { id = request.aranzmanId }) });
         }
 
         #endregion
@@ -925,21 +983,6 @@ namespace Projekat.Controllers
             postojeciAranzman.TipAranzmana = model.TipAranzmana;
             postojeciAranzman.MaxBrojPutnika = model.MaxBrojPutnika;
 
-            /*
-            if (file != null && file.ContentLength > 0)
-            {
-                string putanjaDoFoldera = Server.MapPath("~/Content/images/");
-                string nazivFajla = Path.GetFileName(file.FileName);
-                string putanjaDoFajla = Path.Combine(putanjaDoFoldera, nazivFajla);
-
-                file.SaveAs(putanjaDoFajla);
-                postojeciAranzman.PutanjaPostera = "images/" + nazivFajla;
-            }
-            else
-            {
-                postojeciAranzman.PutanjaPostera = model.PutanjaPostera;
-            }
-            */
             var index = aranzmani.IndexOf(postojeciAranzman);
             if (index != -1)
             {
@@ -952,6 +995,16 @@ namespace Projekat.Controllers
             if (index != -1)
             {
                 BazaPodataka.UlogovaniKorisnik.Aranzmani[index] = postojeciAranzman;
+                foreach (var k in BazaPodataka.Korisnici)
+                {
+                    foreach (var rezervacija in k.Rezervacije)
+                    {
+                        if (rezervacija.Aranzman.Id == id)
+                        {
+                            rezervacija.Aranzman = postojeciAranzman;
+                        }
+                    }
+                }
                 BazaPodataka.SacuvajKorisnike();
             }
 
@@ -1003,6 +1056,17 @@ namespace Projekat.Controllers
             smestaj1.WiFi = smestajData.WiFi;
             smestaj1.PrilagodjenoZaInv = smestajData.PrilagodjenoZaInv;
             smestaj1.TipSmestaja = (TipSmestaja)Enum.Parse(typeof(TipSmestaja), smestajData.TipSmestaja);
+
+            foreach (var k in BazaPodataka.Korisnici)
+            {
+                foreach (var rezervacija in k.Rezervacije)
+                {
+                    if (rezervacija.Aranzman.Id == id)
+                    {
+                        rezervacija.Aranzman = aranzman;
+                    }
+                }
+            }
 
             BazaPodataka.SacuvajAranzmane();
             BazaPodataka.SacuvajKorisnike();
@@ -1068,6 +1132,17 @@ namespace Projekat.Controllers
             jedinica.Cena = jedinicaData.Cena;
             jedinica1.Cena = jedinicaData.Cena;
 
+            foreach (var k in BazaPodataka.Korisnici)
+            {
+                foreach (var rezervacija in k.Rezervacije)
+                {
+                    if (rezervacija.Aranzman.Id == id)
+                    {
+                        rezervacija.Aranzman = aranzman;
+                    }
+                }
+            }
+
             BazaPodataka.SacuvajAranzmane();
             BazaPodataka.SacuvajKorisnike();
 
@@ -1076,4 +1151,20 @@ namespace Projekat.Controllers
 
         #endregion
     }
+
+    #region Requests
+    public class SmestajRequest
+    {
+        public int id { get; set; }
+        public Guid idSmestaja { get; set; }
+    }
+
+    public class DeleteRoomRequest
+    {
+        public int aranzmanId { get; set; }
+        public Guid jedinicaId { get; set; }
+        public string smestajNaziv { get; set; }
+    }
+
+    #endregion
 }

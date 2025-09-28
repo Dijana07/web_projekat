@@ -12,7 +12,7 @@
                 <button style="height: 40px; width: 100px; border-radius: 15px; margin-bottom: 10px;" type="submit">Odjavi se</button>
             </form>
         </div>
-        <form method="post" action="@Url.Action("EditUser", "User")" style="width: 50%">
+        <div style="width: 50%">
             <div class="login-form-row">
                 <label for="name">Ime:</label>
                 <input type="text" name="name" id="name" required value="@korisnik.Ime" />
@@ -50,8 +50,40 @@
                 <input type="password" name="newPassword" id="newPassword" />
             </div>
             <p style="color:darkred; font-weight: 500;">&nbsp;@ViewBag.regPoruka</p>
-            <button style="margin-top: 25px" type="submit">Sačuvaj izmene</button>
-        </form>
+            <button style="margin-top: 25px" onclick="editUser()" type="button">Sačuvaj izmene</button>
+        </div>
     </div>
 </main>
 
+<script>
+    function editUser() {
+        var userData = {
+            Name: $("#name").val(),
+            Surname: $("#surname").val(),
+            Email: $("#email").val(),
+            DateOfBirth: $("#dateOfBirth").val(),
+            Gender: $("#gender").val(),
+            Username: $("#username").val(),
+            Password: $("#password").val(),
+            NewPassword: $("#newPassword").val()
+        };
+
+        $.ajax({
+            url: '@Url.Action("EditUser", "User")',
+            type: 'PUT',
+            contentType: 'application/json',
+            data: JSON.stringify(userData),
+            success: function (response) {
+                if (response.success) {
+                    alert(response.message);
+                    location.reload(); // Osvežite stranicu da biste videli promene
+                } else {
+                    alert(response.message);
+                }
+            },
+            error: function (xhr, status, error) {
+                alert("Greška prilikom izmene podataka.");
+            }
+        });
+    }
+</script>

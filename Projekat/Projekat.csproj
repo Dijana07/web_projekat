@@ -213,6 +213,7 @@
     <Compile Include="Models\Aranzman.cs" />
     <Compile Include="Models\Komentar.cs" />
     <Compile Include="Models\Korisnik.cs" />
+    <Compile Include="Models\KorisnikDTO.cs" />
     <Compile Include="Models\Rezervacija.cs" />
     <Compile Include="Models\Smestaj.cs" />
     <Compile Include="Models\SmestajDTO.cs" />

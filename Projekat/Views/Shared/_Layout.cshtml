@@ -24,27 +24,27 @@
                         {
                             if (Projekat.Repositories.BazaPodataka.UlogovaniKorisnik.Uloga == Uloga.ADMIN)
                             {
-                                <li><a href="@Url.Action("Reservations", "User")"><img src="~/Content/rezervacije.png" alt="Rezervacije" style="height: 50px;" /></a></li>
-                                <li><a href="@Url.Action("AllUsers", "User")"><img src="~/Content/korisnici.png" alt="Korisnici" style="height: 50px;" /></a></li>
-                                <li><a href="@Url.Action("Index", "User")"><img src="~/Content/profil.png" alt="Profil" style="height: 50px;" /></a></li>
+                                <li><a href="@Url.Action("Reservations", "User")" data-tooltip="Vaše rezervacije"><img src="~/Content/rezervacije.png" alt="Rezervacije" style="height: 50px;" /></a></li>
+                                <li><a href="@Url.Action("AllUsers", "User")" data-tooltip="Svi korisnici"><img src="~/Content/korisnici.png" alt="Korisnici" style="height: 50px;" /></a></li>
+                                <li><a href="@Url.Action("Index", "User")" data-tooltip="Nalog"><img src="~/Content/profil.png" alt="Profil" style="height: 50px;" /></a></li>
                             }
                             else if (Projekat.Repositories.BazaPodataka.UlogovaniKorisnik.Uloga == Uloga.MENADZER)
                             {
-                                <li><a href="@Url.Action("AllReservations", "User")"><img src="~/Content/sverezervacije.png" alt="Sve rezervacije" style="height: 50px;" /></a></li>
-                                <li><a href="@Url.Action("AllComments", "User")"><img src="~/Content/komentari.png" alt="Komentari" style="height: 50px;" /></a></li>
-                                <li><a href="@Url.Action("Reservations", "User")"><img src="~/Content/rezervacije.png" alt="Rezervacije" style="height: 50px;" /></a></li>
-                                <li><a href="@Url.Action("AllOffers", "Offer")"><img src="~/Content/aranzmani.png" alt="Aranzmani" style="height: 50px;" /></a></li>
-                                <li><a href="@Url.Action("Index", "User")"><img src="~/Content/profil.png" alt="Profil" style="height: 50px;" /></a></li>
+                                <li><a href="@Url.Action("AllReservations", "User")" data-tooltip="Sve rezervacije"><img src="~/Content/sverezervacije.png" alt="Sve rezervacije" style="height: 50px;" /></a></li>
+                                <li><a href="@Url.Action("AllComments", "User")" data-tooltip="Svi komentari"><img src="~/Content/komentari.png" alt="Komentari" style="height: 50px;" /></a></li>
+                                <li><a href="@Url.Action("AllOffers", "Offer")" data-tooltip="Vaši aranžmani"><img src="~/Content/aranzmani.png" alt="Aranzmani" style="height: 50px;" /></a></li>
+                                <li><a href="@Url.Action("Reservations", "User")" data-tooltip="Vaše rezervacije"><img src="~/Content/rezervacije.png" alt="Rezervacije" style="height: 50px;" /></a></li>
+                                <li><a href="@Url.Action("Index", "User")" data-tooltip="Nalog"><img src="~/Content/profil.png" alt="Profil" style="height: 50px;" /></a></li>
                             }
                             else
                             {
-                                <li><a href="@Url.Action("Reservations", "User")"><img src="~/Content/rezervacije.png" alt="Rezervacije" style="height: 50px;" /></a></li>
-                                <li><a href="@Url.Action("Index", "User")"><img src="~/Content/profil.png" alt="Profil" style="height: 50px;" /></a></li>
+                                <li><a href="@Url.Action("Reservations", "User")" data-tooltip="Vaše rezervacije"><img src="~/Content/rezervacije.png" alt="Rezervacije" style="height: 50px;" /></a></li>
+                                <li><a href="@Url.Action("Index", "User")" data-tooltip="Nalog"><img src="~/Content/profil.png" alt="Profil" style="height: 50px;" /></a></li>
                             }
                         }
                         else
                         {
-                            <li><a href="@Url.Action("LoginForm", "User")"><img src="~/Content/profil.png" alt="Profil" style="height: 50px;" /></a></li>
+                            <li><a href="@Url.Action("LoginForm", "User")" data-tooltip="Nalog"><img src="~/Content/profil.png" alt="Profil" style="height: 50px;" /></a></li>
                         }
                     }
                 </ul>
@@ -64,3 +64,48 @@
     @RenderSection("scripts", required: false)
 </body>
 </html>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+        // Kreiramo jedan tooltip element za celu stranicu
+        const tooltip = document.createElement('div');
+        tooltip.classList.add('tooltip');
+        document.body.appendChild(tooltip);
+
+        // Funkcija za prikaz tooltipa
+        function showTooltip(text, x, y) {
+            tooltip.textContent = text;
+            tooltip.style.left = `${x}px`;
+            tooltip.style.top = `${y - 30}px`; /* -30px za pomeranje iznad kursora */
+            tooltip.style.opacity = 1;
+        }
+
+        // Funkcija za sakrivanje tooltipa
+        function hideTooltip() {
+            tooltip.style.opacity = 0;
+        }
+
+        // Pronalazimo sve elemente sa data-tooltip atributom
+        const tooltipTriggers = document.querySelectorAll('[data-tooltip]');
+
+        tooltipTriggers.forEach(trigger => {
+            let tooltipText = trigger.getAttribute('data-tooltip');
+
+            // Događaj kada miš uđe u područje elementa
+            trigger.addEventListener('mouseenter', () => {
+                showTooltip(tooltipText, event.clientX, event.clientY);
+            });
+
+            // Događaj kada se miš pomera
+            trigger.addEventListener('mousemove', (e) => {
+                showTooltip(tooltipText, e.clientX, e.clientY);
+            });
+
+            // Događaj kada miš napusti područje elementa
+            trigger.addEventListener('mouseleave', () => {
+                hideTooltip();
+            });
+        });
+    });
+</script>

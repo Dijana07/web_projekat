@@ -248,13 +248,19 @@
 
 <script>
     document.addEventListener("DOMContentLoaded", function () {
+        var successMessage = '@TempData["SuccessMessage"]';
+        if (successMessage && successMessage !== '') {
+            alert(successMessage);
+        }
+
         document.querySelectorAll(".rezervisi-dugme").forEach(btn => {
             btn.addEventListener("click", function () {
                 var ulogovani = @(Projekat.Repositories.BazaPodataka.UlogovaniKorisnik != null ? "true" : "false");
                 if (!ulogovani)
                 {
                     sessionStorage.setItem('poruka', 'Morate biti prijavljeni da biste rezervisali smeštaj!');
-                    window.location.href = '@Url.Action("LoginForm", "User")';
+                    var returnUrl = window.location.href;
+                    window.location.href = '@Url.Action("LoginForm", "User")?returnUrl=' + encodeURIComponent(returnUrl);
                 }
 
                 let smestaj = this.getAttribute("data-smestaj");

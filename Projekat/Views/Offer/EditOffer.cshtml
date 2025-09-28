@@ -260,7 +260,7 @@
                             </div>
                         </div>
                     </form>
-                    <button type="button" onclick="ObrisiSmestaj('@Model.Id', '@s.Naziv')">Obriši smeštaj</button>
+                    <button type="button" onclick="ObrisiSmestaj('@Model.Id', '@s.Id')">Obriši smeštaj</button>
                 </div>
                 <form method="post" action="@Url.Action("AddNewRoom", "Offer", new {id = Model.Id, smNaziv = s.Naziv})">
                     <input type="hidden" name="idAranzmana" value="@Model.Id" />
@@ -271,14 +271,14 @@
                             <p style="margin: 0;">Smeštajna jedinica</p>
                             <p style="margin: 0;">
                                 Cena:
-                                <input required name="smestajneJedinice[0].Cena" title="cena" type="text" placeholder="Cena" />
+                                <input name="smestajneJedinice[0].Cena" title="cena" type="text" placeholder="Cena" />
                             </p>
                             <p style="margin: 0;">
                                 Broj gostiju:
-                                <input type="number" min="1" max="10" required value="1" name="smestajneJedinice[0].BrojGostiju" title="BrGostiju" />
+                                <input type="number" min="1" max="10"  value="1" name="smestajneJedinice[0].BrojGostiju" title="BrGostiju" />
                             </p>
-                            <select required name="smestajneJedinice[0].Ljubimci" title="Ljubimci">
-                                <option value="" disabled selected hidden>Kućni ljubimci</option>
+                            <select name="smestajneJedinice[0].Ljubimci" title="Ljubimci">
+                                <option value="nista" disabled selected hidden>Kućni ljubimci</option>
                                 <option value="DA">Dozvoljeni</option>
                                 <option value="Ne">Nisu dozvoljeni</option>
                             </select>
@@ -308,24 +308,24 @@
                     }
                     if (!j.Obrisana && !j.Zauzeta)
                     {
-                        <div class="available-room" style="grid-template-columns: 10fr 1fr">
+                        <div class="available-room soba-kontejner" style="grid-template-columns: 10fr 1fr">
                             <div>
                                 <h5 style="margin: 0">Slobodna</h5>
-                                <input type="hidden" id="jedinicaId" value="@j.IdJedinice" />
-                                <input type="hidden" id="smestajNaziv" value="@s.Naziv" />
+                                <input type="hidden" class="jedinica-id" value="@j.IdJedinice" />
+                                <input type="hidden" class="smestaj-naziv" value="@s.Naziv" />
                                 <p>
                                     Cena:
-                                    <input type="text" style="margin: 0" min="0" required value="@j.Cena" name="Cena" id="cena"/>
+                                    <input type="text" class="cena-input" style="margin: 0" min="0" required value="@j.Cena" name="Cena" />
                                 </p>
                                 <p>
                                     Dozvoljen broj gostiju:
-                                    <input type="number" style="margin: 0" required min="0" value="@j.BrojGostiju" name="BrGostiju" id="brojGostiju" />
+                                    <input type="number" class="broj-gostiju-input" style="margin: 0" required min="0" value="@j.BrojGostiju" name="BrGostiju" />
                                 </p>
                                 <p>
                                     Dozvoljeni kućni ljubimci:
-                                    <input type="checkbox" name="Ljubimci" value="true" @(j.KucniLjubimci ? "checked" : "") id="ljubimci"/>
+                                    <input type="checkbox" class="ljubimci-input" name="Ljubimci" value="true" @(j.KucniLjubimci ? "checked" : "") />
                                 </p>
-                                <button type="button" onclick="IzmeniSobu('@Model.Id')">Izmeni</button>
+                                <button type="button" onclick="IzmeniSobu('@Model.Id', this)">Izmeni</button>
                             </div>
                             <button type="button"
                                     onclick="ObrisiSobu(@Model.Id, '@j.IdJedinice', '@s.Naziv')">
@@ -481,9 +481,15 @@
             url: '/Offer/DeleteOffer/' + id, // ruta do tvoje HttpDelete metode
             method: "DELETE",
             contentType: 'application/json',
-            success: function (data) {
-                alert("Aranžman je uspešno obrisan.");
-                window.location.href = '/Offer/AllOffers';                
+            success: function (res) {
+                if (res.success) {
+                    alert("Aranžman je uspešno obrisan.");
+                    window.location.href = '/Offer/AllOffers';
+                }
+                else
+                {
+                    alert(res.message);
+                }
             },
             error: function (xhr, status, error) {
                 alert("Greška pri brisanju aranžmana");
@@ -492,20 +498,28 @@
         });
     }
 
-    function ObrisiSmestaj(id, naziv) {
+    function ObrisiSmestaj(id, idSmestaja) {
         if (!confirm("Da li ste sigurni da želite da obrišete ovaj smeštaj?")) {
             return;
         }
 
-        // Kreirajte URL putanju sa oba parametra
-        var url = '/Offer/DeleteAccomodation/' + id + '/' + naziv;
-
         $.ajax({
-            url: url,
+            url: '/Offer/DeleteAccomodation',
             method: "DELETE",
-            success: function (response) {
-                alert("Smeštaj je uspešno obrisan.");
-                window.location.href = '/Offer/EditOffer/' + id;             
+            contentType: 'application/json',
+            data: JSON.stringify({
+                id: id,
+                idSmestaja: idSmestaja
+            }),
+            success: function (res) {
+                if (res.success) {
+                    alert("Smeštaj je uspešno obrisan.");
+                    window.location.reload();
+                }
+                else
+                {
+                    alert(res.message);
+                }
             },
             error: function (xhr, status, error) {
                 alert("Došlo je do greške prilikom brisanja smeštaja.");
@@ -518,14 +532,24 @@
             return;
         }
 
-        var url = '/Offer/DeleteRoom/' + aranzmanId + '/' + jedinicaId + '/' + smestajNaziv;
-
         $.ajax({
-            url: url,
+            url: '/Offer/DeleteRoom', // Promenjena putanja da bude jednostavna
             method: "DELETE",
-            success: function (response) {
-                alert("Smeštajna jedinica je uspešno obrisana.");
-                window.location.href = response.redirectUrl;
+            contentType: 'application/json',
+            data: JSON.stringify({ // Podaci se šalju u JSON formatu
+                aranzmanId: aranzmanId,
+                jedinicaId: jedinicaId,
+                smestajNaziv: smestajNaziv
+            }),
+            success: function (res) {
+                if (res.success) {
+                    alert("Smeštajna jedinica je uspešno obrisana.");
+                    window.location.reload();
+                }
+                else
+                {
+                    alert(res.message);
+                }
             },
             error: function (xhr, status, error) {
                 alert("Došlo je do greške prilikom brisanja smeštajne jedinice.");
@@ -648,13 +672,16 @@
         });
     }
 
-    function IzmeniSobu(aranzmanId) {
-        // Prikupite vrednosti iz input polja koristeći njihove ID-eve
-        var jedinicaId = $("#jedinicaId").val();
-        var smestajNaziv = $("#smestajNaziv").val();
-        var cena = parseFloat($("#cena").val());
-        var brojGostiju = parseInt($("#brojGostiju").val());
-        var ljubimci = $("#ljubimci").is(":checked");
+    function IzmeniSobu(aranzmanId, dugme) {
+        // Pronađite roditeljski element (div) koji sadrži sve inpute za tu sobu
+        var sobaKontejner = $(dugme).closest('.soba-kontejner');
+
+        // Prikupite vrednosti iz input polja koristeći klase unutar tog kontejnera
+        var jedinicaId = sobaKontejner.find(".jedinica-id").val();
+        var smestajNaziv = sobaKontejner.find(".smestaj-naziv").val();
+        var cena = parseFloat(sobaKontejner.find(".cena-input").val());
+        var brojGostiju = parseInt(sobaKontejner.find(".broj-gostiju-input").val());
+        var ljubimci = sobaKontejner.find(".ljubimci-input").is(":checked");
 
         // Kreirajte DTO objekat
         var jedinicaData = {
@@ -665,23 +692,21 @@
             Ljubimci: ljubimci
         };
 
-        // AJAX poziv
+        // AJAX poziv (ovaj deo koda je ispravan)
         $.ajax({
             url: '/Offer/EditRoom/' + aranzmanId,
             method: 'PUT',
-            contentType: 'application/json', // Serveru šaljemo JSON format
-            data: JSON.stringify(jedinicaData), // Objekat pretvaramo u JSON string
+            contentType: 'application/json',
+            data: JSON.stringify(jedinicaData),
             success: function (response) {
                 if (response.success) {
                     alert(response.message);
-                    // Osvežite stranicu kako bi se videle promene
                     window.location.reload();
                 } else {
                     alert(response.message);
                 }
             },
             error: function (xhr, status, error) {
-                // Detaljnija obrada greške
                 var errorMessage = xhr.status + ': ' + xhr.statusText;
                 alert('Došlo je do greške prilikom izmene sobe. Detalji: ' + errorMessage);
             }

@@ -8,12 +8,14 @@
     <div class="login-form">
         <h1>Prijavite se</h1>
         <form method="post" action="@Url.Action("Login", "User")">
+            <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
+
             <label for="username">Korisničko ime:</label>
             <input type="text" name="username" title="username" />
             <label for="password">Lozinka:</label>
             <input type="password" name="password" title="password" />
             <p style="color:darkred; font-weight: 500;">&nbsp;@ViewBag.poruka</p>
-            <p>Nemate nalog? <a href="@Url.Action("RegisterForm", "User")">Registrujte se</a></p>
+            <p>Nemate nalog? <a href="@Url.Action("RegisterForm", "User", new { returnUrl = ViewBag.ReturnUrl })">Registrujte se</a></p>
             <button style="margin-top: 5px" type="submit">Prijavi se</button>
         </form>
     </div>

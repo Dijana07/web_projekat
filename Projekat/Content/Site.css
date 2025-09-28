@@ -421,17 +421,24 @@
     border-style: solid;
     border-width: thin;
     border-color: darkslategray;
-    display: inline-grid;
-    grid-template-columns: 3fr 1fr 5fr;
-    justify-content: space-around;
-    align-items: center;
-    padding: 5px;
-    padding-bottom: 0px;
+    padding: 10px;
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 10px;
 }
 
-.comment-view-details p 
-{
-    margin-top: 0.7rem;
+.comment-view-details h5 {
+    margin: 0;
+    font-size: 1em;
+}
+
+.comment-view-details p {
+    margin: 0;
+    width: 100%; 
+}
+
+.comment-view-details h5:first-of-type {
+    margin-right: auto; 
 }
 
 .room-unit, .new-room-unit {
@@ -509,4 +516,18 @@
 .error-message h2 
 {
     font-size: 25px;
+}
+
+.tooltip {
+    position: absolute;
+    z-index: 9999;
+    padding: 5px 10px;
+    background-color: #333;
+    color: #fff;
+    border-radius: 4px;
+    font-size: 14px;
+    pointer-events: none; /* Sprečava da tooltip ometa događaje miša */
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    white-space: nowrap;
 }
