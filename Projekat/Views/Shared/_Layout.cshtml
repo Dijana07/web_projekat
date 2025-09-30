@@ -24,8 +24,8 @@
                         {
                             if (Projekat.Repositories.BazaPodataka.UlogovaniKorisnik.Uloga == Uloga.ADMIN)
                             {
-                                <li><a href="@Url.Action("Reservations", "User")" data-tooltip="Vaše rezervacije"><img src="~/Content/rezervacije.png" alt="Rezervacije" style="height: 50px;" /></a></li>
                                 <li><a href="@Url.Action("AllUsers", "User")" data-tooltip="Svi korisnici"><img src="~/Content/korisnici.png" alt="Korisnici" style="height: 50px;" /></a></li>
+                                <li><a href="@Url.Action("Reservations", "User")" data-tooltip="Vaše rezervacije"><img src="~/Content/rezervacije.png" alt="Rezervacije" style="height: 50px;" /></a></li>
                                 <li><a href="@Url.Action("Index", "User")" data-tooltip="Nalog"><img src="~/Content/profil.png" alt="Profil" style="height: 50px;" /></a></li>
                             }
                             else if (Projekat.Repositories.BazaPodataka.UlogovaniKorisnik.Uloga == Uloga.MENADZER)
